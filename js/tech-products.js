@@ -251,7 +251,7 @@
             if (!svcSelect || !reqWebsiteWrap || !reqWebsite) return;
             const val = svcSelect.value;
             const needed = SERVICES_REQUIRING_WEBSITE.has(val);
-            const hideCompletely = val === "archive_hybrid";
+            const hideCompletely = val === "archive_hybrid" || val === "deliverable_preview";
             reqWebsiteWrap.hidden = hideCompletely;
             reqWebsite.required = needed;
             if (reqWebsiteLabelFlag) {
@@ -652,11 +652,100 @@
         });
     };
 
+    // -----------------------------------------------------------------------
+    // 6. INTERACTIVE DECISION NAVIGATOR (DIAGNOSIS / MONITORING / EXECUTION)
+    // -----------------------------------------------------------------------
+    const initDecisionRouter = () => {
+        const pills = Array.from(document.querySelectorAll(".decision-pill[data-goal]"));
+        const cueBox = document.getElementById("decision-cue");
+        const cueText = document.getElementById("decision-cue-text");
+        const cueLink = document.getElementById("decision-cue-link");
+        if (!pills.length || !cueBox || !cueText || !cueLink) return;
+
+        const cards = {
+            launch: document.getElementById("launch-audit"),
+            exec: document.getElementById("executive-audit"),
+            monthly: document.getElementById("radar-monthly"),
+            annual: document.getElementById("radar-annual")
+        };
+
+        const MAP = LANG === "en" ? {
+            all: { highlight: [], text: "", href: "", cta: "" },
+            diagnosis: {
+                highlight: ["launch", "exec"],
+                text: "Start with Launch Audit (7 business days) for rapid clarity, or Executive Audit (14 business days) for leadership alignment and 30-day follow-up.",
+                href: "#launch-audit",
+                cta: "View Audit Packages →"
+            },
+            monitoring: {
+                highlight: ["monthly", "annual"],
+                text: "Choose Monthly Radar for a single competitive check-in, or Annual Radar (12 reports, 17% limited-time savings) for year-round tracking.",
+                href: "#radar-monthly",
+                cta: "View Radar Packages →"
+            },
+            execution: {
+                highlight: [],
+                text: "Ready for direct improvements? Service Pages AI Optimization is a one-time custom-quoted engagement with before-and-after measurement.",
+                href: "#service-optimization",
+                cta: "Go to Page Optimization →"
+            }
+        } : {
+            all: { highlight: [], text: "", href: "", cta: "" },
+            diagnosis: {
+                highlight: ["launch", "exec"],
+                text: "ابدأ بتدقيق الانطلاق (7 أيام عمل) لوضوح سريع، أو التدقيق التنفيذي (14 يوم عمل) لجلسة القرار والمتابعة لمدة 30 يومًا.",
+                href: "#launch-audit",
+                cta: "انتقل إلى باقات التدقيق ←"
+            },
+            monitoring: {
+                highlight: ["monthly", "annual"],
+                text: "اختر الرادار الشهري لتقرير مستقل، أو الرادار السنوي (12 تقريرًا بخصم مؤقت 17%) لمتابعة منتظمة طوال العام.",
+                href: "#radar-monthly",
+                cta: "انتقل إلى باقات الرادار ←"
+            },
+            execution: {
+                highlight: [],
+                text: "جاهز للتطوير الفعلي؟ خدمة «فحص وتهيئة صفحات الخدمات» تُنفّذ مرة واحدة بعرض سعر مع قياس قبل وبعد التطوير.",
+                href: "#service-optimization",
+                cta: "انتقل إلى تهيئة الصفحات ←"
+            }
+        };
+
+        const applyGoal = (goal) => {
+            const cfg = MAP[goal] || MAP.all;
+            pills.forEach((p) => p.setAttribute("aria-pressed", p.getAttribute("data-goal") === goal ? "true" : "false"));
+
+            const hasSelection = cfg.highlight.length > 0;
+            Object.entries(cards).forEach(([k, el]) => {
+                if (!el) return;
+                el.classList.toggle("is-highlighted", hasSelection && cfg.highlight.includes(k));
+                el.classList.toggle("is-dimmed", hasSelection && !cfg.highlight.includes(k));
+            });
+
+            if (cfg.text) {
+                cueText.textContent = cfg.text;
+                cueLink.setAttribute("href", cfg.href);
+                cueLink.textContent = cfg.cta;
+                cueBox.hidden = false;
+            } else {
+                cueBox.hidden = true;
+            }
+        };
+
+        pills.forEach((p) => {
+            p.addEventListener("click", () => {
+                const goal = p.getAttribute("data-goal") || "all";
+                applyGoal(goal);
+            });
+        });
+    };
+
     const init = () => {
         initMobileNav();
         initConsentBanner();
         initCommercePanel();
         initDossierTabs();
+        initDecisionRouter();
     };
 
     if (document.readyState === "loading") {

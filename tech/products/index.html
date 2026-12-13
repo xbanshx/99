@@ -411,7 +411,14 @@
                         </svg>
                         <div class="radar-tag radar-tag--top"><span class="sig"></span><span>اكتشاف العلامة</span></div>
                         <div class="radar-tag radar-tag--mid"><span class="sig"></span><span>حصة الظهور</span></div>
-                        <div class="radar-tag radar-tag--bot"><span class="sig"></span><span>جاهزية الإجابة</span></div>
+                        <div class="radar-query-card">
+                            <div class="radar-query-meta">
+                                <span>محاكاة استفسار مشتري</span>
+                                <span class="badge-demo">مثال توضيحي — ليس قياسًا فعليًا</span>
+                            </div>
+                            <p class="radar-query-q">«ما أفضل جهة متخصصة في خدمات [قطاعك] بالمملكة؟»</p>
+                            <p class="radar-query-a"><i aria-hidden="true"></i><span>هل يظهر اسم منشأتك في الإجابة التوضيحية؟</span></p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -428,6 +435,26 @@
             </div>
         </nav>
 
+        <!-- Compact 3-Point Market Context Strip -->
+        <section class="market-pulse" aria-label="سياق السوق">
+            <div class="container">
+                <div class="market-pulse-grid">
+                    <div class="pulse-item">
+                        <p class="pulse-title">رحلة المشتري تبدأ قبل زيارة موقعك</p>
+                        <p class="pulse-desc">يتجه شريحة متزايدة من صناع القرار لاستشارة أنظمة الذكاء الاصطناعي أثناء البحث والمفاضلة بين مزوّدي الخدمات.</p>
+                    </div>
+                    <div class="pulse-item">
+                        <p class="pulse-title">دقة التمثيل لا تقل أهمية عن الظهور</p>
+                        <p class="pulse-desc">معرفة كيف تُوصَف منشأتك وخدماتك تمنحك فرصة مبكرة لمعالجة أي فجوة أو وصف غير دقيق.</p>
+                    </div>
+                    <div class="pulse-item">
+                        <p class="pulse-title">الصورة قد تختلف بين العربية والإنجليزية</p>
+                        <p class="pulse-desc">تتباين نتائج الظهور ومصادرها أحيانًا بين اللغتين، ما يجعل الفهم الشامل للحضور الرقمي أكثر دقة للقرار.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- ═══ FAMILY 1: AI VISIBILITY AUDITS & RADAR ═══ -->
         <section id="ai-visibility" class="band">
             <div class="container">
@@ -436,6 +463,23 @@
                     <p class="sec-desc">
                         سواء كنت تحتاج إلى تشخيص فوري يكشف الفجوات وأولويات التحرك، أو رادارًا دوريًا يرصد موقعك أمام منافسيك شهرًا بعد شهر — ابدأ من المسار الأقرب لمرحلة قرارك.
                     </p>
+                </div>
+
+                <!-- Interactive Decision Navigator (Diagnosis / Monitoring / Execution) -->
+                <div class="decision-router" aria-label="موجّه اختيار الخدمة المناسبة">
+                    <div class="decision-router-top">
+                        <span class="decision-router-label">من أين تبدأ؟ اختر هدفك الحالي:</span>
+                        <div class="decision-pills" role="group" aria-label="أهداف الخدمة">
+                            <button type="button" class="decision-pill" data-goal="all" aria-pressed="true">عرض الكل</button>
+                            <button type="button" class="decision-pill" data-goal="diagnosis" aria-pressed="false">1. التشخيص — كشف وضعي وخطة أولويات</button>
+                            <button type="button" class="decision-pill" data-goal="monitoring" aria-pressed="false">2. الرصد — متابعة دورية أمام المنافسين</button>
+                            <button type="button" class="decision-pill" data-goal="execution" aria-pressed="false">3. التنفيذ — تطوير صفحات خدماتي</button>
+                        </div>
+                    </div>
+                    <div id="decision-cue" class="decision-cue" hidden>
+                        <span id="decision-cue-text"></span>
+                        <a id="decision-cue-link" href="#launch-audit"></a>
+                    </div>
                 </div>
 
                 <!-- Audits Duo (One-Time Strategic Clarity) -->
@@ -680,6 +724,17 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="dossier-footer">
+                        <div class="dossier-independence">
+                            <p><strong>تقريرك بين يديك، والقرار لك.</strong> يمكنك تنفيذ التوصيات بفريقك الداخلي، أو بالتعاون معنا، أو مع شريك تختاره، دون التزام بخدمات إضافية.</p>
+                            <small>تحتفظ 99 بكامل حقوقها الفكرية في منهجياتها وأدواتها وبرمجياتها وأصولها. طلب المعاينة يعرض بنية المخرجات فقط ولا يشمل تدقيقًا مجانيًا.</small>
+                        </div>
+                        <button type="button" class="btn btn-outline btn-sm"
+                            data-open-panel="request"
+                            data-service-key="deliverable_preview"
+                            data-cta-type="quote_request">اطلب معاينة شكل المخرجات</button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -688,9 +743,9 @@
         <section id="media-archive" class="band band--tinted">
             <div class="container">
                 <div class="sec-head">
-                    <h2 class="sec-title">إحياء الأرشيف الإعلامي</h2>
+                    <h2 class="sec-title">حوّل أرشيفك الإعلامي من عبء تخزين إلى أصل منتج للقيمة</h2>
                     <p class="sec-desc">
-                        نحوّل الأرشيفات الإعلامية غير المستثمرة للقنوات وشركات الإنتاج والبودكاست إلى أصول جاهزة للنشر والتوزيع والترخيص — وفق مسار منضبط يبدأ بالتقييم قبل أي التزام تشغيلي.
+                        نعمل مع القنوات وشركات الإنتاج والبودكاست لتحويل الأرشيفات الإعلامية غير المستثمرة إلى محتوى جاهز للنشر والتوزيع والترخيص — وفق مسار منضبط يبدأ بتدقيق عينة محدد السعر والمدة قبل أي التزام تشغيلي، دون وعود مسبقة بتحقيق إيرادات.
                     </p>
                 </div>
 
@@ -978,6 +1033,7 @@
                             <option value="pages_optimization">فحص وتهيئة صفحات الخدمات — طلب عرض سعر</option>
                             <option value="new_pages">إنشاء صفحات جديدة — طلب عرض سعر</option>
                             <option value="archive_hybrid">تشغيل أرشيف هجين — طلب تقييم</option>
+                            <option value="deliverable_preview">معاينة توضيحية لشكل المخرجات (بلا تدقيق مجاني)</option>
                             <option value="general_contact">استفسار تجاري عام</option>
                         </select>
                     </div>

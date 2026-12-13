@@ -36,6 +36,12 @@ const SERVICE_CATALOG = {
         requiresWebsite: true,
         itemId: "i99_new_pages_addon"
     },
+    deliverable_preview: {
+        ar: "طلب معاينة توضيحية لشكل المخرجات",
+        en: "Deliverable Format Preview Request",
+        requiresWebsite: false,
+        itemId: "i99_deliverable_preview"
+    },
     general_contact: {
         ar: "تواصل تجاري — منتجات 99 التقنية",
         en: "Commercial Inquiry — 99 Tech Solutions",

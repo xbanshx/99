@@ -409,7 +409,14 @@
                         </svg>
                         <div class="radar-tag radar-tag--top"><span class="sig"></span><span>Brand Discovery</span></div>
                         <div class="radar-tag radar-tag--mid"><span class="sig"></span><span>Share of Voice</span></div>
-                        <div class="radar-tag radar-tag--bot"><span class="sig"></span><span>Answer Readiness</span></div>
+                        <div class="radar-query-card">
+                            <div class="radar-query-meta">
+                                <span>Buyer Prompt Simulation</span>
+                                <span class="badge-demo">Illustrative — Not Live Data</span>
+                            </div>
+                            <p class="radar-query-q">"Who are the leading specialists in [your sector] in Saudi Arabia?"</p>
+                            <p class="radar-query-a"><i aria-hidden="true"></i><span>Does your brand appear in this illustrative answer?</span></p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -426,6 +433,26 @@
             </div>
         </nav>
 
+        <!-- Compact 3-Point Market Context Strip -->
+        <section class="market-pulse" aria-label="Market context">
+            <div class="container">
+                <div class="market-pulse-grid">
+                    <div class="pulse-item">
+                        <p class="pulse-title">Shortlisting starts before your website</p>
+                        <p class="pulse-desc">Decision-makers increasingly consult AI assistants while researching and comparing service providers.</p>
+                    </div>
+                    <div class="pulse-item">
+                        <p class="pulse-title">Accuracy matters as much as visibility</p>
+                        <p class="pulse-desc">Understanding how your organization is described helps you spot gaps or outdated details early.</p>
+                    </div>
+                    <div class="pulse-item">
+                        <p class="pulse-title">Arabic and English answers can diverge</p>
+                        <p class="pulse-desc">Brand visibility and cited sources may differ across languages, making a bilingual view essential for regional decisions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- ═══ FAMILY 1: AI VISIBILITY AUDITS & RADAR ═══ -->
         <section id="ai-visibility" class="band">
             <div class="container">
@@ -434,6 +461,23 @@
                     <p class="sec-desc">
                         Whether you need a decisive baseline diagnosis with immediate priorities or an ongoing radar tracking your market position every month — start where your leadership needs clarity most.
                     </p>
+                </div>
+
+                <!-- Interactive Decision Navigator (Diagnosis / Monitoring / Execution) -->
+                <div class="decision-router" aria-label="Service selection guide">
+                    <div class="decision-router-top">
+                        <span class="decision-router-label">Where should you start? Pick your current goal:</span>
+                        <div class="decision-pills" role="group" aria-label="Service goals">
+                            <button type="button" class="decision-pill" data-goal="all" aria-pressed="true">Show All</button>
+                            <button type="button" class="decision-pill" data-goal="diagnosis" aria-pressed="false">1. Diagnosis — Baseline &amp; Action Plan</button>
+                            <button type="button" class="decision-pill" data-goal="monitoring" aria-pressed="false">2. Monitoring — Recurring Competitor Radar</button>
+                            <button type="button" class="decision-pill" data-goal="execution" aria-pressed="false">3. Execution — Optimize Service Pages</button>
+                        </div>
+                    </div>
+                    <div id="decision-cue" class="decision-cue" hidden>
+                        <span id="decision-cue-text"></span>
+                        <a id="decision-cue-link" href="#launch-audit"></a>
+                    </div>
                 </div>
 
                 <div class="audits-duo">
@@ -676,6 +720,17 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="dossier-footer">
+                        <div class="dossier-independence">
+                            <p><strong>Your report is in your hands, and the decision is yours.</strong> Implement the recommendations with your internal team, together with us, or with any partner you choose — with zero obligation for additional services.</p>
+                            <small>99 retains all intellectual property rights in its methodologies, tools, software, and proprietary assets. Preview requests cover report structure only and do not include a free site audit.</small>
+                        </div>
+                        <button type="button" class="btn btn-outline btn-sm"
+                            data-open-panel="request"
+                            data-service-key="deliverable_preview"
+                            data-cta-type="quote_request">Request Deliverable Preview</button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -684,9 +739,9 @@
         <section id="media-archive" class="band band--tinted">
             <div class="container">
                 <div class="sec-head">
-                    <h2 class="sec-title">Media Archive Revival</h2>
+                    <h2 class="sec-title">Turn Your Media Archive From a Storage Burden Into a Value-Generating Asset</h2>
                     <p class="sec-desc">
-                        Turn dormant broadcast, production, and podcast libraries into publishable, monetizable media assets — through a disciplined two-stage path starting with rights and sample evaluation.
+                        We work with broadcasters, production houses, and podcast networks to unlock dormant media libraries for publishing, distribution, and licensing — starting with a fixed-scope sample audit before any ongoing operational commitment, without guaranteeing future revenue.
                     </p>
                 </div>
 
@@ -973,6 +1028,7 @@
                             <option value="pages_optimization">Service Pages AI Optimization — Request Quote</option>
                             <option value="new_pages">New Pages Creation — Request Quote</option>
                             <option value="archive_hybrid">Hybrid Archive Operations — Request Assessment</option>
+                            <option value="deliverable_preview">Deliverable Format Preview (Not a Free Audit)</option>
                             <option value="general_contact">General Commercial Inquiry</option>
                         </select>
                     </div>
