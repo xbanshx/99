@@ -1,19 +1,15 @@
 /* ==========================================================================
-   99 MEDIA & TECH (i99.sa) — ENTERPRISE ANALYTICS, ATTRIBUTION & CRM BRIDGE v2.0
-   Zero visual impact · Zero render blocking · Zero PII · Strict Deduplication
+   99 MEDIA & TECH (i99.sa) — ENTERPRISE PRIVACY-FIRST ANALYTICS BRIDGE v3.0
+   Zero visual impact · Zero render blocking · Strict Allowlist · Zero PII
    --------------------------------------------------------------------------
-   Capabilities:
-   - Single-init guard (prevents duplicate GA4/Clarity initialization)
-   - Google Consent Mode v2 + Global Privacy Control (GPC) & programmatic opt-out
-   - Strict PII Sanitizer (blocks emails, phone numbers, names, free text)
-   - First-Touch (90d localStorage) + Last-Touch (sessionStorage) UTM/Click-ID capture
-   - Official GA4 Recommended Events:
-       file_download · form_start · generate_lead (SERVER-CONFIRMED ONLY!)
-       view_item (services/works/guides) · select_content · contact_whatsapp
-       contact_phone · contact_email · quote_request
-   - Time-window & session deduplication (prevents double-click / duplicate hits)
-   - Automatic CRM-ready attribution hidden fields (lead_id, ga_client_id, UTM)
-   - Debug mode support via ?i99_debug=1 (enables GA4 DebugView debug_mode: true)
+   - Strict Opt-In Consent Mode v2 when <html data-consent-mode="strict">
+     (defaults to DENIED; zero cookies, zero Clarity, zero storage until opt-in)
+   - Respects Global Privacy Control (GPC) & Do Not Track (DNT)
+   - Strict Parameter Allowlist (drops every unknown key + scrubs PII values)
+   - Excludes automated/local/test runs from production sales/lead reports
+   - Stable Commercial Product Funnel Tracking (view_item_list, view_item,
+     select_item, begin_checkout, request_quote; server-confirmed generate_lead)
+   - Never fires `purchase` from client clicks; never leaks mailto/form PII
    ========================================================================== */
 (function () {
     "use strict";
@@ -22,87 +18,226 @@
     window.__i99AnalyticsInit = true;
 
     const CONFIG = {
-        GA4_MEASUREMENT_ID: "G-SBQ4DKVCV8", // Installed once in <head>; never duplicated here
-        CLARITY_ID: "zjf4dy26hv",           // Loaded once on idle if consent granted
-        ATTRIBUTION_TTL_MS: 90 * 24 * 60 * 60 * 1000, // 90 days first-touch retention
-        CLICK_DEDUP_MS: 1200                // Prevents rapid double-click duplicate events
+        GA4_MEASUREMENT_ID: "G-SBQ4DKVCV8",
+        CLARITY_ID: "zjf4dy26hv",
+        ATTRIBUTION_TTL_MS: 90 * 24 * 60 * 60 * 1000,
+        CLICK_DEDUP_MS: 1200
     };
 
     const urlParams = new URLSearchParams(window.location.search);
+    const STRICT_CONSENT = document.documentElement.getAttribute("data-consent-mode") === "strict";
     const DEBUG_MODE = urlParams.get("i99_debug") === "1" || urlParams.get("gtm_debug") !== null;
 
-    // -----------------------------------------------------------------------
-    // 1. PRIVACY & CONSENT MANAGEMENT (Respects GPC + stored user preference)
-    // -----------------------------------------------------------------------
-    const readConsent = () => {
-        try {
-            if (navigator.globalPrivacyControl === true) return false;
-            const saved = localStorage.getItem("i99_analytics_consent");
-            if (saved === "denied") return false;
-            return true;
-        } catch (_) {
-            return true;
-        }
+    const isTestTraffic = () => {
+        const h = (window.location.hostname || "").toLowerCase();
+        return (
+            h === "localhost" ||
+            h === "127.0.0.1" ||
+            h === "::1" ||
+            h.endsWith(".local") ||
+            navigator.webdriver === true ||
+            urlParams.get("i99_test") === "1" ||
+            DEBUG_MODE
+        );
     };
 
-    let consentGranted = readConsent();
+    // -----------------------------------------------------------------------
+    // 1. PRIVACY & CONSENT MANAGEMENT (Default-Denied in strict mode + GPC/DNT)
+    // -----------------------------------------------------------------------
+    const CONSENT_KEY = "i99_analytics_consent";
 
-    const applyConsentState = (granted) => {
-        consentGranted = Boolean(granted);
+    const isBrowserOptOut = () =>
+        navigator.globalPrivacyControl === true ||
+        navigator.doNotTrack === "1" ||
+        window.doNotTrack === "1";
+
+    const readConsentDecision = () => {
+        if (isBrowserOptOut()) return "denied";
         try {
-            localStorage.setItem("i99_analytics_consent", consentGranted ? "granted" : "denied");
+            const saved = localStorage.getItem(CONSENT_KEY);
+            if (saved === "granted" || saved === "denied") return saved;
         } catch (_) {}
+        return STRICT_CONSENT ? "unset" : "granted";
+    };
+
+    let consentDecision = readConsentDecision();
+    let consentGranted = consentDecision === "granted";
+
+    const clearTrackingStorageAndCookies = () => {
+        try {
+            localStorage.removeItem("i99_first_touch");
+            sessionStorage.removeItem("i99_last_touch");
+        } catch (_) {}
+
+        try {
+            const names = document.cookie
+                .split(";")
+                .map((c) => c.split("=")[0].trim())
+                .filter((n) => /^(_ga|_gid|_gat|_clck|_clsk)/.test(n));
+            const host = window.location.hostname;
+            const rootDomain = host.split(".").slice(-2).join(".");
+            names.forEach((name) => {
+                document.cookie = `${name}=; Max-Age=0; path=/; SameSite=Lax`;
+                if (host && host !== "localhost" && !/^\d+\.\d+\.\d+\.\d+$/.test(host)) {
+                    document.cookie = `${name}=; Max-Age=0; path=/; domain=.${host}; SameSite=Lax`;
+                    document.cookie = `${name}=; Max-Age=0; path=/; domain=.${rootDomain}; SameSite=Lax`;
+                }
+            });
+        } catch (_) {}
+    };
+
+    let gtagInitialized = false;
+
+    const ensureGtagLoaded = () => {
+        if (!STRICT_CONSENT || !consentGranted || gtagInitialized) return;
+        gtagInitialized = true;
         if (typeof window.gtag === "function") {
-            window.gtag("consent", "update", {
-                analytics_storage: consentGranted ? "granted" : "denied",
-                ad_storage: consentGranted ? "granted" : "denied",
-                ad_user_data: consentGranted ? "granted" : "denied",
-                ad_personalization: consentGranted ? "granted" : "denied"
+            window.gtag("js", new Date());
+            window.gtag("config", CONFIG.GA4_MEASUREMENT_ID, {
+                send_page_view: false,
+                allow_google_signals: false,
+                allow_ad_personalization_signals: false
             });
         }
-        if (typeof window.clarity === "function") {
-            try { window.clarity("consent", consentGranted); } catch (_) {}
+        if (!isTestTraffic() && !document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+            const s = document.createElement("script");
+            s.async = true;
+            s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(CONFIG.GA4_MEASUREMENT_ID)}`;
+            document.head.appendChild(s);
         }
-        if (consentGranted) scheduleClarityLoad();
     };
 
-    // Apply initial Consent Mode v2 state cleanly if denied/GPC
-    if (!consentGranted && typeof window.gtag === "function") {
+    const syncGtagConsent = (granted) => {
+        if (typeof window.gtag !== "function") return;
         window.gtag("consent", "update", {
-            analytics_storage: "denied",
+            analytics_storage: granted ? "granted" : "denied",
             ad_storage: "denied",
             ad_user_data: "denied",
             ad_personalization: "denied"
         });
-    }
+    };
+
+    const applyConsentState = (granted) => {
+        const allow = Boolean(granted) && !isBrowserOptOut();
+        consentGranted = allow;
+        consentDecision = allow ? "granted" : "denied";
+
+        try {
+            localStorage.setItem(CONSENT_KEY, consentDecision);
+        } catch (_) {}
+
+        if (allow) {
+            ensureGtagLoaded();
+        }
+        syncGtagConsent(allow);
+
+        if (typeof window.clarity === "function") {
+            try { window.clarity("consent", allow); } catch (_) {}
+        }
+
+        if (allow) {
+            captureAttribution();
+            sendCleanPageView();
+            scheduleClarityLoad();
+            trackProductCatalogList();
+        } else {
+            clearTrackingStorageAndCookies();
+        }
+
+        document.dispatchEvent(new CustomEvent("i99:consentchange", { detail: { granted: allow, decision: consentDecision } }));
+    };
+
+    // Enforce initial consent state immediately
+    syncGtagConsent(consentGranted);
 
     // -----------------------------------------------------------------------
-    // 2. STRICT PII SANITIZER (Zero personal data ever reaches GA4/Clarity)
+    // 2. STRICT ALLOWLIST PARAMETER SANITIZER (Zero PII Ever Leaves Browser)
     // -----------------------------------------------------------------------
+    const ALLOWED_PARAMS = new Set([
+        "division",
+        "page_language",
+        "device_category",
+        "acq_source",
+        "acq_medium",
+        "acq_campaign",
+        "first_landing_page",
+        "item_id",
+        "item_name",
+        "item_category",
+        "item_list_id",
+        "item_list_name",
+        "product_family",
+        "currency",
+        "value",
+        "cta_type",
+        "placement",
+        "payment_provider",
+        "quote_channel",
+        "contact_method",
+        "from_estimator",
+        "file_name",
+        "file_extension",
+        "link_domain",
+        "content_type",
+        "form_id",
+        "form_name",
+        "form_destination",
+        "lead_id",
+        "service_category",
+        "lead_channel",
+        "terms_version",
+        "traffic_type",
+        "debug_mode",
+        "items"
+    ]);
+
     const EMAIL_RE = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
     const PHONE_RE = /(\+?\d[\d\s\-()]{7,}\d)/;
-    const FORBIDDEN_KEYS = new Set(["name", "full_name", "email", "phone", "mobile", "whatsapp_number", "message", "notes", "user_email", "user_phone"]);
+    const QUERY_OR_SCHEME_RE = /^(mailto:|tel:|javascript:)|\?.*=/i;
+
+    const sanitizeScalar = (v) => {
+        if (typeof v === "number") return Number.isFinite(v) ? v : undefined;
+        if (typeof v === "boolean") return v;
+        const str = String(v).trim().slice(0, 90);
+        if (!str || EMAIL_RE.test(str) || PHONE_RE.test(str) || QUERY_OR_SCHEME_RE.test(str)) {
+            return undefined;
+        }
+        return str;
+    };
+
+    const sanitizeItem = (item) => {
+        if (!item || typeof item !== "object") return null;
+        const out = {};
+        ["item_id", "item_name", "item_category", "currency", "price", "quantity"].forEach((k) => {
+            if (item[k] === undefined || item[k] === null || item[k] === "") return;
+            const v = sanitizeScalar(item[k]);
+            if (v !== undefined) out[k] = v;
+        });
+        return out.item_id ? out : null;
+    };
 
     const sanitizeParams = (obj) => {
         const clean = {};
         if (!obj || typeof obj !== "object") return clean;
-        for (const [k, v] of Object.entries(obj)) {
-            if (v === undefined || v === null || v === "") continue;
-            const key = String(k).toLowerCase().replace(/[^a-z0-9_]/g, "_").slice(0, 40);
-            if (FORBIDDEN_KEYS.has(key)) continue;
-            if (typeof v === "number" || typeof v === "boolean") {
-                clean[key] = v;
-            } else {
-                const str = String(v).trim().slice(0, 100);
-                if (EMAIL_RE.test(str) || PHONE_RE.test(str)) continue;
-                clean[key] = str;
+        for (const [rawKey, rawVal] of Object.entries(obj)) {
+            if (rawVal === undefined || rawVal === null || rawVal === "") continue;
+            const key = String(rawKey).toLowerCase().replace(/[^a-z0-9_]/g, "_").slice(0, 40);
+            if (!ALLOWED_PARAMS.has(key)) continue;
+
+            if (key === "items" && Array.isArray(rawVal)) {
+                const safeItems = rawVal.map(sanitizeItem).filter(Boolean).slice(0, 12);
+                if (safeItems.length) clean.items = safeItems;
+                continue;
             }
+
+            const val = sanitizeScalar(rawVal);
+            if (val !== undefined) clean[key] = val;
         }
         return clean;
     };
 
     // -----------------------------------------------------------------------
-    // 3. ATTRIBUTION ENGINE (First-Touch 90d + Last-Touch Session + GA Client ID)
+    // 3. ATTRIBUTION ENGINE (Runs ONLY when consentGranted === true)
     // -----------------------------------------------------------------------
     const TRACKED_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid", "ttclid", "li_fat_id"];
 
@@ -115,6 +250,7 @@
 
     const getDivision = () => {
         const p = window.location.pathname.toLowerCase();
+        if (p.startsWith("/tech/products")) return "tech_products";
         if (p.startsWith("/media")) return "media";
         if (p.startsWith("/tech")) return "tech";
         if (p.startsWith("/insights")) return "insights";
@@ -124,6 +260,7 @@
     const getPageLanguage = () => (document.documentElement.lang === "en" ? "en" : "ar");
 
     const getGAClientId = () => {
+        if (!consentGranted) return "";
         try {
             const match = document.cookie.match(/(?:^|;\s*)_ga=GA\d\.\d\.(\d+\.\d+)/);
             return match ? match[1] : "";
@@ -146,6 +283,7 @@
     };
 
     const captureAttribution = () => {
+        if (!consentGranted) return;
         const now = Date.now();
         const found = {};
         let hasCampaign = false;
@@ -164,8 +302,6 @@
                 utm_source: found.utm_source || (found.gclid ? "google" : found.fbclid ? "meta" : found.ttclid ? "tiktok" : found.li_fat_id ? "linkedin" : (refHost || "direct")),
                 utm_medium: found.utm_medium || (found.gclid || found.fbclid || found.ttclid || found.li_fat_id ? "cpc" : (refHost && refHost !== "direct" ? "referral" : "none")),
                 utm_campaign: found.utm_campaign || "(none)",
-                utm_content: found.utm_content || "",
-                utm_term: found.utm_term || "",
                 landing_page: landing,
                 referrer_host: refHost || "direct",
                 captured_at: new Date(now).toISOString()
@@ -173,7 +309,6 @@
             found
         );
 
-        // First-touch persistence (90 days in localStorage)
         try {
             const existingRaw = localStorage.getItem("i99_first_touch");
             let validFirst = null;
@@ -186,7 +321,6 @@
             }
         } catch (_) {}
 
-        // Session / Last-touch persistence
         try {
             if (hasCampaign || !sessionStorage.getItem("i99_last_touch")) {
                 sessionStorage.setItem("i99_last_touch", JSON.stringify(snapshot));
@@ -195,6 +329,7 @@
     };
 
     const getAttribution = () => {
+        if (!consentGranted) return { first: {}, last: {} };
         let first = {}, last = {};
         try { first = JSON.parse(localStorage.getItem("i99_first_touch") || "{}"); } catch (_) {}
         try { last = JSON.parse(sessionStorage.getItem("i99_last_touch") || "{}"); } catch (_) {}
@@ -209,16 +344,45 @@
     };
 
     // -----------------------------------------------------------------------
-    // 4. DEDUPLICATED EVENT DISPATCHER (GA4 + Clarity — ZERO DUPLICATION)
+    // 4. CENTRALIZED DEDUPLICATED EVENT DISPATCHER (Strict Allowlist Only)
     // -----------------------------------------------------------------------
     const recentEvents = new Map();
     const sessionOnceKeys = new Set();
+    let pageViewSent = false;
+
+    const sendCleanPageView = () => {
+        if (!STRICT_CONSENT || !consentGranted || pageViewSent) return;
+        pageViewSent = true;
+        if (typeof window.gtag === "function") {
+            const cleanUrl = window.location.origin + window.location.pathname;
+            const cfg = {
+                page_location: cleanUrl,
+                page_path: window.location.pathname,
+                page_title: document.title,
+                allow_google_signals: false,
+                allow_ad_personalization_signals: false
+            };
+            if (isTestTraffic()) {
+                cfg.traffic_type = "internal_test";
+                cfg.debug_mode = true;
+            }
+            window.gtag("event", "page_view", cfg);
+        }
+    };
 
     const track = (eventName, rawParams, opts) => {
         if (!consentGranted || !eventName) return false;
         const options = opts || {};
 
-        // Once-per-session / once-per-page dedup
+        // Never emit client-side `purchase` events (must be server-verified only!)
+        if (eventName === "purchase" && !options.serverConfirmed) return false;
+
+        // Suppress production conversion events during local/automated tests
+        const testEnv = isTestTraffic();
+        if (testEnv && (eventName === "generate_lead" || eventName === "purchase")) {
+            return false;
+        }
+
         if (options.onceKey) {
             const sk = `${eventName}:${options.onceKey}`;
             if (sessionOnceKeys.has(sk)) return false;
@@ -229,7 +393,6 @@
             sessionOnceKeys.add(sk);
         }
 
-        // Time-window rapid-click dedup
         const dedupKey = `${eventName}:${options.dedupKey || ""}`;
         const now = Date.now();
         const prev = recentEvents.get(dedupKey);
@@ -254,31 +417,30 @@
             rawParams || {}
         ));
 
-        if (DEBUG_MODE) payload.debug_mode = true;
+        if (testEnv) {
+            payload.traffic_type = "internal_test";
+            payload.debug_mode = true;
+        } else if (DEBUG_MODE) {
+            payload.debug_mode = true;
+        }
 
-        // Send ONCE via gtag (GA4); NEVER double-push to dataLayer alongside gtag!
         if (typeof window.gtag === "function") {
             window.gtag("event", eventName, payload);
         }
 
-        // Mirror clean event name + safe tags to Microsoft Clarity
         if (typeof window.clarity === "function") {
             try {
                 window.clarity("event", eventName);
                 if (payload.division) window.clarity("set", "division", payload.division);
-                if (payload.page_language) window.clarity("set", "language", payload.page_language);
-                if (payload.acq_source) window.clarity("set", "acq_source", payload.acq_source);
+                if (payload.item_id) window.clarity("set", "item_id", payload.item_id);
             } catch (_) {}
         }
 
-        if (DEBUG_MODE && window.console) {
-            console.info("[i99 Analytics]", eventName, payload);
-        }
         return true;
     };
 
     // -----------------------------------------------------------------------
-    // 5. CRM-READY FORM ENRICHMENT (Hidden attribution + lead_id + ga_client_id)
+    // 5. CRM-READY FORM ENRICHMENT (Skipped on custom privacy-isolated forms)
     // -----------------------------------------------------------------------
     const setHiddenField = (form, name, value) => {
         let inp = form.querySelector(`input[name="${name}"]`);
@@ -292,7 +454,9 @@
     };
 
     const prepareFormForSubmission = (form) => {
-        if (!form) return { leadId: generateLeadId(getDivision()), clientId: getGAClientId() };
+        if (!form || form.getAttribute("data-analytics-custom") === "true") {
+            return { leadId: generateLeadId(getDivision()), clientId: "" };
+        }
         const div = getDivision();
         const leadId = generateLeadId(div);
         const clientId = getGAClientId();
@@ -317,15 +481,55 @@
     };
 
     // -----------------------------------------------------------------------
-    // 6. DOM INTERACTION LISTENERS (Clicks, PDF, Form Start, Sections, Estimator)
+    // 6. COMMERCIAL PRODUCT CATALOG & DOM INTERACTION LISTENERS
     // -----------------------------------------------------------------------
+    const extractProductMeta = (el) => {
+        const card = el && el.closest ? el.closest("[data-product-id]") : null;
+        if (!card) return null;
+        const priceNum = Number(card.getAttribute("data-product-price"));
+        const meta = {
+            item_id: card.getAttribute("data-product-id") || "",
+            item_name: card.getAttribute("data-product-name") || "",
+            item_category: card.getAttribute("data-product-family") || "tech_products",
+            currency: "SAR"
+        };
+        if (Number.isFinite(priceNum) && priceNum > 0) meta.value = priceNum;
+        return meta;
+    };
+
+    const trackProductCatalogList = () => {
+        if (!consentGranted) return;
+        const cards = Array.from(document.querySelectorAll("[data-product-id]"));
+        if (!cards.length) return;
+        const items = cards.map((card) => {
+            const p = Number(card.getAttribute("data-product-price"));
+            const it = {
+                item_id: card.getAttribute("data-product-id"),
+                item_name: card.getAttribute("data-product-name"),
+                item_category: card.getAttribute("data-product-family") || "tech_products",
+                currency: "SAR"
+            };
+            if (Number.isFinite(p) && p > 0) it.price = p;
+            return it;
+        });
+        track(
+            "view_item_list",
+            {
+                item_list_id: "i99_tech_products_catalog",
+                item_list_name: "99_tech_products",
+                items
+            },
+            { onceKey: "tech_products_catalog" }
+        );
+    };
+
     const detectPlacement = (el) => {
         if (!el || !el.closest) return "body";
-        if (el.closest("header, .cinema-header, .site-header, .portal-header, .guide-header")) return "header";
-        if (el.closest("footer, .cinema-footer, .site-footer, .portal-footer, .guide-footer")) return "footer";
+        if (el.closest("header, .cinema-header, .site-header, .portal-header, .guide-header, .prod-header")) return "header";
+        if (el.closest("footer, .cinema-footer, .site-footer, .portal-footer, .guide-footer, .prod-footer")) return "footer";
         if (el.closest("#media-estimator")) return "estimator";
         if (el.closest("#act-slate, #tech-contact")) return "contact_section";
-        if (el.closest("#act-theater, .hero-section")) return "hero";
+        if (el.closest("#act-theater, .hero-section, .prod-hero")) return "hero";
         if (el.closest("#act-director, #tech-capabilities")) return "services_section";
         if (el.closest("#act-synergy")) return "synergy_section";
         if (el.closest(".guide-cta-box")) return "guide_cta";
@@ -333,11 +537,9 @@
     };
 
     const bindListeners = () => {
-        // Pre-populate hidden attribution fields on load (refreshed again on submit)
         document.querySelectorAll("form").forEach((form) => {
+            if (form.getAttribute("data-analytics-custom") === "true") return;
             prepareFormForSubmission(form);
-
-            // Track custom enriched `inquiry_form_start` ONCE per form per session (avoids collision with GA4 auto Enhanced Measurement `form_start`)
             const onFormStart = () => {
                 const formId = form.id || "inquiry_form";
                 track(
@@ -353,34 +555,56 @@
             form.addEventListener("input", onFormStart, { once: true, passive: true });
         });
 
-        // Delegated click tracking (WhatsApp, Phone, Email, PDF Download, Portal, Works, Estimator)
         document.addEventListener("click", (e) => {
             const target = e.target;
             if (!target || !target.closest) return;
 
-            // 1) Anchor clicks
             const link = target.closest("a");
             if (link) {
                 const rawHref = link.getAttribute("href") || "";
                 const placement = detectPlacement(link);
+                const ctaType = link.getAttribute("data-cta-type") || "";
+                const prodMeta = extractProductMeta(link);
+
+                // Dedicated Commercial Product Funnel CTAs on /tech/products/
+                if (prodMeta && ctaType === "paylink_checkout") {
+                    track(
+                        "select_item",
+                        Object.assign({}, prodMeta, { cta_type: "paylink_checkout", placement }),
+                        { dedupKey: `sel_${prodMeta.item_id}` }
+                    );
+                    track(
+                        "begin_checkout",
+                        Object.assign({}, prodMeta, {
+                            payment_provider: "paylink",
+                            cta_type: "paylink_checkout",
+                            placement,
+                            items: [{ item_id: prodMeta.item_id, item_name: prodMeta.item_name, item_category: prodMeta.item_category, price: prodMeta.value, quantity: 1 }]
+                        }),
+                        { dedupKey: `chk_${prodMeta.item_id}` }
+                    );
+                    return;
+                }
+
+                if (prodMeta && ctaType === "quote_request") {
+                    track(
+                        "select_item",
+                        Object.assign({}, prodMeta, { cta_type: "quote_request", placement }),
+                        { dedupKey: `sel_${prodMeta.item_id}` }
+                    );
+                    track(
+                        "request_quote",
+                        Object.assign({}, prodMeta, { quote_channel: "email_quote", cta_type: "quote_request", placement }),
+                        { dedupKey: `req_${prodMeta.item_id}` }
+                    );
+                    return;
+                }
 
                 if (rawHref.includes("wa.me/")) {
                     const isEstimatorWa = link.id === "est-wa-btn";
-                    track(
-                        "contact_whatsapp",
-                        {
-                            contact_method: "whatsapp",
-                            placement,
-                            from_estimator: isEstimatorWa
-                        },
-                        { dedupKey: `wa_${placement}` }
-                    );
+                    track("contact_whatsapp", { contact_method: "whatsapp", placement, from_estimator: isEstimatorWa }, { dedupKey: `wa_${placement}` });
                     if (isEstimatorWa) {
-                        track(
-                            "quote_request",
-                            { quote_channel: "whatsapp_estimator", placement: "estimator" },
-                            { dedupKey: "quote_wa" }
-                        );
+                        track("quote_request", { quote_channel: "whatsapp_estimator", placement: "estimator" }, { dedupKey: "quote_wa" });
                     }
                     return;
                 }
@@ -395,91 +619,62 @@
                     return;
                 }
 
-                // Robust PDF detection (works WITH query strings like ?v=2026! Uses `profile_download` to avoid collision with GA4 auto Enhanced Measurement `file_download`)
                 try {
                     const resolved = new URL(rawHref, window.location.href);
                     if (resolved.pathname.toLowerCase().endsWith(".pdf")) {
                         const fileName = resolved.pathname.split("/").pop() || "99-Profile-final.pdf";
-                        track(
-                            "profile_download",
-                            {
-                                file_name: fileName,
-                                file_extension: "pdf",
-                                link_domain: resolved.hostname,
-                                placement
-                            },
-                            { dedupKey: `pdf_${fileName}_${placement}` }
-                        );
+                        track("profile_download", { file_name: fileName, file_extension: "pdf", link_domain: resolved.hostname, placement }, { dedupKey: `pdf_${fileName}_${placement}` });
                         return;
                     }
                 } catch (_) {}
 
-                // Portal doorway enter
                 if (link.classList.contains("doorway")) {
-                    track(
-                        "select_content",
-                        { content_type: "division_doorway", item_id: link.getAttribute("data-world") || rawHref },
-                        { dedupKey: `door_${rawHref}` }
-                    );
+                    track("select_content", { content_type: "division_doorway", item_id: link.getAttribute("data-world") || "doorway" }, { dedupKey: `door_${rawHref}` });
                     return;
                 }
 
-                // External portfolio/product showcase clicks (e.g. EXOX.AI)
-                if (rawHref.includes("exox.ai")) {
-                    track(
-                        "select_content",
-                        { content_type: "portfolio_product", item_id: "exox_ai", placement },
-                        { dedupKey: `exox_${placement}` }
-                    );
-                    return;
-                }
-
-                // Service discipline -> request CTA
                 if (link.id === "brief-cta") {
-                    track(
-                        "quote_request",
-                        { quote_channel: "discipline_cta", placement: "services_section" },
-                        { dedupKey: "discipline_cta" }
-                    );
+                    track("quote_request", { quote_channel: "discipline_cta", placement: "services_section" }, { dedupKey: "discipline_cta" });
                     return;
                 }
             }
 
-            // 2) Service discipline selector tabs (Media Act III or Tech Capabilities)
             const serviceTab = target.closest(".dir-row, .cap-tab, .service-tab");
             if (serviceTab) {
                 const svcId = serviceTab.getAttribute("data-scene") || serviceTab.getAttribute("data-cap") || serviceTab.getAttribute("data-tab") || "service_item";
-                track(
-                    "view_item",
-                    { item_category: "service_discipline", item_id: svcId },
-                    { onceKey: `svc_${svcId}` }
-                );
+                track("view_item", { item_category: "service_discipline", item_id: svcId }, { onceKey: `svc_${svcId}` });
                 return;
             }
 
-            // 3) 30-Second Estimator interactions & pre-fill quote button
             const estChip = target.closest(".est-chip");
             if (estChip) {
-                track(
-                    "select_content",
-                    { content_type: "quote_estimator_option", item_id: estChip.getAttribute("data-val") || "option" },
-                    { onceKey: "estimator_started" }
-                );
+                track("select_content", { content_type: "quote_estimator_option", item_id: estChip.getAttribute("data-val") || "option" }, { onceKey: "estimator_started" });
                 return;
             }
 
             const estFillBtn = target.closest("#est-fill-btn");
             if (estFillBtn) {
-                track(
-                    "quote_request",
-                    { quote_channel: "form_prefill_estimator", placement: "estimator" },
-                    { dedupKey: "quote_prefill" }
-                );
+                track("quote_request", { quote_channel: "form_prefill_estimator", placement: "estimator" }, { dedupKey: "quote_prefill" });
             }
         }, { passive: true });
 
-        // Track key Services & Portfolio section visibility ONCE per page via IntersectionObserver
+        // Product card visibility tracking (stable product IDs)
         if ("IntersectionObserver" in window) {
+            const productCards = Array.from(document.querySelectorAll("[data-product-id]"));
+            if (productCards.length) {
+                const pio = new IntersectionObserver((entries, observer) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting || !consentGranted) return;
+                        const meta = extractProductMeta(entry.target);
+                        if (meta && meta.item_id) {
+                            track("view_item", meta, { onceKey: `prod_${meta.item_id}` });
+                        }
+                        observer.unobserve(entry.target);
+                    });
+                }, { threshold: 0.35 });
+                productCards.forEach((c) => pio.observe(c));
+            }
+
             const sectionTargets = [
                 { selector: "#media-partners", type: "portfolio_partners", id: "media_partners_gallery" },
                 { selector: "#act-director", type: "services_showcase", id: "media_5_disciplines" },
@@ -490,14 +685,10 @@
             ];
             const io = new IntersectionObserver((entries, observer) => {
                 entries.forEach((entry) => {
-                    if (!entry.isIntersecting) return;
+                    if (!entry.isIntersecting || !consentGranted) return;
                     const cfg = sectionTargets.find((s) => entry.target.matches(s.selector));
                     if (cfg) {
-                        track(
-                            "view_item",
-                            { item_category: cfg.type, item_id: cfg.id },
-                            { onceKey: `sec_${cfg.id}` }
-                        );
+                        track("view_item", { item_category: cfg.type, item_id: cfg.id }, { onceKey: `sec_${cfg.id}` });
                     }
                     observer.unobserve(entry.target);
                 });
@@ -509,19 +700,22 @@
             });
         }
 
-        // Guide article view event on /insights/* pages
         if (window.location.pathname.startsWith("/insights/") && window.location.pathname !== "/insights/") {
             const slug = window.location.pathname.replace(/^\/insights\/|\/$/g, "");
             track("view_item", { item_category: "authority_guide", item_id: slug }, { onceKey: `guide_${slug}` });
         }
+
+        if (consentGranted) {
+            trackProductCatalogList();
+        }
     };
 
     // -----------------------------------------------------------------------
-    // 7. IDLE-DEFERRED CLARITY LOADER (Single-install guard + consent check)
+    // 7. IDLE-DEFERRED CLARITY LOADER (ONLY AFTER EXPLICIT CONSENT!)
     // -----------------------------------------------------------------------
     let clarityLoaded = false;
     const scheduleClarityLoad = () => {
-        if (clarityLoaded || !consentGranted || !CONFIG.CLARITY_ID) return;
+        if (clarityLoaded || !consentGranted || !CONFIG.CLARITY_ID || isTestTraffic()) return;
         if (document.querySelector('script[src*="clarity.ms/tag/"]')) {
             clarityLoaded = true;
             return;
@@ -540,47 +734,49 @@
     };
 
     // -----------------------------------------------------------------------
-    // 8. PUBLIC API FOR SERVER-CONFIRMED LEADS, CRM & PRIVACY CONTROLS
+    // 8. PUBLIC API
     // -----------------------------------------------------------------------
     window.i99Analytics = {
-        version: "2.1.0",
+        version: "3.0.0",
+        strictConsent: STRICT_CONSENT,
         debug: DEBUG_MODE,
+        isTestTraffic,
         prepareFormForSubmission,
         getAttribution,
         getGAClientId,
         setConsent: applyConsentState,
         hasConsent: () => consentGranted,
+        getConsentDecision: () => consentDecision,
         trackEvent: track,
 
-        // MUST be called ONLY AFTER backend/Web3Forms confirms HTTP 200 + success!
-        // Fires official GA4 `generate_lead` EXACTLY ONCE per confirmed submission (zero duplication).
-        trackLeadConfirmed: ({ formId, division, scope, leadId }) => {
+        // MUST be called ONLY AFTER backend confirms HTTP 200/201!
+        trackLeadConfirmed: ({ formId, division, scope, leadId, itemId, value }) => {
             const lid = leadId || generateLeadId(division || getDivision());
-            track(
-                "generate_lead",
-                {
-                    lead_id: lid,
-                    form_id: formId || "inquiry_form",
-                    division: division || getDivision(),
-                    service_category: scope || "general_inquiry",
-                    lead_channel: "website_form",
-                    currency: "SAR"
-                },
-                { onceKey: `lead_${lid}` }
-            );
+            const params = {
+                lead_id: lid,
+                form_id: formId || "inquiry_form",
+                division: division || getDivision(),
+                service_category: scope || "general_inquiry",
+                lead_channel: "website_form",
+                currency: "SAR"
+            };
+            if (itemId) params.item_id = itemId;
+            if (typeof value === "number" && Number.isFinite(value) && value > 0) params.value = value;
+            track("generate_lead", params, { onceKey: `lead_${lid}`, serverConfirmed: true });
             return lid;
         }
     };
 
-    // Initialize immediately (lightweight)
-    captureAttribution();
-    if (DEBUG_MODE && typeof window.gtag === "function") {
-        window.gtag("config", CONFIG.GA4_MEASUREMENT_ID, { debug_mode: true });
+    if (consentGranted) {
+        ensureGtagLoaded();
+        captureAttribution();
+        sendCleanPageView();
+        scheduleClarityLoad();
     }
+
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", bindListeners);
     } else {
         bindListeners();
     }
-    scheduleClarityLoad();
 })();

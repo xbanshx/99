@@ -36,6 +36,9 @@
 - [99 Home Portal](https://www.i99.sa/): Entry hub for 99 Media & Tech
 - [99 Media House](https://www.i99.sa/media/): Broadcast, cinema, AI video, PR, and 30-second project estimator
 - [99 Tech & AI](https://www.i99.sa/tech/): Enterprise AI agents, Arabic NLP, SaaS, EXOX, PRCI, FIRX
+- [حلول ومنتجات 99 التقنية (العربية)](https://www.i99.sa/tech/products/): حلول قياس وتطوير ظهور الشركات في البحث بالذكاء الاصطناعي (تدقيق الانطلاق 2,900 ر.س، التدقيق التنفيذي 7,500 ر.س، رادار الظهور الشهري 1,500 ر.س، الرادار السنوي 15,000 ر.س لـ12 تقريرًا)، إحياء الأرشيف الإعلامي (تدقيق عينة 9,000 ر.س، والتشغيل الهجين 7,500 ر.س شهريًا + 15% بعد التقييم)، وفحص وتهيئة صفحات الخدمات وإنشاء صفحات جديدة بعرض سعر. الأسعار بالريال السعودي شاملة الضريبة، متاحة أونلاين عالميًا دون ضمان ظهور أو ترشيح.
+- [99 Tech Commercial Solutions (English)](https://www.i99.sa/tech/products/en/): AI search visibility audits (Launch Audit 2,900 SAR, Executive Audit 7,500 SAR, Monthly Radar 1,500 SAR, Annual Radar 15,000 SAR for 12 reports), Media Archive Revival (Sample Audit 9,000 SAR, Hybrid Operations 7,500 SAR/month + 15% post-audit), and custom-quoted Service Pages AI Optimization & New Pages Creation. VAT-inclusive SAR pricing, delivered online worldwide, without guaranteed AI placement.
+- [شروط خدمة رادار الظهور السنوي / Annual Radar Terms](https://www.i99.sa/tech/products/terms/) · [English Terms](https://www.i99.sa/tech/products/en/terms/): Fixed-term annual package terms with no automatic renewal.
 - [99 Insights Hub](https://www.i99.sa/insights/): Saudi market authority guides
 - [AI Video Production Guide in Saudi Arabia](https://www.i99.sa/insights/ai-video-saudi/)
 - [Corporate Film & Broadcast Guide in Jeddah](https://www.i99.sa/insights/corporate-film-jeddah/)

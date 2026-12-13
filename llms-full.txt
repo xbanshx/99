@@ -92,6 +92,21 @@ Since 2014, **99 Media** has operated as a full-scale Saudi television, cinema, 
 3. **FIRX — Enterprise AI Governance & Verifiable Actions Platform (منصة حوكمة وأمان وكلاء الذكاء الاصطناعي)**
    - Enforces compliance policies, verifiable execution logs, audit trails, and Zero-Trust guardrails over autonomous AI agents.
 
+### Commercial Technical Solutions & Packages (`https://www.i99.sa/tech/products/` · English: `https://www.i99.sa/tech/products/en/`)
+All prices are in Saudi Riyals (**SAR**), **VAT-inclusive**, delivered **100% online** across Saudi Arabia, the Middle East, and worldwide. **Transparency boundary:** 99 Tech provides documented visibility measurement, clear gap analysis, and evidence-backed improvement plans without guaranteeing AI platform visibility, recommendations, or rankings.
+1. **AI Search Visibility Audits & Radar (الظهور في إجابات الذكاء الاصطناعي):**
+   - **Launch Audit (تدقيق الانطلاق):** 2,900 SAR, one-time, delivered in 7 business days — comprehensive diagnosis of brand presence in AI search, competitor gap analysis, and prioritized 30-day action roadmap.
+   - **Executive Audit (التدقيق التنفيذي):** 7,500 SAR, one-time, delivered in 14 business days — full strategic diagnosis plus executive decision session, 30-day implementation follow-up, and shareable readiness card (with client permission).
+   - **Visibility Radar — Monthly (رادار الظهور — شهري):** 1,500 SAR per single report for one website — competitive visibility tracking and focused next priorities, with no automatic renewal.
+   - **Visibility Radar — Annual (رادار الظهور — سنوي):** 15,000 SAR for 12 monthly reports for one website (saves 3,000 SAR) — year-round monthly tracking with first report delivered within 14 business days of service start, fixed-term with no automatic renewal. Standalone Terms: `https://www.i99.sa/tech/products/terms/` (AR) and `https://www.i99.sa/tech/products/en/terms/` (EN).
+2. **Media Archive Revival (إحياء الأرشيف الإعلامي):**
+   - **Archive Sample Audit (تدقيق عينة أرشيف):** 9,000 SAR, delivered in 14 days for a 20–50 hour sample — rights inventory, indexing and transcription, curated publishable highlights, and realistic operating plan without unverified revenue promises.
+   - **Hybrid Archive Operations (تشغيل أرشيف هجين):** 7,500 SAR/month + 15% of net revenue — initiated only by custom quote after sample audit and rights verification. Post-audit revenue-share launch (30–40% for 90 days) and licensing (20% commission) are available by standalone contract.
+3. **Service Pages AI Optimization (فحص وتهيئة صفحات الخدمات):**
+   - One-time custom-quoted engagement (no subscription or annual lock-in): pre-optimization baseline evaluation, agreed improvements to clarity and AI discoverability on agreed pages, and post-implementation impact verification.
+4. **New Pages Creation (إنشاء صفحات جديدة):**
+   - Optional separately quoted add-on for standalone service or corporate pages, proposed only when evaluation confirms clear commercial need and never started without client approval.
+
 ---
 
 ## 4. Frequently Asked Questions (Arabic & English Summary for AEO)

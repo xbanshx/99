@@ -249,8 +249,10 @@ def audit_pages(base_url, paths, is_live):
                 page_issues.append("Missing OpenGraph metadata (og:title / og:description / og:image)")
             if len(data["h1s"]) != 1:
                 page_issues.append(f"Expected exactly 1 H1, found {len(data['h1s'])}")
-            if data["lang"] != "ar" or data["dir"] != "rtl":
-                page_issues.append(f"Unexpected default lang/dir: {data['lang']}/{data['dir']}")
+            is_en_route = "/en/" in path or path.endswith("/en")
+            expected_lang, expected_dir = ("en", "ltr") if is_en_route else ("ar", "rtl")
+            if data["lang"] != expected_lang or data["dir"] != expected_dir:
+                page_issues.append(f"Unexpected default lang/dir: {data['lang']}/{data['dir']} (expected {expected_lang}/{expected_dir})")
 
             empty_alts = [i["src"] for i in data["imgs"] if not (i["alt"] and i["alt"].strip())]
             if empty_alts:

@@ -1,6 +1,7 @@
 const techTranslations = {
     ar: {
         "t-skip": "الانتقال إلى المحتوى الرئيسي",
+        "t-nav-products": "المنتجات والباقات",
         "t-nav-works": "أنظمتنا",
         "t-nav-services": "القدرات",
         "t-nav-process": "المنهجية",
@@ -11,6 +12,7 @@ const techTranslations = {
 
         "t-hero-title": "نصنع الأنظمة الذكية التي تقود المستقبل",
         "t-hero-desc": "ذراع الذكاء الاصطناعي والهندسة البرمجية في 99 — نصمّم أنظمة تشغيل مستقلة، منصات مؤسسية، وبنية سحابية تجمع صلابة الهندسة بجمال التصميم وهيبة العلامة.",
+        "t-hero-products": "منتجات وباقات 99 ←",
         "t-hero-cta": "ابدأ مشروعك التقني",
         "t-hero-explore": "استكشف الأنظمة المطوّرة",
         "t-dock-label": "منظومات مطوّرة داخلياً:",
@@ -123,6 +125,7 @@ const techTranslations = {
     },
     en: {
         "t-skip": "Skip to main content",
+        "t-nav-products": "Products & Packages",
         "t-nav-works": "Systems",
         "t-nav-services": "Capabilities",
         "t-nav-process": "Methodology",
@@ -133,6 +136,7 @@ const techTranslations = {
 
         "t-hero-title": "We engineer the AI systems that lead tomorrow",
         "t-hero-desc": "The AI and software engineering division of 99 — designing autonomous operating systems, enterprise platforms, and cloud architectures that unite deep engineering with unmistakable brand craft.",
+        "t-hero-products": "99 Products & Packages →",
         "t-hero-cta": "Start Your Project",
         "t-hero-explore": "Explore Shipped Systems",
         "t-dock-label": "Engineered in-house:",

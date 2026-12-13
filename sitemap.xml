@@ -49,6 +49,42 @@
     </image:image>
   </url>
   <url>
+    <loc>https://www.i99.sa/tech/products/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://www.i99.sa/tech/products/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.i99.sa/tech/products/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.i99.sa/tech/products/"/>
+  </url>
+  <url>
+    <loc>https://www.i99.sa/tech/products/en/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://www.i99.sa/tech/products/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.i99.sa/tech/products/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.i99.sa/tech/products/"/>
+  </url>
+  <url>
+    <loc>https://www.i99.sa/tech/products/terms/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://www.i99.sa/tech/products/terms/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.i99.sa/tech/products/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.i99.sa/tech/products/terms/"/>
+  </url>
+  <url>
+    <loc>https://www.i99.sa/tech/products/en/terms/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://www.i99.sa/tech/products/terms/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.i99.sa/tech/products/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.i99.sa/tech/products/terms/"/>
+  </url>
+  <url>
     <loc>https://www.i99.sa/media/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
