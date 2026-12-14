@@ -44,5 +44,7 @@
 - [Corporate Film & Broadcast Guide in Jeddah](https://www.i99.sa/insights/corporate-film-jeddah/)
 - [Uniting Media & AI (99 × EXOX)](https://www.i99.sa/insights/media-meets-ai/)
 - [Enterprise AI Agents & SaaS Guide in Saudi Arabia](https://www.i99.sa/insights/enterprise-ai-agents-saudi/)
+- [AI Search Visibility Guide for Saudi Businesses](https://www.i99.sa/insights/ai-search-visibility-saudi/)
+- [Media Archive Revival Guide for Broadcasters & Production Houses](https://www.i99.sa/insights/media-archive-revival-guide/)
 - [Full Knowledge Base (`llms-full.txt`)](https://www.i99.sa/llms-full.txt)
 - [XML Sitemap](https://www.i99.sa/sitemap.xml)

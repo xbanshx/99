@@ -129,9 +129,15 @@ A: **EXOX** (`https://exox.ai/`) هو نظام تشغيل للأعمال بال�
 - Home Portal: https://www.i99.sa/
 - 99 Media House (with 30-Second Interactive Estimator): https://www.i99.sa/media/
 - 99 Tech & AI: https://www.i99.sa/tech/
+- 99 Tech Commercial Solutions (Arabic): https://www.i99.sa/tech/products/
+- 99 Tech Commercial Solutions (English): https://www.i99.sa/tech/products/en/
+- Annual Radar Terms (Arabic / English): https://www.i99.sa/tech/products/terms/ | https://www.i99.sa/tech/products/en/terms/
 - Authority Insights Hub: https://www.i99.sa/insights/
 - Guide 01 — AI Video Production in Saudi Arabia 2026: https://www.i99.sa/insights/ai-video-saudi/
 - Guide 02 — Corporate Film & Broadcast in Jeddah: https://www.i99.sa/insights/corporate-film-jeddah/
 - Guide 03 — Uniting Media & AI (99 × EXOX): https://www.i99.sa/insights/media-meets-ai/
 - Guide 04 — Enterprise AI Agents, Arabic NLP & SaaS in Saudi Arabia: https://www.i99.sa/insights/enterprise-ai-agents-saudi/
+- Guide 05 — AI Search Visibility Guide for Saudi Businesses: https://www.i99.sa/insights/ai-search-visibility-saudi/
+- Guide 06 — Media Archive Revival Guide for Broadcasters & Production Houses: https://www.i99.sa/insights/media-archive-revival-guide/
 - Flagship Platform — EXOX.AI: https://exox.ai/
+- Flagship Platform — PRCI: https://prci.top/
