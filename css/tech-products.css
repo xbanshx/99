@@ -186,6 +186,13 @@ button {
     color: var(--ink-1);
     unicode-bidi: isolate;
 }
+html[dir="rtl"] .brand-word {
+    font-family: var(--font-body-ar);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
 
 .prod-nav {
     display: flex;

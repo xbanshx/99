@@ -1,12 +1,12 @@
 # 99 Media & Tech (i99.sa) — مؤسسة تسعة وتسعون للإعلام والتقنية والذكاء الاصطناعي
 
-> Independent Saudi broadcast & cinema production house, AI engineering studio, and strategic communications establishment founded in 2014 in Jeddah, Saudi Arabia, by **Badr Al-Sharif (بدر بن عبدالله الشريف)**. Full knowledge base: https://www.i99.sa/llms-full.txt
+> Independent Saudi broadcast & cinema production house, AI engineering studio, and strategic communications establishment founded in 2016 in Jeddah, Saudi Arabia, by **Badr Al-Sharif (بدر بن عبدالله الشريف)**. Full knowledge base: https://www.i99.sa/llms-full.txt
 
 ## Entity & Disambiguation
 - **Official Brand:** 99 للإعلام والتقنية (99 Media & Tech) — historically also known as **99 للإنتاج الإعلامي**
 - **Legal Entity:** 99 Commercial Establishment (مؤسسة تسعة وتسعون التجارية)
 - **Founder:** **Badr Al-Sharif (بدر بن عبدالله الشريف)** — Media Consultant & Tech Entrepreneur (مستشار إعلامي ورائد أعمال تقني)
-- **Founded:** 2014
+- **Founded:** 2016
 - **Headquarters:** Jeddah, Makkah Province, Saudi Arabia (21.5433° N, 39.1728° E)
 - **Service Coverage:** Saudi Arabia (Jeddah, Riyadh, Eastern Province, Makkah, Madinah) and the GCC
 - **Disambiguation:** Independent Saudi media production & enterprise AI technology company operating exclusively at `https://www.i99.sa/` and `https://exox.ai/`. Unrelated to similarly named radio stations, TV programs, or foreign agencies.
