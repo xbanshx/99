@@ -9,8 +9,8 @@
     "use strict";
 
     const LANG = (document.documentElement.getAttribute("lang") || "ar").toLowerCase().startsWith("en") ? "en" : "ar";
-    const TERMS_VERSION = "2026-12-12-v1";
-    const DRAFT_KEY = `i99_annual_draft_${LANG}_v3`;
+    const TERMS_VERSION = "2026-12-15-v2";
+    const DRAFT_KEY = `i99_annual_draft_${LANG}_v4`;
     const RESERVED_HOSTS = new Set(["localhost", "localhost.localdomain", "example.invalid"]);
     const RESERVED_TLDS = new Set(["local", "localhost", "internal", "invalid", "lan", "home", "corp"]);
 
@@ -18,7 +18,7 @@
         panelRequestTitle: "Request Consultation & Quote",
         panelRequestSub: "Share a few details and our team will respond directly via email.",
         panelAnnualTitle: "Annual Visibility Radar Subscription",
-        panelAnnualSub: "Fixed-term 12 monthly reports · 15,000 SAR (VAT-inclusive) · No auto-renewal.",
+        panelAnnualSub: "Fixed-term 12 monthly reports · 29,900 SAR (VAT-inclusive) · No auto-renewal.",
         submitRequest: "Send Request",
         submittingRequest: "Sending request...",
         submitAnnual: "Submit Annual Subscription Request",
@@ -44,7 +44,7 @@
         panelRequestTitle: "طلب خدمة أو عرض سعر",
         panelRequestSub: "أدخل بياناتك المختصرة وسيتواصل معك فريقنا مباشرة عبر البريد الإلكتروني.",
         panelAnnualTitle: "طلب الاشتراك في الرادار السنوي",
-        panelAnnualSub: "12 تقريرًا شهريًا محدد المدة · 15,000 ر.س شاملة الضريبة · بلا تجديد تلقائي.",
+        panelAnnualSub: "12 تقريرًا شهريًا محدد المدة · 29,900 ر.س شاملة الضريبة · بلا تجديد تلقائي.",
         submitRequest: "إرسال الطلب",
         submittingRequest: "جاري إرسال الطلب...",
         submitAnnual: "إرسال طلب الاشتراك السنوي",
@@ -68,7 +68,18 @@
         websiteOptionalSuffix: "(اختياري)"
     };
 
-    const SERVICES_REQUIRING_WEBSITE = new Set(["pages_optimization", "new_pages"]);
+    const SERVICES_REQUIRING_WEBSITE = new Set([
+        "launch_audit",
+        "executive_audit",
+        "monthly_radar",
+        "discovery_core",
+        "discovery_advanced",
+        "pages_optimization",
+        "new_pages",
+        "authority_core",
+        "authority_advanced",
+        "visibility_launch"
+    ]);
 
     // -----------------------------------------------------------------------
     // 1. STRICT VALIDATORS (100% Parity with lib/i99-request-core.js)
@@ -251,7 +262,7 @@
             if (!svcSelect || !reqWebsiteWrap || !reqWebsite) return;
             const val = svcSelect.value;
             const needed = SERVICES_REQUIRING_WEBSITE.has(val);
-            const hideCompletely = val === "archive_hybrid" || val === "deliverable_preview";
+            const hideCompletely = val === "archive_audit" || val === "archive_hybrid" || val === "content_licensing" || val === "deliverable_preview";
             reqWebsiteWrap.hidden = hideCompletely;
             reqWebsite.required = needed;
             if (reqWebsiteLabelFlag) {
@@ -594,7 +605,7 @@
                             scope: "annual_radar_12m",
                             leadId: data.order_id,
                             itemId: "i99_radar_annual_12m",
-                            value: 15000
+                            value: 29900
                         });
                     }
                     try { sessionStorage.removeItem(DRAFT_KEY); } catch (_) {}
@@ -673,41 +684,53 @@
             all: { highlight: [], text: "", href: "", cta: "" },
             diagnosis: {
                 highlight: ["launch", "exec"],
-                text: "Start with Launch Audit (7 business days) for rapid clarity, or Executive Audit (14 business days) for leadership alignment and 30-day follow-up.",
+                text: "Start with Launch Audit (3,900 SAR) for rapid clarity, or Executive Audit (9,900 SAR) for leadership alignment and 30-day follow-up.",
                 href: "#launch-audit",
                 cta: "View Audit Packages →"
             },
             monitoring: {
                 highlight: ["monthly", "annual"],
-                text: "Choose Monthly Radar for a single competitive check-in, or Annual Radar (12 reports, 17% limited-time savings) for year-round tracking.",
+                text: "Choose Monthly Radar (2,900 SAR) for an independent cycle, or Annual Radar (29,900 SAR for 12 reports — 4,900 SAR savings) for year-round tracking.",
                 href: "#radar-monthly",
                 cta: "View Radar Packages →"
             },
-            execution: {
+            discovery: {
                 highlight: [],
-                text: "Ready for direct improvements? Service Pages AI Optimization is a one-time custom-quoted engagement with before-and-after measurement.",
-                href: "#service-optimization",
-                cta: "Go to Page Optimization →"
+                text: "Need technical readiness? Explore AI Discovery Readiness (5,900 / 14,900 SAR) and Service Pages Optimization (from 6,900 SAR).",
+                href: "#ai-discovery",
+                cta: "Go to AI Discovery & Pages →"
+            },
+            authority: {
+                highlight: [],
+                text: "Ready to scale citations or launch end-to-end? Explore AI Authority Building (from 14,900 SAR) or the integrated AI Visibility Launch package (19,900 SAR).",
+                href: "#ai-authority",
+                cta: "Go to Authority & Launch Bundle →"
             }
         } : {
             all: { highlight: [], text: "", href: "", cta: "" },
             diagnosis: {
                 highlight: ["launch", "exec"],
-                text: "ابدأ بتدقيق الانطلاق (7 أيام عمل) لوضوح سريع، أو التدقيق التنفيذي (14 يوم عمل) لجلسة القرار والمتابعة لمدة 30 يومًا.",
+                text: "ابدأ بتدقيق الانطلاق (3,900 ر.س) لوضوح سريع، أو التدقيق التنفيذي (9,900 ر.س) لجلسة القرار والمتابعة لمدة 30 يومًا.",
                 href: "#launch-audit",
                 cta: "انتقل إلى باقات التدقيق ←"
             },
             monitoring: {
                 highlight: ["monthly", "annual"],
-                text: "اختر الرادار الشهري لتقرير مستقل، أو الرادار السنوي (12 تقريرًا بخصم مؤقت 17%) لمتابعة منتظمة طوال العام.",
+                text: "اختر الرادار الشهري (2,900 ر.س) لتقرير مستقل، أو الرادار السنوي (29,900 ر.س لـ 12 تقريرًا — توفير 4,900 ر.س) لمتابعة طوال العام.",
                 href: "#radar-monthly",
                 cta: "انتقل إلى باقات الرادار ←"
             },
-            execution: {
+            discovery: {
                 highlight: [],
-                text: "جاهز للتطوير الفعلي؟ خدمة «فحص وتهيئة صفحات الخدمات» تُنفّذ مرة واحدة بعرض سعر مع قياس قبل وبعد التطوير.",
-                href: "#service-optimization",
-                cta: "انتقل إلى تهيئة الصفحات ←"
+                text: "تحتاج تهيئة تقنية وتأسيسًا للفهرسة والصفحات؟ استعرض «تهيئة الاكتشاف الرقمي» (5,900 / 14,900 ر.س) و«تهيئة صفحات الخدمات» (من 6,900 ر.س).",
+                href: "#ai-discovery",
+                cta: "انتقل إلى الاكتشاف والصفحات ←"
+            },
+            authority: {
+                highlight: [],
+                text: "تستهدف بناء المرجعية الرقمية أو إطلاقًا متكاملًا؟ استعرض «حملات بناء المرجعية» (من 14,900 ر.س) أو «باقة تأسيس الظهور الذكي» (19,900 ر.س).",
+                href: "#ai-authority",
+                cta: "انتقل إلى المرجعية وباقة التأسيس ←"
             }
         };
 

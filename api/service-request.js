@@ -18,23 +18,89 @@ const crypto = require("crypto");
 const core = require("../lib/i99-request-core");
 
 const SERVICE_CATALOG = {
-    archive_hybrid: {
-        ar: "تشغيل أرشيف هجين — طلب تقييم",
-        en: "Hybrid Archive Operations — Assessment Request",
-        requiresWebsite: false,
-        itemId: "i99_archive_hybrid"
+    launch_audit: {
+        ar: "تدقيق الانطلاق للظهور في الذكاء الاصطناعي (3,900 ر.س)",
+        en: "AI Visibility Launch Audit (3,900 SAR)",
+        requiresWebsite: true,
+        itemId: "i99_audit_launch"
+    },
+    executive_audit: {
+        ar: "التدقيق التنفيذي للظهور في الذكاء الاصطناعي (9,900 ر.س)",
+        en: "AI Visibility Executive Audit (9,900 SAR)",
+        requiresWebsite: true,
+        itemId: "i99_audit_executive"
+    },
+    monthly_radar: {
+        ar: "رادار الظهور الشهري (2,900 ر.س)",
+        en: "Monthly Visibility Radar (2,900 SAR)",
+        requiresWebsite: true,
+        itemId: "i99_radar_monthly"
+    },
+    discovery_core: {
+        ar: "تهيئة الاكتشاف الرقمي — الأساسية (5,900 ر.س)",
+        en: "AI Discovery Readiness — Core (5,900 SAR)",
+        requiresWebsite: true,
+        itemId: "i99_discovery_core"
+    },
+    discovery_advanced: {
+        ar: "تهيئة الاكتشاف الرقمي — المتقدمة (14,900 ر.س)",
+        en: "AI Discovery Readiness — Advanced (14,900 SAR)",
+        requiresWebsite: true,
+        itemId: "i99_discovery_advanced"
     },
     pages_optimization: {
-        ar: "فحص وتهيئة صفحات الخدمات — طلب عرض سعر",
-        en: "Service Pages AI Optimization — Quote Request",
+        ar: "تهيئة صفحات الخدمات (من 6,900 ر.س)",
+        en: "Service Pages AI Optimization (From 6,900 SAR)",
         requiresWebsite: true,
         itemId: "i99_pages_optimization"
     },
     new_pages: {
-        ar: "إنشاء صفحات جديدة — طلب عرض سعر",
-        en: "New Pages Creation — Quote Request",
+        ar: "إنشاء صفحة جديدة (من 4,900 ر.س)",
+        en: "New Service Page Creation (From 4,900 SAR)",
         requiresWebsite: true,
         itemId: "i99_new_pages_addon"
+    },
+    authority_core: {
+        ar: "حملة بناء المرجعية الرقمية (من 14,900 ر.س)",
+        en: "AI Authority Building Campaign — Core (From 14,900 SAR)",
+        requiresWebsite: true,
+        itemId: "i99_authority_core"
+    },
+    authority_advanced: {
+        ar: "حملة المرجعية الرقمية المتقدمة (من 29,900 ر.س)",
+        en: "AI Authority Building Campaign — Advanced (From 29,900 SAR)",
+        requiresWebsite: true,
+        itemId: "i99_authority_advanced"
+    },
+    visibility_launch: {
+        ar: "باقة تأسيس الظهور الذكي المتكاملة (19,900 ر.س)",
+        en: "AI Visibility Launch — Integrated Package (19,900 SAR)",
+        requiresWebsite: true,
+        itemId: "i99_visibility_launch"
+    },
+    enterprise_campaigns: {
+        ar: "الحملات المؤسسية — طلب عرض سعر",
+        en: "Enterprise Campaigns — Custom Quote",
+        requiresWebsite: false,
+        itemId: "i99_enterprise_campaigns"
+    },
+    archive_audit: {
+        ar: "تدقيق الأرشيف الإعلامي — عرض سعر حسب عدد الساعات",
+        en: "Media Archive Audit — Quote by Hours",
+        requiresWebsite: false,
+        itemId: "i99_archive_audit"
+    },
+    archive_hybrid: {
+        ar: "تشغيل الأرشيف الهجين — عرض سعر + 15% من صافي الإيرادات",
+        en: "Hybrid Archive Operations — Quote + 15% Net Revenue",
+        requiresWebsite: false,
+        itemId: "i99_archive_hybrid"
+    },
+    content_licensing: {
+        ar: "ترخيص المحتوى الإعلامي — عمولة 20% بعقد خاص",
+        en: "Media Content Licensing — 20% Commission Agreement",
+        requiresWebsite: false,
+        itemId: "i99_content_licensing"
     },
     deliverable_preview: {
         ar: "طلب معاينة توضيحية لشكل المخرجات",

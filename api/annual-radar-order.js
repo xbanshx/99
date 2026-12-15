@@ -12,15 +12,15 @@
 const crypto = require("crypto");
 const core = require("../lib/i99-request-core");
 
-const APPROVED_TERMS_VERSION = "2026-12-12-v1";
+const APPROVED_TERMS_VERSION = "2026-12-15-v2";
 const APPROVED_TERMS_URLS = {
     ar: "https://www.i99.sa/tech/products/terms/",
     en: "https://www.i99.sa/tech/products/en/terms/"
 };
 const APPROVED_TERMS_TEXT =
-    "الباقة السنوية محددة المدة، ولا تتجدد تلقائيًا. لا نقدّم إلغاءً أو استردادًا اختياريًا بعد الشراء، دون الإخلال بأي حقوق إلزامية يقررها النظام. 15,000 ر.س شاملة ضريبة القيمة المضافة لـ12 تقريرًا شهريًا لموقع واحد، وتبدأ الخدمة بعد التحقق من نجاح الدفع والمبلغ، ويُسلّم أول تقرير خلال 14 يوم عمل من بدء الخدمة واستلام بيانات العميل. التجديد بالتواصل، بلا سحب تلقائي.";
+    "الباقة السنوية محددة المدة، ولا تتجدد تلقائيًا. لا نقدّم إلغاءً أو استردادًا اختياريًا بعد الشراء، دون الإخلال بأي حقوق إلزامية يقررها النظام. 29,900 ر.س شاملة ضريبة القيمة المضافة لـ12 تقريرًا شهريًا لموقع واحد، وتبدأ الخدمة بعد التحقق من نجاح الدفع والمبلغ، ويُسلّم أول تقرير خلال 14 يوم عمل من بدء الخدمة واستلام بيانات العميل. التجديد بالتواصل، بلا سحب تلقائي.";
 const TERMS_TEXT_SHA256 = crypto.createHash("sha256").update(APPROVED_TERMS_TEXT, "utf8").digest("hex");
-const ANNUAL_PRICE_SAR = 15000;
+const ANNUAL_PRICE_SAR = 29900;
 
 async function handler(req, res) {
     res.setHeader("Cache-Control", "no-store");
@@ -156,12 +156,12 @@ async function handler(req, res) {
 
     try {
         const delivery = await core.prepareOrDeliverMail({
-            subject: `[99 Annual Radar Subscription] ${company} — 15,000 SAR (${orderId})`,
+            subject: `[99 Annual Radar Subscription] ${company} — 29,900 SAR (${orderId})`,
             fromName: "99 Tech Commerce (i99.sa)",
             replyTo: email,
             fields: {
                 order_id: orderId,
-                package: "رادار الظهور — سنوي (12 تقريرًا · 15,000 ر.س شاملة الضريبة) / Visibility Radar — Annual (12 Reports · 15,000 SAR VAT-inclusive)",
+                package: "رادار الظهور — سنوي (12 تقريرًا · 29,900 ر.س شاملة الضريبة) / Visibility Radar — Annual (12 Reports · 29,900 SAR VAT-inclusive)",
                 name: fullName || company,
                 company_name: company,
                 website_domain: domain,

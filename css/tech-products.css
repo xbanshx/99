@@ -1864,6 +1864,83 @@ select.input-ctrl {
     line-height: 1.7;
 }
 
+/* ── V4.0 EXPANSION HELPERS (DISCOVERY, AUTHORITY, INTEGRATED LAUNCH) ─────── */
+.price-from {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-2);
+    align-self: baseline;
+}
+
+.policy-callout {
+    margin-top: 24px;
+    padding: 18px 22px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line-strong);
+    background: rgba(255, 255, 255, 0.028);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 24px;
+}
+
+.policy-callout--single {
+    grid-template-columns: 1fr;
+}
+
+.policy-callout-col h3 {
+    margin: 0 0 6px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--champagne);
+}
+
+.policy-callout-col p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--ink-2);
+}
+
+.launch-bundle {
+    margin-top: 26px;
+}
+
+.launch-scope-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0 24px;
+}
+
+.launch-scope-item {
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: rgba(6, 3, 10, 0.48);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.launch-scope-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--champagne);
+    letter-spacing: 0.04em;
+}
+
+.launch-scope-item strong {
+    font-size: 13.5px;
+    color: var(--ink-1);
+    line-height: 1.4;
+}
+
+.launch-scope-item span {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.55;
+}
+
 /* ── RESPONSIVE BREAKPOINTS (ZERO HORIZONTAL OVERFLOW 320px..1920px) ──────── */
 @media (max-width: 1080px) {
     .prod-nav { display: none; }
@@ -1871,6 +1948,7 @@ select.input-ctrl {
     .hero-grid { grid-template-columns: 1fr; }
     .radar-stage { max-width: 340px; }
     .editorial-feature { grid-template-columns: 1fr; }
+    .launch-scope-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 900px) {
@@ -1879,7 +1957,8 @@ select.input-ctrl {
     .archive-track,
     .terms-grid,
     .dossier-grid,
-    .market-pulse-grid {
+    .market-pulse-grid,
+    .policy-callout {
         grid-template-columns: 1fr;
     }
     .track-connector {
@@ -1895,6 +1974,7 @@ select.input-ctrl {
     .mobile-drawer { inset: 66px 0 0 0; }
     .header-cta-desktop { display: none; }
     .hero-pillars { grid-template-columns: 1fr; gap: 14px; }
+    .launch-scope-grid { grid-template-columns: 1fr; }
     .radar-tag { font-size: 11.5px; padding: 6px 10px; }
     .radar-tag--mid { inset-inline-start: 0; }
     .radar-query-card { inset-inline: 0; bottom: -8px; padding: 11px 13px; }
