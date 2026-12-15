@@ -691,7 +691,7 @@
             },
             monitoring: {
                 highlight: ["monthly", "annual"],
-                text: "Choose Monthly Radar (2,900 SAR) for an independent cycle, or Annual Radar (29,900 SAR for 12 reports — 4,900 SAR savings) for year-round tracking.",
+                text: "No prerequisite audit required: choose Monthly Radar (2,900 SAR, Cycle 1 sets baseline) or Annual Radar (29,900 SAR for 12 total cycles + 4 quarterly summaries — 4,900 SAR savings).",
                 href: "#radar-monthly",
                 cta: "View Radar Packages →"
             },
@@ -703,7 +703,7 @@
             },
             authority: {
                 highlight: [],
-                text: "Ready to scale citations or launch end-to-end? Explore AI Authority Building (from 14,900 SAR) or the integrated AI Visibility Launch package (19,900 SAR).",
+                text: "Ready to scale citations or launch end-to-end? Explore AI Authority Building (from 14,900 SAR) or the integrated AI Visibility Launch package (from 19,900 SAR, quote-confirmed).",
                 href: "#ai-authority",
                 cta: "Go to Authority & Launch Bundle →"
             }
@@ -717,7 +717,7 @@
             },
             monitoring: {
                 highlight: ["monthly", "annual"],
-                text: "اختر الرادار الشهري (2,900 ر.س) لتقرير مستقل، أو الرادار السنوي (29,900 ر.س لـ 12 تقريرًا — توفير 4,900 ر.س) لمتابعة طوال العام.",
+                text: "بدون اشتراط تدقيق مسبق: اختر الرادار الشهري (2,900 ر.س — الدورة الأولى تؤسّس خط الأساس) أو الرادار السنوي (29,900 ر.س لـ 12 دورة إجمالًا + 4 ملخصات ربع سنوية — توفير 4,900 ر.س).",
                 href: "#radar-monthly",
                 cta: "انتقل إلى باقات الرادار ←"
             },
@@ -729,7 +729,7 @@
             },
             authority: {
                 highlight: [],
-                text: "تستهدف بناء المرجعية الرقمية أو إطلاقًا متكاملًا؟ استعرض «حملات بناء المرجعية» (من 14,900 ر.س) أو «باقة تأسيس الظهور الذكي» (19,900 ر.س).",
+                text: "تستهدف بناء المرجعية الرقمية أو إطلاقًا متكاملًا؟ استعرض «حملات بناء المرجعية» (من 14,900 ر.س) أو «باقة تأسيس الظهور الذكي» (من 19,900 ر.س بعرض سعر مؤكد).",
                 href: "#ai-authority",
                 cta: "انتقل إلى المرجعية وباقة التأسيس ←"
             }

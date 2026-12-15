@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://www.i99.sa/tech/products/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://www.i99.sa/tech/products/"/>
@@ -59,7 +59,7 @@
   </url>
   <url>
     <loc>https://www.i99.sa/tech/products/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://www.i99.sa/tech/products/"/>
@@ -68,7 +68,7 @@
   </url>
   <url>
     <loc>https://www.i99.sa/tech/products/terms/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://www.i99.sa/tech/products/terms/"/>
@@ -77,7 +77,7 @@
   </url>
   <url>
     <loc>https://www.i99.sa/tech/products/en/terms/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://www.i99.sa/tech/products/terms/"/>
@@ -158,5 +158,11 @@
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://www.i99.sa/insights/broadcast-to-ai-saudi/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
   </url>
 </urlset>

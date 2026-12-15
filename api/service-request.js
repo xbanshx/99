@@ -73,8 +73,8 @@ const SERVICE_CATALOG = {
         itemId: "i99_authority_advanced"
     },
     visibility_launch: {
-        ar: "باقة تأسيس الظهور الذكي المتكاملة (19,900 ر.س — دون نشر مدفوع خارجي)",
-        en: "AI Visibility Launch — Core Package (19,900 SAR — Excl. Paid Publishing)",
+        ar: "باقة تأسيس الظهور الذكي المتكاملة (من 19,900 ر.س — بعرض سعر مؤكد ودون نشر مدفوع خارجي)",
+        en: "AI Visibility Launch — Core Package (From 19,900 SAR — Quote-Confirmed, Excl. Paid Publishing)",
         requiresWebsite: true,
         itemId: "i99_visibility_launch"
     },

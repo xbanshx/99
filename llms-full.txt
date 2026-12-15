@@ -94,18 +94,18 @@ Since 2016, **99 Media** has operated as a full-scale Saudi television, cinema, 
 
 ### Commercial Technical Solutions & Packages (`https://www.i99.sa/tech/products/` · English: `https://www.i99.sa/tech/products/en/`)
 All prices are in Saudi Riyals (**SAR**), **VAT-inclusive**, delivered **100% online** across Saudi Arabia, the Middle East, and worldwide. **Transparency boundary:** 99 Tech provides documented visibility measurement, technical readiness, policy-compliant authority building, and evidence-backed improvement plans without guaranteeing AI platform visibility, recommendations, rankings, or future revenues.
-1. **AI Search Visibility Audits & Radar (التدقيق والرادار):**
-   - **Launch Audit (تدقيق الانطلاق):** 3,900 SAR, one-time, delivered in 7 business days — comprehensive diagnosis of brand presence in AI search, competitor gap analysis, and prioritized 30-day action roadmap.
-   - **Executive Audit (التدقيق التنفيذي):** 9,900 SAR, one-time, delivered in 14 business days — full strategic diagnosis with competitor citation-gap analysis, executive decision session, 30-day implementation follow-up, and shareable readiness card.
-   - **Visibility Radar — Monthly (رادار الظهور — شهري):** 2,900 SAR per single report for one website — competitive visibility tracking and focused next priorities, with no automatic renewal.
-   - **Visibility Radar — Annual (رادار الظهور — سنوي):** 29,900 SAR for 12 monthly reports for one website (saves 4,900 SAR) — year-round monthly tracking with first report delivered within 14 business days of service start, fixed-term with no automatic renewal. Standalone Terms: `https://www.i99.sa/tech/products/terms/` (AR) and `https://www.i99.sa/tech/products/en/terms/` (EN).
+1. **AI Search Visibility Audits & Radar (التدقيق والرادار — كل خدمة مستقلة بلا اشتراط خدمة مسبقة):**
+   - **Launch Audit (تدقيق الانطلاق):** 3,900 SAR, one-time, delivered in 7 business days — comprehensive advisory diagnosis of brand presence in AI search, technical readiness review, competitor gap analysis, and prioritized 30–90 day action roadmap.
+   - **Executive Audit (التدقيق التنفيذي):** 9,900 SAR, one-time, delivered in 14 business days — full bilingual strategic diagnosis with competitor citation-gap analysis, executive decision session, 30-day implementation follow-up, and shareable readiness card.
+   - **Visibility Radar — Monthly (رادار الظهور — شهري):** 2,900 SAR per single cycle for one website — independently orderable competitive visibility tracking (Cycle 1 establishes baseline if no compatible prior measurement exists; historical delta starts Cycle 2) with focused tactical priorities and no automatic renewal.
+   - **Visibility Radar — Annual (رادار الظهور — سنوي):** 29,900 SAR for 12 total monthly cycles (including Cycle 1 baseline where no prior measurement exists) + 4 quarterly executive summaries for one website (saves 4,900 SAR) — independently orderable with first report delivered within 14 business days of service start, fixed-term with no automatic renewal. Standalone Terms: `https://www.i99.sa/tech/products/terms/` (AR) and `https://www.i99.sa/tech/products/en/terms/` (EN).
 2. **AI Discovery Readiness (تهيئة الاكتشاف الرقمي والذكاء الاصطناعي):**
    - **Core Readiness (الأساسية):** 5,900 SAR — crawlability & indexing setup (Google Search Console, Bing Webmaster Tools, IndexNow, Sitemap, Robots.txt, Canonical URLs, AI crawler accessibility, core Structured Data, eligible local profiles) plus analytics setup (GA4, Microsoft Clarity, GTM where needed; strictly for measurement, not ranking claims) with before-and-after reporting.
    - **Advanced Readiness (المتقدمة):** 14,900 SAR — everything in Core plus multilingual architecture, Core Web Vitals performance improvements, rich Structured Data, and competitor technical readiness benchmarking.
 3. **AI Authority Building & Integrated Launch (بناء المرجعية الرقمية وباقة التأسيس):**
    - **AI Authority Building Campaign (حملة بناء المرجعية الرقمية):** From 14,900 SAR — competitor & external citation-gap analysis, original credible editorial production, policy-compliant distribution across agreed sources with paid-content disclosure, and before-and-after measurement.
    - **Advanced AI Authority Campaign (حملة المرجعية الرقمية المتقدمة):** From 29,900 SAR — expanded bilingual campaign with deep citation research, original editorial assets, agreed regional distribution, and executive comparison report.
-   - **AI Visibility Launch — Integrated Package (باقة تأسيس الظهور الذكي المتكاملة):** 19,900 SAR (strictly scoped zero-overlap foundation excluding third-party paid placement fees) and **Launch + External Publishing Option** starting from **27,900 SAR** based on agreed outlets.
+   - **AI Visibility Launch — Integrated Package (باقة تأسيس الظهور الذكي المتكاملة):** Starting from **19,900 SAR** by confirmed quote (strictly scoped zero-overlap foundation excluding third-party paid placement fees) and **Launch + External Publishing Option** starting from **27,900 SAR** based on agreed outlets.
    - **Enterprise Campaigns (الحملات المؤسسية):** Custom quote for multi-market or multi-branch organizations.
 4. **Service Pages AI Optimization & Creation (صفحات الخدمات):**
    - **Service Pages AI Optimization (تهيئة صفحات الخدمات):** From 6,900 SAR (up to 3 existing service pages in base tier) — one-time engagement with before-and-after measurement.
@@ -147,5 +147,6 @@ A: **EXOX** (`https://exox.ai/`) هو نظام تشغيل للأعمال بال�
 - Guide 04 — Enterprise AI Agents, Arabic NLP & SaaS in Saudi Arabia: https://www.i99.sa/insights/enterprise-ai-agents-saudi/
 - Guide 05 — AI Search Visibility Guide for Saudi Businesses: https://www.i99.sa/insights/ai-search-visibility-saudi/
 - Guide 06 — Media Archive Revival Guide for Broadcasters & Production Houses: https://www.i99.sa/insights/media-archive-revival-guide/
+- Guide 07 — 17 Years in Saudi Broadcast Production & AI Engineering (by Badr Al-Sharif): https://www.i99.sa/insights/broadcast-to-ai-saudi/
 - Flagship Platform — EXOX.AI: https://exox.ai/
 - Flagship Platform — PRCI: https://prci.top/
