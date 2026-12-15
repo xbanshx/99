@@ -196,7 +196,7 @@
               "item": {
                 "@type": "Service",
                 "name": "باقة تأسيس الظهور الذكي المتكاملة (AI Visibility Launch)",
-                "description": "باقة متكاملة محددة المخرجات تجمع التدقيق المرجعي والتهيئة التقنية الأساسية وتحسين حتى 3 صفحات خدمات ومادتين أصليتين وإعادة قياس بعدية.",
+                "description": "باقة متكاملة محددة المخرجات بسعر 19,900 ر.س (دون رسوم نشر مدفوع خارجي) تجمع التدقيق والتهيئة الأساسية وتحسين حتى 3 صفحات خدمات ومادتين أصليتين وإعادة قياس بعدية، مع خيار شامل للنشر الخارجي يبدأ من 27,900 ر.س.",
                 "url": "https://www.i99.sa/tech/products/#visibility-launch",
                 "provider": { "@type": "Organization", "name": "99 للإعلام والتقنية", "url": "https://www.i99.sa/" },
                 "offers": { "@type": "Offer", "price": 19900, "priceCurrency": "SAR", "url": "https://www.i99.sa/tech/products/#visibility-launch" }
@@ -329,11 +329,7 @@
         wait_for_update: 500
       });
     </script>
-    <!-- Vercel Web Analytics -->
-    <script>
-        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    </script>
-    <script defer src="/_vercel/insights/script.js"></script>
+    <!-- Vercel Web Analytics (disabled on staging until Web Analytics is enabled in Vercel Dashboard to prevent HTTP 404) -->
 </head>
 
 <body>
@@ -1024,14 +1020,20 @@
                         </div>
                     </div>
                     <div class="annual-foot-row">
-                        <span class="offer-note" style="margin:0;">أولوية البدء بعد مراجعة نطاق الموقع وتأكيد المخرجات الخمسة.</span>
-                        <button type="button" class="btn btn-champagne"
-                            data-open-panel="request"
-                            data-service-key="visibility_launch"
-                            data-cta-type="quote_request">
-                            <span>اطلب باقة التأسيس</span>
-                            <svg class="ico-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10H5M10 15l-5-5 5-5"/></svg>
-                        </button>
+                        <span class="offer-note" style="margin:0;">أولوية البدء بعد مراجعة نطاق الموقع وتأكيد المخرجات الخمسة. يتوفر كذلك خيار شامل للنشر الخارجي يبدأ من <strong>27,900 ر.س</strong> حسب قائمة المصادر المعتمدة.</span>
+                        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                            <button type="button" class="btn btn-champagne"
+                                data-open-panel="request"
+                                data-service-key="visibility_launch"
+                                data-cta-type="quote_request">
+                                <span>اطلب الباقة (19,900 ر.س)</span>
+                                <svg class="ico-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10H5M10 15l-5-5 5-5"/></svg>
+                            </button>
+                            <button type="button" class="btn btn-outline"
+                                data-open-panel="request"
+                                data-service-key="visibility_launch_pr"
+                                data-cta-type="quote_request">خيار شامل للنشر الخارجي (من 27,900 ر.س)</button>
+                        </div>
                     </div>
                 </article>
 
@@ -1158,6 +1160,10 @@
                         data-service-key="content_licensing"
                         data-cta-type="quote_request">اطلب دراسة ترخيص</button>
                 </article>
+
+                <div class="archive-footnote">
+                    <strong>نماذج تعاقدية إضافية بعد تدقيق الأرشيف:</strong> يتوفر إطلاق بحصة إيراد (30–40% من صافي الإيراد لمدة 90 يومًا) عبر عقد مستقل بعد التحقق من الحقوق والجاهزية الفنية، دون ضمان عوائد مستقبلية.
+                </div>
             </div>
         </section>
 
@@ -1381,7 +1387,8 @@
                             <option value="new_pages">إنشاء صفحة جديدة (من 4,900 ر.س)</option>
                             <option value="authority_core">حملة بناء المرجعية الرقمية (من 14,900 ر.س)</option>
                             <option value="authority_advanced">حملة المرجعية الرقمية المتقدمة (من 29,900 ر.س)</option>
-                            <option value="visibility_launch">باقة تأسيس الظهور الذكي المتكاملة (19,900 ر.س)</option>
+                            <option value="visibility_launch">باقة تأسيس الظهور الذكي (19,900 ر.س — دون نشر مدفوع خارجي)</option>
+                            <option value="visibility_launch_pr">باقة تأسيس الظهور الذكي + النشر الخارجي (من 27,900 ر.س)</option>
                             <option value="enterprise_campaigns">الحملات المؤسسية — عرض سعر</option>
                             <option value="archive_audit">تدقيق الأرشيف — عرض سعر حسب عدد الساعات</option>
                             <option value="archive_hybrid">تشغيل الأرشيف الهجين — عرض سعر + 15%</option>

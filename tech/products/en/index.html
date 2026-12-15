@@ -196,7 +196,7 @@
               "item": {
                 "@type": "Service",
                 "name": "AI Visibility Launch — Integrated Package",
-                "description": "Scoped, zero-overlap integrated launch combining baseline audit, core technical discovery setup, optimization of up to 3 service pages, 2 original editorial pieces with agreed distribution, and Day-45 re-measurement for 19,900 SAR.",
+                "description": "Scoped, zero-overlap integrated launch for 19,900 SAR (excluding third-party paid publishing fees) combining baseline audit, core discovery setup, up to 3 service pages, 2 original editorial pieces, and Day-45 re-measurement, with an external-publishing option starting from 27,900 SAR.",
                 "url": "https://www.i99.sa/tech/products/en/#visibility-launch",
                 "provider": { "@type": "Organization", "name": "99 Media & Tech", "url": "https://www.i99.sa/" },
                 "offers": { "@type": "Offer", "price": 19900, "priceCurrency": "SAR", "url": "https://www.i99.sa/tech/products/en/#visibility-launch" }
@@ -329,11 +329,7 @@
         wait_for_update: 500
       });
     </script>
-    <!-- Vercel Web Analytics -->
-    <script>
-        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    </script>
-    <script defer src="/_vercel/insights/script.js"></script>
+    <!-- Vercel Web Analytics (disabled on staging until Web Analytics is enabled in Vercel Dashboard to prevent HTTP 404) -->
 </head>
 
 <body>
@@ -1020,14 +1016,20 @@
                         </div>
                     </div>
                     <div class="annual-foot-row">
-                        <span class="offer-note" style="margin:0;">Kickoff begins after site review and written confirmation of the five deliverables.</span>
-                        <button type="button" class="btn btn-champagne"
-                            data-open-panel="request"
-                            data-service-key="visibility_launch"
-                            data-cta-type="quote_request">
-                            <span>Request Launch Package</span>
-                            <svg class="ico-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h10M10 5l5 5-5 5"/></svg>
-                        </button>
+                        <span class="offer-note" style="margin:0;">Kickoff begins after site review and confirmation of the five deliverables. An external-publishing option is also available starting from <strong>27,900 SAR</strong> based on approved outlets.</span>
+                        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                            <button type="button" class="btn btn-champagne"
+                                data-open-panel="request"
+                                data-service-key="visibility_launch"
+                                data-cta-type="quote_request">
+                                <span>Request Launch (19,900 SAR)</span>
+                                <svg class="ico-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h10M10 5l5 5-5 5"/></svg>
+                            </button>
+                            <button type="button" class="btn btn-outline"
+                                data-open-panel="request"
+                                data-service-key="visibility_launch_pr"
+                                data-cta-type="quote_request">With External Publishing (From 27,900 SAR)</button>
+                        </div>
                     </div>
                 </article>
 
@@ -1154,6 +1156,10 @@
                         data-service-key="content_licensing"
                         data-cta-type="quote_request">Request Licensing Review</button>
                 </article>
+
+                <div class="archive-footnote">
+                    <strong>Additional Post-Audit Engagement Models:</strong> Revenue-share launch (30–40% of net revenue for 90 days) is available by standalone contract following archive evaluation and rights verification, without guaranteed future revenues.
+                </div>
             </div>
         </section>
 
@@ -1376,7 +1382,8 @@
                             <option value="new_pages">New Service Page Creation (From 4,900 SAR)</option>
                             <option value="authority_core">AI Authority Building Campaign (From 14,900 SAR)</option>
                             <option value="authority_advanced">Advanced AI Authority Campaign (From 29,900 SAR)</option>
-                            <option value="visibility_launch">AI Visibility Launch — Integrated Package (19,900 SAR)</option>
+                            <option value="visibility_launch">AI Visibility Launch (19,900 SAR — Excl. Paid Publishing)</option>
+                            <option value="visibility_launch_pr">AI Visibility Launch + External Publishing (From 27,900 SAR)</option>
                             <option value="enterprise_campaigns">Enterprise Campaigns — Custom Quote</option>
                             <option value="archive_audit">Media Archive Audit — Quote by Hours</option>
                             <option value="archive_hybrid">Hybrid Archive Operations — Quote + 15%</option>

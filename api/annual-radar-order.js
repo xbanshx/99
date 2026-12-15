@@ -114,7 +114,7 @@ async function handler(req, res) {
     const idemKey = rawIdem ? `ann_idem:${core.hashSalted(rawIdem)}` : "";
     const fingerprint = `ann_fp:${core.hashSalted(`${domain}|${email}|${company.toLowerCase()}|${termsVersion}`)}`;
 
-    const dup = core.checkDuplicate(idemKey, fingerprint);
+    const dup = core.checkDuplicate(idemKey, fingerprint, Date.now(), "i99-annual-radar-orders.jsonl");
     if (dup) {
         const dupPayload = Object.assign({}, dup, { duplicate: true });
         if (parsed.isFormPost) {
@@ -177,8 +177,6 @@ async function handler(req, res) {
             }
         });
 
-        await core.persistRecord(Object.assign({}, orderRecord, { delivery_channel: delivery.channel }), "i99-annual-radar-orders.jsonl");
-
         const responsePayload = {
             ok: true,
             duplicate: false,
@@ -197,6 +195,16 @@ async function handler(req, res) {
                 ? "Your annual subscription request and terms acceptance have been recorded. Our team will contact you shortly with the official invoice to activate your subscription."
                 : "تم استلام طلب الاشتراك السنوي وتوثيق موافقتك على الشروط بنجاح. سيتواصل معك فريقنا قريبًا لإصدار الفاتورة وتفعيل الباقة."
         };
+
+        await core.persistRecord(
+            Object.assign({}, orderRecord, {
+                delivery_channel: delivery.channel,
+                _idem_key: idemKey,
+                _fingerprint: fingerprint,
+                _cached_response: responsePayload
+            }),
+            "i99-annual-radar-orders.jsonl"
+        );
 
         core.rememberSubmission(idemKey, fingerprint, responsePayload);
 

@@ -73,10 +73,16 @@ const SERVICE_CATALOG = {
         itemId: "i99_authority_advanced"
     },
     visibility_launch: {
-        ar: "باقة تأسيس الظهور الذكي المتكاملة (19,900 ر.س)",
-        en: "AI Visibility Launch — Integrated Package (19,900 SAR)",
+        ar: "باقة تأسيس الظهور الذكي المتكاملة (19,900 ر.س — دون نشر مدفوع خارجي)",
+        en: "AI Visibility Launch — Core Package (19,900 SAR — Excl. Paid Publishing)",
         requiresWebsite: true,
         itemId: "i99_visibility_launch"
+    },
+    visibility_launch_pr: {
+        ar: "باقة تأسيس الظهور الذكي + النشر الخارجي (من 27,900 ر.س)",
+        en: "AI Visibility Launch + External Publishing (From 27,900 SAR)",
+        requiresWebsite: true,
+        itemId: "i99_visibility_launch_pr"
     },
     enterprise_campaigns: {
         ar: "الحملات المؤسسية — طلب عرض سعر",
@@ -213,7 +219,7 @@ async function handler(req, res) {
     const idemKey = rawIdem ? `svc_idem:${core.hashSalted(rawIdem)}` : "";
     const fingerprint = `svc_fp:${core.hashSalted(`${serviceKey}|${email}|${company.toLowerCase()}|${website}`)}`;
 
-    const dup = core.checkDuplicate(idemKey, fingerprint);
+    const dup = core.checkDuplicate(idemKey, fingerprint, Date.now(), "i99-service-requests.jsonl");
     if (dup) {
         const dupPayload = Object.assign({}, dup, { duplicate: true });
         if (parsed.isFormPost) {
@@ -261,8 +267,6 @@ async function handler(req, res) {
             }
         });
 
-        await core.persistRecord(Object.assign({}, record, { delivery_channel: delivery.channel }), "i99-service-requests.jsonl");
-
         const responsePayload = {
             ok: true,
             duplicate: false,
@@ -277,6 +281,16 @@ async function handler(req, res) {
                 ? "Your request has been received. Our team will respond via email shortly."
                 : "تم استلام طلبك بنجاح. سيتواصل معك فريقنا قريبًا عبر البريد الإلكتروني."
         };
+
+        await core.persistRecord(
+            Object.assign({}, record, {
+                delivery_channel: delivery.channel,
+                _idem_key: idemKey,
+                _fingerprint: fingerprint,
+                _cached_response: responsePayload
+            }),
+            "i99-service-requests.jsonl"
+        );
 
         core.rememberSubmission(idemKey, fingerprint, responsePayload);
 

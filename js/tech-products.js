@@ -78,7 +78,8 @@
         "new_pages",
         "authority_core",
         "authority_advanced",
-        "visibility_launch"
+        "visibility_launch",
+        "visibility_launch_pr"
     ]);
 
     // -----------------------------------------------------------------------
