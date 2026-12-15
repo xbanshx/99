@@ -9,7 +9,7 @@
     "use strict";
 
     const LANG = (document.documentElement.getAttribute("lang") || "ar").toLowerCase().startsWith("en") ? "en" : "ar";
-    const TERMS_VERSION = "2026-12-15-v2";
+    const TERMS_VERSION = "2026-12-16-v3";
     const DRAFT_KEY = `i99_annual_draft_${LANG}_v4`;
     const RESERVED_HOSTS = new Set(["localhost", "localhost.localdomain", "example.invalid"]);
     const RESERVED_TLDS = new Set(["local", "localhost", "internal", "invalid", "lan", "home", "corp"]);

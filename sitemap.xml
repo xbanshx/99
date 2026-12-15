@@ -86,7 +86,7 @@
   </url>
   <url>
     <loc>https://www.i99.sa/media/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="ar-SA" href="https://www.i99.sa/media/"/>
@@ -116,6 +116,24 @@
       <image:loc>https://www.i99.sa/img/cinema/pr-summit.webp</image:loc>
       <image:title>99 Media Corporate PR &amp; Flagship Summit Coverage</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://www.i99.sa/media/archive/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://www.i99.sa/media/archive/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.i99.sa/media/archive/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.i99.sa/media/archive/"/>
+  </url>
+  <url>
+    <loc>https://www.i99.sa/media/archive/en/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://www.i99.sa/media/archive/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.i99.sa/media/archive/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.i99.sa/media/archive/"/>
   </url>
   <url>
     <loc>https://www.i99.sa/insights/</loc>

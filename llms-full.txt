@@ -97,20 +97,19 @@ All prices are in Saudi Riyals (**SAR**), **VAT-inclusive**, delivered **100% on
 1. **AI Search Visibility Audits & Radar (التدقيق والرادار — كل خدمة مستقلة بلا اشتراط خدمة مسبقة):**
    - **Launch Audit (تدقيق الانطلاق):** 3,900 SAR, one-time, delivered in 7 business days — comprehensive advisory diagnosis of brand presence in AI search, technical readiness review, competitor gap analysis, and prioritized 30–90 day action roadmap.
    - **Executive Audit (التدقيق التنفيذي):** 9,900 SAR, one-time, delivered in 14 business days — full bilingual strategic diagnosis with competitor citation-gap analysis, executive decision session, 30-day implementation follow-up, and shareable readiness card.
-   - **Visibility Radar — Monthly (رادار الظهور — شهري):** 2,900 SAR per single cycle for one website — independently orderable competitive visibility tracking (Cycle 1 establishes baseline if no compatible prior measurement exists; historical delta starts Cycle 2) with focused tactical priorities and no automatic renewal.
-   - **Visibility Radar — Annual (رادار الظهور — سنوي):** 29,900 SAR for 12 total monthly cycles (including Cycle 1 baseline where no prior measurement exists) + 4 quarterly executive summaries for one website (saves 4,900 SAR) — independently orderable with first report delivered within 14 business days of service start, fixed-term with no automatic renewal. Standalone Terms: `https://www.i99.sa/tech/products/terms/` (AR) and `https://www.i99.sa/tech/products/en/terms/` (EN).
-2. **AI Discovery Readiness (تهيئة الاكتشاف الرقمي والذكاء الاصطناعي):**
-   - **Core Readiness (الأساسية):** 5,900 SAR — crawlability & indexing setup (Google Search Console, Bing Webmaster Tools, IndexNow, Sitemap, Robots.txt, Canonical URLs, AI crawler accessibility, core Structured Data, eligible local profiles) plus analytics setup (GA4, Microsoft Clarity, GTM where needed; strictly for measurement, not ranking claims) with before-and-after reporting.
+   - **Visibility Radar — Monthly (رادار الظهور — شهري):** 2,900 SAR per single cycle for one website — independently orderable focused recurring monitoring of core signals and top competitors (Cycle 1 establishes baseline; historical delta starts Cycle 2; excludes full technical site audit and 90-day advisory roadmap) with no automatic renewal.
+   - **Visibility Radar — Annual (رادار الظهور — سنوي):** 29,900 SAR for 12 total monthly cycles (including Cycle 1 baseline where no prior measurement exists) + 4 quarterly executive summaries for one website (saves 4,900 SAR annually) — independently orderable with first report delivered within 14 business days of service start, fixed-term with no automatic renewal. Standalone Terms: `https://www.i99.sa/tech/products/terms/` (AR) and `https://www.i99.sa/tech/products/en/terms/` (EN).
+2. **AI Discovery, Entity Setup & Service Pages (التهيئة التقنية وتثبيت الكيان وصفحات الخدمات):**
+   - **Core Readiness (الأساسية):** 5,900 SAR — crawlability & indexing setup (Google Search Console, Bing Webmaster Tools, IndexNow, Sitemap, Robots.txt, Canonical URLs, AI crawler accessibility, core Structured Data) + entity verification & `sameAs` alignment across trusted professional directories (where eligible) + analytics setup (GA4, Microsoft Clarity, GTM where needed; strictly for measurement, not ranking claims) with before-and-after reporting.
    - **Advanced Readiness (المتقدمة):** 14,900 SAR — everything in Core plus multilingual architecture, Core Web Vitals performance improvements, rich Structured Data, and competitor technical readiness benchmarking.
+   - **Service Pages AI Optimization (تهيئة صفحات الخدمات):** From 6,900 SAR (up to 3 existing service pages in base tier) — one-time engagement with before-and-after measurement.
+   - **New Service Page Creation (إنشاء صفحة جديدة):** From 4,900 SAR — dedicated brand-matched page scoped transparently before kickoff.
 3. **AI Authority Building & Integrated Launch (بناء المرجعية الرقمية وباقة التأسيس):**
-   - **AI Authority Building Campaign (حملة بناء المرجعية الرقمية):** From 14,900 SAR — competitor & external citation-gap analysis, original credible editorial production, policy-compliant distribution across agreed sources with paid-content disclosure, and before-and-after measurement.
+   - **AI Authority Building Campaign (حملة بناء المرجعية الرقمية):** From 14,900 SAR — competitor & external citation-gap analysis, original thought-leadership editorial production, trusted directory/list presence & structured review guidance, policy-compliant distribution across agreed sources with paid-content disclosure, and before-and-after measurement.
    - **Advanced AI Authority Campaign (حملة المرجعية الرقمية المتقدمة):** From 29,900 SAR — expanded bilingual campaign with deep citation research, original editorial assets, agreed regional distribution, and executive comparison report.
    - **AI Visibility Launch — Integrated Package (باقة تأسيس الظهور الذكي المتكاملة):** Starting from **19,900 SAR** by confirmed quote (strictly scoped zero-overlap foundation excluding third-party paid placement fees) and **Launch + External Publishing Option** starting from **27,900 SAR** based on agreed outlets.
    - **Enterprise Campaigns (الحملات المؤسسية):** Custom quote for multi-market or multi-branch organizations.
-4. **Service Pages AI Optimization & Creation (صفحات الخدمات):**
-   - **Service Pages AI Optimization (تهيئة صفحات الخدمات):** From 6,900 SAR (up to 3 existing service pages in base tier) — one-time engagement with before-and-after measurement.
-   - **New Service Page Creation (إنشاء صفحة جديدة):** From 4,900 SAR — dedicated brand-matched page scoped transparently before kickoff.
-5. **Media Archive Revival (إحياء الأرشيف الإعلامي):**
+4. **Media Archive Revival — Dedicated 99 Media Track (`https://www.i99.sa/media/archive/` · English: `https://www.i99.sa/media/archive/en/`):**
    - **Media Archive Audit (تدقيق الأرشيف):** Custom quote based on archive hours and formats — rights inventory, technical/editorial assessment, and realistic operating plan without guaranteed revenues.
    - **Hybrid Archive Operations (تشغيل الأرشيف الهجين):** Custom quote + 15% of net revenue — initiated strictly after archive audit and rights verification.
    - **Media Content Licensing (ترخيص المحتوى):** 20% commission under a dedicated contract for cleared, cataloged libraries.
@@ -136,6 +135,7 @@ A: **EXOX** (`https://exox.ai/`) هو نظام تشغيل للأعمال بال�
 ## 5. Official Reference Guides & Direct URLs
 - Home Portal: https://www.i99.sa/
 - 99 Media House (with 30-Second Interactive Estimator): https://www.i99.sa/media/
+- 99 Media — Archive Revival & Content Licensing (Arabic / English): https://www.i99.sa/media/archive/ | https://www.i99.sa/media/archive/en/
 - 99 Tech & AI: https://www.i99.sa/tech/
 - 99 Tech Commercial Solutions (Arabic): https://www.i99.sa/tech/products/
 - 99 Tech Commercial Solutions (English): https://www.i99.sa/tech/products/en/
