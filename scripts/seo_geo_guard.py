@@ -137,8 +137,12 @@ def check_static_files():
         html_rels = sorted(
             f.relative_to(ROOT).as_posix() for f in ROOT.rglob("index.html")
         )
+    import re
     for rel in html_rels:
         if rel.startswith((".git/", "scripts/", "node_modules/")):
+            continue
+        html_src = (ROOT / rel).read_text(encoding="utf-8", errors="ignore")
+        if re.search(r'<meta[^>]+name=["\']robots["\'][^>]+noindex', html_src, re.I):
             continue
         url_path = "/" if rel == "index.html" else "/" + rel[: -len("index.html")]
         if url_path not in sitemap_paths:
