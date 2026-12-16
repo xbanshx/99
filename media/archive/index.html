@@ -346,6 +346,8 @@
                 <a href="../../">الرئيسية</a>
                 <a href="../">99 للإعلام</a>
                 <a href="../../tech/products/">حلول 99 للتقنية</a>
+                <a href="../../tech/products/terms/">الشروط والأحكام</a>
+                <a href="../../privacy/">سياسة الخصوصية</a>
                 <a href="en/" hreflang="en" lang="en">English</a>
                 <button type="button" id="privacy-settings-btn">إعدادات الخصوصية</button>
                 <button type="button" data-open-panel="request" data-service-key="archive_audit">تواصل معنا</button>
@@ -367,6 +369,7 @@
             <div class="panel-body">
                 <form id="service-request-form" class="form-stack" method="post" action="/api/service-request" data-analytics-custom="true" data-clarity-mask="true" novalidate>
                     <input type="hidden" name="lang" value="ar">
+                    <input type="hidden" name="termsVersion" value="2026-12-16-v4">
                     <input type="text" id="req-botcheck" name="botcheck" tabindex="-1" autocomplete="off" style="position:absolute;inset-inline-start:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
                     <div class="field">
                         <label for="req-service">نوع الخدمة <span class="req">*</span></label>
@@ -406,6 +409,13 @@
                         <label for="req-notes">حجم الأرشيف التقريبي والوسائط <span class="opt">(اختياري)</span></label>
                         <textarea id="req-notes" name="notes" class="input-ctrl clarity-mask" rows="3" placeholder="عدد الساعات التقريبي، نوع المواد (برامج، أفلام، بودكاست)، وحالة الحقوق"></textarea>
                     </div>
+                    <div class="field">
+                        <label class="terms-check-box" for="req-terms">
+                            <input id="req-terms" name="termsAccepted" type="checkbox" required>
+                            <span>قرأت ووافقت على <a href="../../tech/products/terms/" target="_blank" rel="noopener noreferrer">الشروط والأحكام العامة للخدمات</a> و<a href="../../privacy/" target="_blank" rel="noopener noreferrer">سياسة الخصوصية</a> (بما يشمل حق ذكر اسم وشعار الجهة ضمن عملاء 99 مع حق طلب الاستبعاد الكتابي في أي وقت).</span>
+                        </label>
+                        <span id="err-req-terms" class="field-error" role="alert"></span>
+                    </div>
                     <div id="req-submit-error" class="alert-banner alert-banner--err" role="alert" hidden></div>
                     <button type="submit" id="req-submit-btn" class="btn btn-primary btn-block">إرسال الطلب</button>
                 </form>
@@ -431,7 +441,7 @@
     </aside>
 
     <script src="../../js/analytics-bridge.js?v=3.1" defer></script>
-    <script src="../../js/tech-products.js?v=3.0" defer></script>
+    <script src="../../js/tech-products.js?v=3.1" defer></script>
 </body>
 
 </html>

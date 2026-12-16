@@ -9,7 +9,7 @@
     "use strict";
 
     const LANG = (document.documentElement.getAttribute("lang") || "ar").toLowerCase().startsWith("en") ? "en" : "ar";
-    const TERMS_VERSION = "2026-12-16-v3";
+    const TERMS_VERSION = "2026-12-16-v4";
     const DRAFT_KEY = `i99_annual_draft_${LANG}_v4`;
     const RESERVED_HOSTS = new Set(["localhost", "localhost.localdomain", "example.invalid"]);
     const RESERVED_TLDS = new Set(["local", "localhost", "internal", "invalid", "lan", "home", "corp"]);
@@ -19,6 +19,8 @@
         panelRequestSub: "Share a few details and our team will respond directly via email.",
         panelAnnualTitle: "Annual Visibility Radar Subscription",
         panelAnnualSub: "Fixed-term 12 monthly reports · 29,900 SAR (VAT-inclusive) · No auto-renewal.",
+        panelCheckoutTitle: "Confirm Terms Before Checkout",
+        panelCheckoutSub: "Please review and accept the binding service terms to proceed to secure payment.",
         submitRequest: "Send Request",
         submittingRequest: "Sending request...",
         submitAnnual: "Submit Annual Subscription Request",
@@ -45,6 +47,8 @@
         panelRequestSub: "أدخل بياناتك المختصرة وسيتواصل معك فريقنا مباشرة عبر البريد الإلكتروني.",
         panelAnnualTitle: "طلب الاشتراك في الرادار السنوي",
         panelAnnualSub: "12 تقريرًا شهريًا محدد المدة · 29,900 ر.س شاملة الضريبة · بلا تجديد تلقائي.",
+        panelCheckoutTitle: "تأكيد الشروط قبل إتمام الدفع",
+        panelCheckoutSub: "يرجى مراجعة والموافقة على الشروط والأحكام الملزمة للانتقال إلى بوابة الدفع الآمن.",
         submitRequest: "إرسال الطلب",
         submittingRequest: "جاري إرسال الطلب...",
         submitAnnual: "إرسال طلب الاشتراك السنوي",
@@ -214,6 +218,7 @@
 
         const reqForm = document.getElementById("service-request-form");
         const annForm = document.getElementById("annual-radar-form");
+        const checkoutGate = document.getElementById("checkout-gate-box");
         const receiptBox = document.getElementById("panel-receipt");
         const receiptTitle = document.getElementById("receipt-title");
         const receiptMsg = document.getElementById("receipt-msg");
@@ -227,6 +232,17 @@
         let annSubmitting = false;
         let reqIdemKey = "";
         let annIdemKey = "";
+        let activeCheckoutUrl = "";
+        let activeCheckoutProductId = "";
+        let activeCheckoutPrice = 0;
+
+        // Pre-Checkout Legal Gate elements
+        const checkoutTitleEl = document.getElementById("checkout-summary-title");
+        const checkoutPriceEl = document.getElementById("checkout-summary-price");
+        const checkoutDeliveryEl = document.getElementById("checkout-summary-delivery");
+        const checkoutTerms = document.getElementById("checkout-terms");
+        const checkoutProceedBtn = document.getElementById("checkout-proceed-btn");
+        const hasCheckoutGate = Boolean(checkoutGate && checkoutTerms && checkoutProceedBtn);
 
         // Service Request elements
         const svcSelect = document.getElementById("req-service");
@@ -238,6 +254,7 @@
         const reqWebsiteLabelFlag = document.getElementById("req-website-flag");
         const reqWebsite = document.getElementById("req-website");
         const reqNotes = document.getElementById("req-notes");
+        const reqTerms = document.getElementById("req-terms");
         const reqBot = document.getElementById("req-botcheck");
         const reqErrorBanner = document.getElementById("req-submit-error");
         const reqSubmitBtn = document.getElementById("req-submit-btn");
@@ -338,6 +355,7 @@
                 : siteRequired
                     ? isValidDomain(rawSite)
                     : (!rawSite || isValidDomain(rawSite));
+            const termsOk = reqTerms ? Boolean(reqTerms.checked) : true;
 
             if (showErrors) {
                 setFieldErr(reqName, "err-req-name", nameOk ? "" : COPY.errFullName);
@@ -345,8 +363,9 @@
                 setFieldErr(reqEmail, "err-req-email", emailOk ? "" : COPY.errEmail);
                 setFieldErr(reqPhone, "err-req-phone", phoneOk ? "" : COPY.errPhone);
                 setFieldErr(reqWebsite, "err-req-website", siteOk ? "" : COPY.errDomain);
+                if (reqTerms) setFieldErr(reqTerms, "err-req-terms", termsOk ? "" : COPY.errTerms);
             }
-            return nameOk && companyOk && emailOk && phoneOk && siteOk;
+            return nameOk && companyOk && emailOk && phoneOk && siteOk && termsOk;
         };
 
         const openPanel = ({ mode, serviceKey, triggerEl }) => {
@@ -354,8 +373,26 @@
             receiptBox.hidden = true;
             if (reqErrorBanner) reqErrorBanner.hidden = true;
             if (annErrorBanner) annErrorBanner.hidden = true;
+            if (checkoutGate) checkoutGate.hidden = true;
 
-            if (mode === "annual" && hasAnnualForm) {
+            if (mode === "checkout" && hasCheckoutGate && triggerEl) {
+                panelTitle.textContent = COPY.panelCheckoutTitle;
+                panelSub.textContent = COPY.panelCheckoutSub;
+                reqForm.hidden = true;
+                annForm.hidden = true;
+                checkoutGate.hidden = false;
+
+                activeCheckoutUrl = triggerEl.getAttribute("data-checkout-url") || "";
+                activeCheckoutProductId = triggerEl.getAttribute("data-product-id") || "";
+                activeCheckoutPrice = Number(triggerEl.getAttribute("data-product-price") || 0) || 0;
+
+                if (checkoutTitleEl) checkoutTitleEl.textContent = triggerEl.getAttribute("data-checkout-title") || "";
+                if (checkoutPriceEl) checkoutPriceEl.textContent = triggerEl.getAttribute("data-checkout-price") || "";
+                if (checkoutDeliveryEl) checkoutDeliveryEl.textContent = triggerEl.getAttribute("data-checkout-delivery") || "";
+                checkoutTerms.checked = false;
+                checkoutProceedBtn.disabled = true;
+                setFieldErr(checkoutTerms, "err-checkout-terms", "");
+            } else if (mode === "annual" && hasAnnualForm) {
                 panelTitle.textContent = COPY.panelAnnualTitle;
                 panelSub.textContent = COPY.panelAnnualSub;
                 reqForm.hidden = true;
@@ -370,6 +407,10 @@
                 annForm.hidden = true;
                 reqForm.hidden = false;
                 if (serviceKey && svcSelect) svcSelect.value = serviceKey;
+                if (reqTerms) {
+                    reqTerms.checked = false;
+                    setFieldErr(reqTerms, "err-req-terms", "");
+                }
                 syncWebsiteRequirement();
                 reqIdemKey = "";
             }
@@ -380,7 +421,11 @@
             if (panelBody) panelBody.scrollTop = 0;
             requestAnimationFrame(() => {
                 backdrop.classList.add("is-open");
-                const firstFocus = (mode === "annual" && hasAnnualForm) ? annName : reqName;
+                const firstFocus = (mode === "checkout" && hasCheckoutGate)
+                    ? checkoutTerms
+                    : (mode === "annual" && hasAnnualForm)
+                        ? annName
+                        : reqName;
                 if (firstFocus) firstFocus.focus();
             });
         };
@@ -448,6 +493,43 @@
             });
         });
 
+        if (reqTerms) {
+            reqTerms.addEventListener("change", () => {
+                reqIdemKey = "";
+                reqErrorBanner.hidden = true;
+                setFieldErr(reqTerms, "err-req-terms", reqTerms.checked ? "" : COPY.errTerms);
+            });
+        }
+
+        // Pre-Checkout Legal Gate wiring (strict clickwrap enforcement before opening checkout URL)
+        if (hasCheckoutGate) {
+            checkoutTerms.addEventListener("change", () => {
+                checkoutProceedBtn.disabled = !checkoutTerms.checked;
+                setFieldErr(checkoutTerms, "err-checkout-terms", checkoutTerms.checked ? "" : COPY.errTerms);
+            });
+
+            checkoutProceedBtn.addEventListener("click", () => {
+                if (!checkoutTerms.checked) {
+                    setFieldErr(checkoutTerms, "err-checkout-terms", COPY.errTerms);
+                    checkoutProceedBtn.disabled = true;
+                    return;
+                }
+                if (!activeCheckoutUrl || !activeCheckoutUrl.startsWith("https://payment.paylink.sa/pay/product/")) {
+                    return;
+                }
+                if (window.i99Analytics && typeof window.i99Analytics.trackEvent === "function") {
+                    window.i99Analytics.trackEvent("checkout_start", {
+                        item_id: activeCheckoutProductId,
+                        value: activeCheckoutPrice,
+                        currency: "SAR",
+                        terms_version: TERMS_VERSION
+                    });
+                }
+                window.open(activeCheckoutUrl, "_blank", "noopener,noreferrer");
+                closePanel();
+            });
+        }
+
         const confirmMailDelivery = async (data, signal) => {
             if (data.server_delivered === true || data.duplicate === true) return true;
             const dispatch = data.client_mail_dispatch;
@@ -497,6 +579,8 @@
                         phone: reqPhone.value.trim(),
                         website: reqWebsiteWrap.hidden ? "" : normalizeDomain(reqWebsite.value),
                         notes: reqNotes.value.trim(),
+                        termsAccepted: reqTerms ? Boolean(reqTerms.checked) : true,
+                        termsVersion: TERMS_VERSION,
                         botcheck: reqBot ? reqBot.value : "",
                         idempotencyKey: reqIdemKey
                     }),
@@ -535,6 +619,7 @@
                         if (data.fields.email) setFieldErr(reqEmail, "err-req-email", data.fields.email);
                         if (data.fields.phone) setFieldErr(reqPhone, "err-req-phone", data.fields.phone);
                         if (data.fields.website) setFieldErr(reqWebsite, "err-req-website", data.fields.website);
+                        if (data.fields.terms && reqTerms) setFieldErr(reqTerms, "err-req-terms", data.fields.terms);
                     }
                     reqErrorBanner.textContent = (data && data.message) || COPY.errServer;
                     reqErrorBanner.hidden = false;

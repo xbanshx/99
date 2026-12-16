@@ -342,7 +342,8 @@
             <a href="#ai-authority">Authority &amp; Launch Bundle</a>
             <a href="../../../media/archive/en/">Media Archive Revival (99 Media) ↗</a>
             <a href="#faq">FAQ</a>
-            <a href="terms/">Annual Terms</a>
+            <a href="terms/">Terms of Service</a>
+            <a href="../../../privacy/en/">Privacy Policy</a>
             <a href="../" hreflang="ar-SA" lang="ar">النسخة العربية</a>
             <button type="button" class="btn btn-primary btn-block" style="margin-top:8px;" data-open-panel="request" data-service-key="general_contact">Contact Us</button>
         </nav>
@@ -528,13 +529,17 @@
                             </ul>
                         </div>
                         <div class="offer-foot">
-                            <a href="https://payment.paylink.sa/pay/product/31810841000153035"
-                                target="_blank" rel="noopener noreferrer"
+                            <button type="button"
                                 class="btn btn-primary btn-block"
-                                data-cta-type="checkout_start"
+                                data-open-panel="checkout"
+                                data-checkout-url="https://payment.paylink.sa/pay/product/31810841000153035"
+                                data-checkout-title="AI Visibility Launch Audit"
+                                data-checkout-price="3,900 SAR"
+                                data-checkout-delivery="One-time VAT-inclusive payment · Delivered in 7 business days after payment confirmation and onboarding."
                                 data-product-id="i99_audit_launch"
-                                data-product-price="3900">Buy Now — 3,900 SAR</a>
-                            <span class="offer-note">Direct online checkout · or <button type="button" class="terms-inline-link" style="background:none;border:0;padding:0;cursor:pointer;font:inherit;" data-open-panel="request" data-service-key="launch_audit">inquire first</button></span>
+                                data-product-price="3900"
+                                data-cta-type="checkout_gate_open">Buy Now — 3,900 SAR</button>
+                            <span class="offer-note">Direct online checkout after accepting terms · or <button type="button" class="terms-inline-link" style="background:none;border:0;padding:0;cursor:pointer;font:inherit;" data-open-panel="request" data-service-key="launch_audit">inquire first</button></span>
                         </div>
                     </article>
 
@@ -563,13 +568,17 @@
                             </ul>
                         </div>
                         <div class="offer-foot">
-                            <a href="https://payment.paylink.sa/pay/product/31810861000153035"
-                                target="_blank" rel="noopener noreferrer"
+                            <button type="button"
                                 class="btn btn-champagne btn-block"
-                                data-cta-type="checkout_start"
+                                data-open-panel="checkout"
+                                data-checkout-url="https://payment.paylink.sa/pay/product/31810861000153035"
+                                data-checkout-title="AI Visibility Executive Audit"
+                                data-checkout-price="9,900 SAR"
+                                data-checkout-delivery="One-time VAT-inclusive payment · Delivered in 14 business days + executive session & 30-day follow-up."
                                 data-product-id="i99_audit_executive"
-                                data-product-price="9900">Buy Now — 9,900 SAR</a>
-                            <span class="offer-note">Direct online checkout · or <button type="button" class="terms-inline-link" style="background:none;border:0;padding:0;cursor:pointer;font:inherit;" data-open-panel="request" data-service-key="executive_audit">inquire first</button></span>
+                                data-product-price="9900"
+                                data-cta-type="checkout_gate_open">Buy Now — 9,900 SAR</button>
+                            <span class="offer-note">Direct online checkout after accepting terms · or <button type="button" class="terms-inline-link" style="background:none;border:0;padding:0;cursor:pointer;font:inherit;" data-open-panel="request" data-service-key="executive_audit">inquire first</button></span>
                         </div>
                     </article>
                 </div>
@@ -599,12 +608,16 @@
                             </ul>
                         </div>
                         <div class="offer-foot">
-                            <a href="https://payment.paylink.sa/pay/product/31812691000153035"
-                                target="_blank" rel="noopener noreferrer"
+                            <button type="button"
                                 class="btn btn-royal btn-block"
-                                data-cta-type="checkout_start"
+                                data-open-panel="checkout"
+                                data-checkout-url="https://payment.paylink.sa/pay/product/31812691000153035"
+                                data-checkout-title="Monthly Visibility Radar — Single Cycle"
+                                data-checkout-price="2,900 SAR"
+                                data-checkout-delivery="Standalone VAT-inclusive report for one website · No auto-renewal · Delivered within 10 business days."
                                 data-product-id="i99_radar_monthly"
-                                data-product-price="2900">Buy Now — 2,900 SAR</a>
+                                data-product-price="2900"
+                                data-cta-type="checkout_gate_open">Buy Now — 2,900 SAR</button>
                             <span class="offer-note">Standalone cycle, no auto-renewal · or <button type="button" class="terms-inline-link" style="background:none;border:0;padding:0;cursor:pointer;font:inherit;" data-open-panel="request" data-service-key="monthly_radar">inquire first</button></span>
                         </div>
                     </article>
@@ -1185,7 +1198,8 @@
                 <a href="../../../">Home</a>
                 <a href="../../">99 Tech</a>
                 <a href="../../../media/">99 Media</a>
-                <a href="terms/">Terms</a>
+                <a href="terms/">Terms of Service</a>
+                <a href="../../../privacy/en/">Privacy Policy</a>
                 <a href="../" hreflang="ar-SA" lang="ar">العربية</a>
                 <button type="button" id="privacy-settings-btn">Privacy Settings</button>
                 <button type="button" data-open-panel="request" data-service-key="general_contact">Contact Us</button>
@@ -1210,6 +1224,7 @@
                 <!-- Mode A: Unified Commercial Service Request Form -->
                 <form id="service-request-form" class="form-stack" method="post" action="/api/service-request" data-analytics-custom="true" data-clarity-mask="true" novalidate>
                     <input type="hidden" name="lang" value="en">
+                    <input type="hidden" name="termsVersion" value="2026-12-16-v4">
                     <input type="text" id="req-botcheck" name="botcheck" tabindex="-1" autocomplete="off" style="position:absolute;inset-inline-start:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
 
                     <div class="field">
@@ -1267,6 +1282,14 @@
                         <textarea id="req-notes" name="notes" class="input-ctrl clarity-mask" rows="3" placeholder="Share your goals or any helpful context"></textarea>
                     </div>
 
+                    <div class="field">
+                        <label class="terms-check-box" for="req-terms">
+                            <input id="req-terms" name="termsAccepted" type="checkbox" required>
+                            <span>I have read and agree to the <a href="terms/" target="_blank" rel="noopener noreferrer">General Terms of Service</a> and <a href="../../../privacy/en/" target="_blank" rel="noopener noreferrer">Privacy Policy</a> (including service scope and client name/logo showcase rights with written opt-out at any time).</span>
+                        </label>
+                        <span id="err-req-terms" class="field-error" role="alert"></span>
+                    </div>
+
                     <div id="req-submit-error" class="alert-banner alert-banner--err" role="alert" hidden></div>
 
                     <button type="submit" id="req-submit-btn" class="btn btn-primary btn-block">Send Request</button>
@@ -1275,7 +1298,7 @@
                 <!-- Mode B: Annual Visibility Radar Subscription Form -->
                 <form id="annual-radar-form" class="form-stack" method="post" action="/api/annual-radar-order" data-analytics-custom="true" data-clarity-mask="true" novalidate hidden>
                     <input type="hidden" name="lang" value="en">
-                    <input type="hidden" name="termsVersion" value="2026-12-16-v3">
+                    <input type="hidden" name="termsVersion" value="2026-12-16-v4">
                     <input type="text" id="annual-botcheck" name="botcheck" tabindex="-1" autocomplete="off" style="position:absolute;inset-inline-start:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
 
                     <div class="annual-summary-strip">
@@ -1316,7 +1339,7 @@
                     <div class="field">
                         <label class="terms-check-box" for="annual-terms">
                             <input id="annual-terms" name="termsAccepted" type="checkbox" required>
-                            <span>I have read and agree to the <a href="terms/" target="_blank" rel="noopener noreferrer">Annual Package Service Terms</a> (opens in a new tab without losing your details).</span>
+                            <span>I have read and agree to the <a href="terms/" target="_blank" rel="noopener noreferrer">General Terms &amp; Annual Package Terms</a> and <a href="../../../privacy/en/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>, including immediate custom digital service performance under Saudi E-Commerce Law Art. 13 and client logo showcase rights (with written opt-out).</span>
                         </label>
                         <span id="err-annual-terms" class="field-error" role="alert"></span>
                     </div>
@@ -1326,6 +1349,35 @@
                     <button type="submit" id="annual-buy" class="btn btn-champagne btn-block" disabled>Submit Annual Subscription Request</button>
                     <p class="offer-note" style="margin:0;">No payment is charged upon submission; our team will follow up with the official invoice and activation details.</p>
                 </form>
+
+                <!-- Mode C: Mandatory Pre-Checkout Legal Consent Gate -->
+                <div id="checkout-gate-box" class="form-stack" hidden>
+                    <div class="annual-summary-strip">
+                        <span id="checkout-summary-title">Launch Audit</span>
+                        <strong id="checkout-summary-price">3,900 SAR</strong>
+                    </div>
+                    <p id="checkout-summary-delivery" class="offer-note" style="margin:0;color:var(--ink-2);"></p>
+
+                    <div style="border:1px solid rgba(223,196,146,0.22);background:rgba(255,255,255,0.03);border-radius:14px;padding:14px 16px;font-size:13.5px;color:var(--ink-1);line-height:1.7;">
+                        <strong style="display:block;color:var(--champagne);margin-bottom:8px;">Key Binding Terms Before Checkout:</strong>
+                        <ul style="margin:0;padding-inline-start:18px;display:grid;gap:6px;">
+                            <li><strong>Custom Digital Service (Art. 13):</strong> Tailored digital advisory prepared specifically for your organization immediately upon payment confirmation; under Saudi E-Commerce Law Article 13, no voluntary cancellation or refund applies once execution begins.</li>
+                            <li><strong>Pricing &amp; No Auto-Renewal:</strong> Price includes 15% VAT with zero automatic renewal or recurring billing, and no guarantee of specific AI rankings or recommendations.</li>
+                            <li><strong>Client Publicity Rights (Clause 7):</strong> Authorizes 99 to list your organization's name and logo as a client/beneficiary without disclosing confidential reports or scores — with a full written opt-out right anytime via info@i99.sa (processed within 10 business days).</li>
+                        </ul>
+                    </div>
+
+                    <div class="field">
+                        <label class="terms-check-box" for="checkout-terms">
+                            <input id="checkout-terms" type="checkbox" required>
+                            <span>I have read and agree to the <a href="terms/" target="_blank" rel="noopener noreferrer">General Terms of Service</a> and <a href="../../../privacy/en/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>, and consent to immediate performance of this custom digital service upon payment confirmation.</span>
+                        </label>
+                        <span id="err-checkout-terms" class="field-error" role="alert"></span>
+                    </div>
+
+                    <button type="button" id="checkout-proceed-btn" class="btn btn-champagne btn-block" disabled>Continue to Secure Checkout →</button>
+                    <p class="offer-note" style="margin:0;">The verified online payment page opens in a secure new tab once you confirm above.</p>
+                </div>
 
                 <!-- Server-Confirmed Receipt View -->
                 <div id="panel-receipt" class="receipt-card clarity-mask" role="status" aria-live="polite" hidden>
@@ -1350,7 +1402,7 @@
     </aside>
 
     <script src="../../../js/analytics-bridge.js?v=3.1" defer></script>
-    <script src="../../../js/tech-products.js?v=3.0" defer></script>
+    <script src="../../../js/tech-products.js?v=3.1" defer></script>
 </body>
 
 </html>

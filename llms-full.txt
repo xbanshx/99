@@ -139,7 +139,8 @@ A: **EXOX** (`https://exox.ai/`) هو نظام تشغيل للأعمال بال�
 - 99 Tech & AI: https://www.i99.sa/tech/
 - 99 Tech Commercial Solutions (Arabic): https://www.i99.sa/tech/products/
 - 99 Tech Commercial Solutions (English): https://www.i99.sa/tech/products/en/
-- Annual Radar Terms (Arabic / English): https://www.i99.sa/tech/products/terms/ | https://www.i99.sa/tech/products/en/terms/
+- General Terms of Service (Arabic / English, v2026-12-16-v4): https://www.i99.sa/tech/products/terms/ | https://www.i99.sa/tech/products/en/terms/
+- Privacy & Personal Data Protection Policy (PDPL / SDAIA, Arabic / English): https://www.i99.sa/privacy/ | https://www.i99.sa/privacy/en/
 - Authority Insights Hub: https://www.i99.sa/insights/
 - Guide 01 — AI Video Production in Saudi Arabia 2026: https://www.i99.sa/insights/ai-video-saudi/
 - Guide 02 — Corporate Film & Broadcast in Jeddah: https://www.i99.sa/insights/corporate-film-jeddah/

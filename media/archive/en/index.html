@@ -296,6 +296,8 @@
                 <a href="../../../">Home</a>
                 <a href="../../">99 Media</a>
                 <a href="../../../tech/products/en/">99 Tech Solutions</a>
+                <a href="../../../tech/products/en/terms/">Terms of Service</a>
+                <a href="../../../privacy/en/">Privacy Policy</a>
                 <a href="../" hreflang="ar-SA" lang="ar">العربية</a>
                 <button type="button" id="privacy-settings-btn">Privacy Settings</button>
                 <button type="button" data-open-panel="request" data-service-key="archive_audit">Contact Us</button>
@@ -317,6 +319,7 @@
             <div class="panel-body">
                 <form id="service-request-form" class="form-stack" method="post" action="/api/service-request" data-analytics-custom="true" data-clarity-mask="true" novalidate>
                     <input type="hidden" name="lang" value="en">
+                    <input type="hidden" name="termsVersion" value="2026-12-16-v4">
                     <input type="text" id="req-botcheck" name="botcheck" tabindex="-1" autocomplete="off" style="position:absolute;inset-inline-start:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
                     <div class="field">
                         <label for="req-service">Service Type <span class="req">*</span></label>
@@ -356,6 +359,13 @@
                         <label for="req-notes">Estimated Hours &amp; Formats <span class="opt">(Optional)</span></label>
                         <textarea id="req-notes" name="notes" class="input-ctrl clarity-mask" rows="3" placeholder="Approximate hours, content types (TV shows, films, podcasts), and rights status"></textarea>
                     </div>
+                    <div class="field">
+                        <label class="terms-check-box" for="req-terms">
+                            <input id="req-terms" name="termsAccepted" type="checkbox" required>
+                            <span>I have read and agree to the <a href="../../../tech/products/en/terms/" target="_blank" rel="noopener noreferrer">General Terms of Service</a> and <a href="../../../privacy/en/" target="_blank" rel="noopener noreferrer">Privacy Policy</a> (including client name/logo showcase rights with written opt-out at any time).</span>
+                        </label>
+                        <span id="err-req-terms" class="field-error" role="alert"></span>
+                    </div>
                     <div id="req-submit-error" class="alert-banner alert-banner--err" role="alert" hidden></div>
                     <button type="submit" id="req-submit-btn" class="btn btn-primary btn-block">Send Request</button>
                 </form>
@@ -381,7 +391,7 @@
     </aside>
 
     <script src="../../../js/analytics-bridge.js?v=3.1" defer></script>
-    <script src="../../../js/tech-products.js?v=3.0" defer></script>
+    <script src="../../../js/tech-products.js?v=3.1" defer></script>
 </body>
 
 </html>

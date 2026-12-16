@@ -17,6 +17,15 @@
 const crypto = require("crypto");
 const core = require("../lib/i99-request-core");
 
+const APPROVED_TERMS_VERSION = "2026-12-16-v4";
+const APPROVED_TERMS_URLS = {
+    ar: "https://www.i99.sa/tech/products/terms/",
+    en: "https://www.i99.sa/tech/products/en/terms/"
+};
+const APPROVED_TERMS_SUMMARY =
+    "الشروط والأحكام العامة لخدمات 99 للإعلام والتقنية (2026-12-16-v4) وسياسة الخصوصية (PDPL): نطاق الخدمات الرقمية المخصصة، الضريبة 15%، استثناء الاسترداد بعد بدء التنفيذ وفق المادة (13) من نظام التجارة الإلكترونية السعودي، حدود المسؤولية، وحق ذكر اسم وشعار العميل كمستفيد لدى 99 دون كشف بيانات سرية مع حق الاستبعاد الكتابي عبر info@i99.sa خلال 10 أيام عمل.";
+const TERMS_TEXT_SHA256 = crypto.createHash("sha256").update(APPROVED_TERMS_SUMMARY, "utf8").digest("hex");
+
 const SERVICE_CATALOG = {
     launch_audit: {
         ar: "تدقيق الانطلاق للظهور في الذكاء الاصطناعي (3,900 ر.س)",
@@ -183,6 +192,8 @@ async function handler(req, res) {
     const website = rawWebsite ? core.normalizeDomain(rawWebsite) : "";
     const phone = core.sanitizePhone(body.phone);
     const notes = core.sanitizeText(body.notes, 900);
+    const termsAccepted = body.termsAccepted === true || body.termsAccepted === "true" || body.termsAccepted === "on" || body.termsAccepted === "1";
+    const termsVersion = String(body.termsVersion || "").trim();
 
     const fieldErrors = {};
     if (!fullName || fullName.length < 2) {
@@ -203,6 +214,12 @@ async function handler(req, res) {
         }
     } else if (rawWebsite && !core.isValidDomain(website)) {
         fieldErrors.website = lang === "en" ? "Please enter a valid website domain or leave it blank." : "يرجى إدخال رابط موقع صحيح أو تركه فارغًا.";
+    }
+    if (!termsAccepted) {
+        fieldErrors.terms = lang === "en" ? "You must read and accept the General Terms of Service and Privacy Policy to continue." : "يجب قراءة والموافقة على الشروط والأحكام العامة وسياسة الخصوصية قبل المتابعة.";
+    }
+    if (termsVersion && termsVersion !== APPROVED_TERMS_VERSION) {
+        fieldErrors.terms = lang === "en" ? "Terms version mismatch. Please refresh the page and review the updated terms." : "نسخة الشروط غير متطابقة؛ يرجى تحديث الصفحة ومراجعة الشروط المحدثة.";
     }
 
     if (Object.keys(fieldErrors).length > 0) {
@@ -231,6 +248,10 @@ async function handler(req, res) {
 
     const serverNowIso = new Date().toISOString();
     const requestId = `REQ99-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
+    const consentProofHash = crypto
+        .createHash("sha256")
+        .update(`${requestId}|${serviceKey}|${email}|${APPROVED_TERMS_VERSION}|${TERMS_TEXT_SHA256}|${serverNowIso}`)
+        .digest("hex");
 
     const record = {
         request_id: requestId,
@@ -244,6 +265,11 @@ async function handler(req, res) {
         phone: phone || "",
         website: website || "",
         notes: notes || "",
+        terms_accepted: true,
+        terms_version: APPROVED_TERMS_VERSION,
+        terms_url: APPROVED_TERMS_URLS[lang],
+        terms_text_sha256: TERMS_TEXT_SHA256,
+        consent_proof_hash: consentProofHash,
         server_timestamp_utc: serverNowIso,
         ip_hash: ipHash
     };
@@ -265,6 +291,10 @@ async function handler(req, res) {
                 phone: phone || "—",
                 website: website || "—",
                 message: notes || "—",
+                terms_accepted: "YES (Explicit Opt-In)",
+                terms_version: APPROVED_TERMS_VERSION,
+                terms_url: APPROVED_TERMS_URLS[lang],
+                consent_proof_hash: consentProofHash,
                 language: lang.toUpperCase(),
                 submitted_at_utc: serverNowIso
             }
@@ -277,6 +307,8 @@ async function handler(req, res) {
             service_key: serviceKey,
             service_label: serviceDef[lang],
             item_id: serviceDef.itemId,
+            terms_version: APPROVED_TERMS_VERSION,
+            consent_proof_hash: consentProofHash,
             server_timestamp_utc: serverNowIso,
             server_delivered: delivery.serverDelivered,
             client_mail_dispatch: delivery.clientDispatch,
