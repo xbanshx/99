@@ -647,11 +647,12 @@ html[dir="rtl"] .hero-pillars {
 
 /* Interactive Decision Navigator (Diagnosis / Monitoring / Execution) */
 .decision-router {
-    margin-bottom: 28px;
-    padding: 16px 18px;
-    border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid var(--line-strong);
+    margin-bottom: 30px;
+    padding: 18px 22px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.038) 0%, rgba(16, 9, 28, 0.62) 100%);
+    border: 1px solid rgba(223, 196, 146, 0.16);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 42px -26px rgba(0, 0, 0, 0.8);
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -662,13 +663,14 @@ html[dir="rtl"] .hero-pillars {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px 16px;
+    gap: 14px 18px;
 }
 
 .decision-router-label {
     font-size: 13.5px;
     font-weight: 700;
     color: var(--champagne);
+    letter-spacing: 0;
 }
 
 .decision-pills {
@@ -679,27 +681,36 @@ html[dir="rtl"] .hero-pillars {
 }
 
 .decision-pill {
-    border: 1px solid var(--line-strong);
-    background: rgba(255, 255, 255, 0.03);
+    font-family: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.035);
     color: var(--ink-2);
-    padding: 8px 15px;
+    padding: 9px 16px;
     border-radius: 999px;
     font-size: 13px;
     font-weight: 600;
+    line-height: 1.3;
     cursor: pointer;
-    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    transition: background 0.22s var(--ease-expo), border-color 0.22s var(--ease-expo), color 0.22s var(--ease-expo), transform 0.16s ease, box-shadow 0.24s ease;
 }
 
 .decision-pill:hover {
     color: var(--ink-1);
-    border-color: rgba(223, 196, 146, 0.45);
+    background: rgba(223, 196, 146, 0.08);
+    border-color: rgba(223, 196, 146, 0.42);
+    transform: translateY(-1px);
+}
+
+.decision-pill:active {
+    transform: scale(0.975);
 }
 
 .decision-pill[aria-pressed="true"] {
-    background: var(--champagne);
-    border-color: var(--champagne);
+    background: linear-gradient(135deg, #E8CFA0 0%, #D3B376 100%);
+    border-color: transparent;
     color: #09050F;
     font-weight: 700;
+    box-shadow: 0 8px 22px -8px rgba(223, 196, 146, 0.55);
 }
 
 .decision-cue {
@@ -1695,49 +1706,108 @@ select.input-ctrl {
 .terms-check-box {
     display: flex;
     align-items: flex-start;
-    gap: 12px;
-    padding: 14px;
+    gap: 11px;
+    padding: 13px 14px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--line-strong);
-    background: rgba(255, 255, 255, 0.02);
+    background: rgba(255, 255, 255, 0.025);
     font-size: 13.5px;
     color: var(--ink-2);
     cursor: pointer;
+    user-select: none;
+    transition: border-color 0.22s ease, background 0.22s ease, color 0.22s ease;
 }
 
 .terms-check-box input[type="checkbox"] {
-    width: 19px;
-    height: 19px;
-    margin-top: 2px;
-    accent-color: var(--champagne);
+    -webkit-appearance: none;
+    appearance: none;
+    position: relative;
+    width: 20px;
+    height: 20px;
+    margin: 1px 0 0;
+    border-radius: 6px;
+    border: 1.5px solid rgba(223, 196, 146, 0.46);
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
     cursor: pointer;
     flex-shrink: 0;
+    transition: background 0.22s var(--ease-expo), border-color 0.22s var(--ease-expo), box-shadow 0.24s ease, transform 0.16s ease;
+}
+
+.terms-check-box:hover input[type="checkbox"] {
+    border-color: rgba(223, 196, 146, 0.88);
+    background: rgba(223, 196, 146, 0.09);
+}
+
+.terms-check-box input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--champagne);
+    outline-offset: 2px;
+}
+
+.terms-check-box input[type="checkbox"]:checked {
+    border-color: transparent;
+    background: linear-gradient(135deg, #EED6A8 0%, #CFAF72 100%);
+    box-shadow: 0 0 0 3px rgba(223, 196, 146, 0.18), 0 4px 12px -4px rgba(223, 196, 146, 0.55);
+    transform: scale(1.03);
+}
+
+.terms-check-box input[type="checkbox"]:checked::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 12px 12px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.2 8.4L6.5 11.7L12.8 4.6' stroke='%2309050F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 .terms-check-box a {
     color: var(--champagne);
     text-decoration: underline;
-    font-weight: 700;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+    text-decoration-color: rgba(223, 196, 146, 0.42);
+    font-weight: 600;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.terms-check-box a:hover {
+    color: #F4E2BE;
+    text-decoration-color: #F4E2BE;
 }
 
 .terms-check-box--inline {
     align-items: center;
+    justify-content: center;
     gap: 10px;
-    padding: 10px 12px;
+    padding: 4px 2px 2px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
     font-size: 13px;
-    line-height: 1.5;
-    transition: border-color 0.2s ease, background 0.2s ease;
+    line-height: 1.55;
+    color: var(--ink-2);
 }
 
 .terms-check-box--inline:hover {
-    border-color: var(--champagne-line);
-    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink-1);
+    background: transparent;
 }
 
 .terms-check-box--inline input[type="checkbox"] {
     margin-top: 0;
-    width: 18px;
-    height: 18px;
+}
+
+.offer-foot .btn[disabled] {
+    opacity: 0.44;
+    filter: saturate(0.65);
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.offer-foot .btn:not([disabled]) {
+    transition: opacity 0.28s var(--ease-expo), filter 0.28s var(--ease-expo), transform 0.24s var(--ease-expo), box-shadow 0.28s var(--ease-expo);
 }
 
 .alert-banner {
