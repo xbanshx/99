@@ -19,6 +19,11 @@
         panelRequestSub: "Share a few details and our team will respond directly via email.",
         panelAnnualTitle: "Annual Visibility Radar Subscription",
         panelAnnualSub: "Fixed-term 12 monthly reports · 29,900 SAR (VAT-inclusive) · No auto-renewal.",
+        panelCheckoutTitle: "Confirm Your Package",
+        panelCheckoutSub: "Quick summary of what's included before proceeding to secure checkout.",
+        checkoutNudge: "Please tick the agreement box above to proceed to checkout.",
+        checkoutBtnPrefix: "Proceed to Secure Checkout — ",
+        checkoutBtnArrow: " →",
         submitRequest: "Send Request",
         submittingRequest: "Sending request...",
         submitAnnual: "Submit Annual Subscription Request",
@@ -45,6 +50,11 @@
         panelRequestSub: "أدخل بياناتك المختصرة وسيتواصل معك فريقنا مباشرة عبر البريد الإلكتروني.",
         panelAnnualTitle: "طلب الاشتراك في الرادار السنوي",
         panelAnnualSub: "12 تقريرًا شهريًا محدد المدة · 29,900 ر.س شاملة الضريبة · بلا تجديد تلقائي.",
+        panelCheckoutTitle: "تأكيد طلب الباقة",
+        panelCheckoutSub: "ملخص سريع لمواصفات باقتك قبل الانتقال إلى بوابة الدفع الآمن.",
+        checkoutNudge: "أشّر على مربع الموافقة للمتابعة إلى الدفع.",
+        checkoutBtnPrefix: "إتمام الدفع الآمن — ",
+        checkoutBtnArrow: " ←",
         submitRequest: "إرسال الطلب",
         submittingRequest: "جاري إرسال الطلب...",
         submitAnnual: "إرسال طلب الاشتراك السنوي",
@@ -66,6 +76,76 @@
         termsHint: "يُرجى الاطلاع على شروط الخدمة المستقلة قبل التأكيد.",
         websiteRequiredSuffix: "*",
         websiteOptionalSuffix: "(اختياري)"
+    };
+
+    const CHECKOUT_PACKAGES = LANG === "en" ? {
+        launch_audit: {
+            title: "AI Visibility Launch Audit",
+            price: "3,900 SAR",
+            badge: "Delivered in 7 business days",
+            pitch: "A decisive commercial diagnosis of how your brand appears in AI search, who wins buyer attention today, and what to fix first.",
+            features: [
+                "Documented visibility baseline across real buyer queries plus technical readiness check.",
+                "Advisory diagnosis of visibility gaps and why key competitors appear ahead of you.",
+                "Impact-ranked 30–90 day action roadmap ready for immediate execution."
+            ]
+        },
+        executive_audit: {
+            title: "Executive AI Visibility Audit",
+            price: "9,900 SAR",
+            badge: "Delivered in 14 business days",
+            pitch: "Deep strategic diagnosis paired with leadership decision alignment and hands-on 30-day implementation follow-up.",
+            features: [
+                "Full strategic diagnosis with deep competitor external source-gap analysis.",
+                "Executive decision session to align priorities directly with your leadership team.",
+                "30-day implementation follow-up plus a shareable readiness card (with your permission)."
+            ]
+        },
+        monthly_radar: {
+            title: "Visibility Radar — Monthly",
+            price: "2,900 SAR",
+            badge: "Single cycle · No auto-renewal",
+            pitch: "Focused recurring visibility tracking against your primary market competitors — independently orderable with zero auto-billing.",
+            features: [
+                "Focused periodic benchmark of your brand presence against core competitors.",
+                "Cycle 1 establishes your baseline; historical trend tracking begins from Cycle 2.",
+                "Tactical movement alerts and focused priority actions tied to the current cycle."
+            ]
+        }
+    } : {
+        launch_audit: {
+            title: "تدقيق الانطلاق",
+            price: "3,900 ر.س",
+            badge: "التسليم خلال 7 أيام عمل",
+            pitch: "الصورة الكاملة لحضور خدماتك في البحث بالذكاء الاصطناعي، ومن يتقدم عليك اليوم، وما الذي يجب إصلاحه أولًا.",
+            features: [
+                "توثيق دقيق لمستوى ظهور علامتك أمام استفسارات العملاء الفعلية مع فحص الجاهزية التقنية.",
+                "تحليل استشاري واضح للفجوات والمصادر وأسباب تقدم المنافسين في النتائج.",
+                "خارطة طريق تنفيذية عملية مرتبة بالأثر (30–90 يومًا) جاهزة للتنفيذ الفوري."
+            ]
+        },
+        executive_audit: {
+            title: "التدقيق التنفيذي",
+            price: "9,900 ر.س",
+            badge: "التسليم خلال 14 يوم عمل",
+            pitch: "تشخيص استراتيجي معمّق يرافقه توجيه قيادي مباشر ومتابعة فعلية لترجمة التوصيات إلى نتائج ملموسة.",
+            features: [
+                "التشخيص الاستراتيجي الكامل مع تحليل معمّق لفجوة المصادر الخارجية للمنافسين.",
+                "جلسة قرار تنفيذية لمراجعة النتائج وترتيب أولويات فريقك مباشرة.",
+                "متابعة تنفيذية لمدة 30 يومًا وبطاقة جاهزية قابلة للمشاركة بإذنك."
+            ]
+        },
+        monthly_radar: {
+            title: "رادار الظهور — شهري",
+            price: "2,900 ر.س",
+            badge: "تقرير واحد · بلا تجديد تلقائي",
+            pitch: "رصد دوري مركّز لمؤشرات ظهورك الأساسية أمام أبرز منافسيك — خدمة مستقلة دون أي تجديد أو خصم تلقائي.",
+            features: [
+                "رصد دوري مركّز لحضور علامتك وحركة أبرز منافسيك في إجابات الذكاء الاصطناعي.",
+                "تؤسّس دورتك الأولى خط الأساس، وتبدأ المقارنة التاريخية من الدورة الثانية.",
+                "تنبيهات وتوصيات تكتيكية فورية مرتبطة بتغيّرات هذه الدورة."
+            ]
+        }
     };
 
     const SERVICES_REQUIRING_WEBSITE = new Set([
@@ -214,6 +294,7 @@
 
         const reqForm = document.getElementById("service-request-form");
         const annForm = document.getElementById("annual-radar-form");
+        const checkoutBox = document.getElementById("checkout-confirm-box");
         const receiptBox = document.getElementById("panel-receipt");
         const receiptTitle = document.getElementById("receipt-title");
         const receiptMsg = document.getElementById("receipt-msg");
@@ -227,6 +308,21 @@
         let annSubmitting = false;
         let reqIdemKey = "";
         let annIdemKey = "";
+        let activeCheckoutUrl = "";
+        let activeCheckoutProductId = "";
+        let activeCheckoutPrice = 0;
+
+        // Value-First Checkout Confirmation elements
+        const checkoutPkgBadge = document.getElementById("checkout-pkg-badge");
+        const checkoutPkgTitle = document.getElementById("checkout-pkg-title");
+        const checkoutPkgPrice = document.getElementById("checkout-pkg-price");
+        const checkoutPkgPitch = document.getElementById("checkout-pkg-pitch");
+        const checkoutPkgFeatures = document.getElementById("checkout-pkg-features");
+        const checkoutProceedBtn = document.getElementById("checkout-proceed-btn");
+        const checkoutConsentWrap = document.getElementById("checkout-consent-wrap");
+        const checkoutTerms = document.getElementById("checkout-terms");
+        const checkoutTermsErr = document.getElementById("err-checkout-terms");
+        const hasCheckoutBox = Boolean(checkoutBox && checkoutProceedBtn && checkoutTerms);
 
         // Service Request elements
         const svcSelect = document.getElementById("req-service");
@@ -357,8 +453,38 @@
             receiptBox.hidden = true;
             if (reqErrorBanner) reqErrorBanner.hidden = true;
             if (annErrorBanner) annErrorBanner.hidden = true;
+            if (checkoutBox) checkoutBox.hidden = true;
 
-            if (mode === "annual" && hasAnnualForm) {
+            if (mode === "checkout" && hasCheckoutBox && triggerEl) {
+                const pkgKey = triggerEl.getAttribute("data-checkout-key") || "launch_audit";
+                const pkg = CHECKOUT_PACKAGES[pkgKey] || CHECKOUT_PACKAGES.launch_audit;
+                panelTitle.textContent = COPY.panelCheckoutTitle;
+                panelSub.textContent = COPY.panelCheckoutSub;
+                reqForm.hidden = true;
+                annForm.hidden = true;
+                checkoutBox.hidden = false;
+
+                activeCheckoutUrl = triggerEl.getAttribute("data-checkout-url") || "";
+                activeCheckoutProductId = triggerEl.getAttribute("data-product-id") || "";
+                activeCheckoutPrice = Number(triggerEl.getAttribute("data-product-price") || 0) || 0;
+
+                if (checkoutPkgBadge) checkoutPkgBadge.textContent = pkg.badge;
+                if (checkoutPkgTitle) checkoutPkgTitle.textContent = pkg.title;
+                if (checkoutPkgPrice) checkoutPkgPrice.textContent = pkg.price;
+                if (checkoutPkgPitch) checkoutPkgPitch.textContent = pkg.pitch;
+                if (checkoutPkgFeatures) {
+                    checkoutPkgFeatures.innerHTML = "";
+                    pkg.features.forEach((txt) => {
+                        const li = document.createElement("li");
+                        li.textContent = txt;
+                        checkoutPkgFeatures.appendChild(li);
+                    });
+                }
+                checkoutProceedBtn.textContent = `${COPY.checkoutBtnPrefix}${pkg.price}${COPY.checkoutBtnArrow}`;
+                checkoutTerms.checked = false;
+                if (checkoutTermsErr) checkoutTermsErr.textContent = "";
+                if (checkoutConsentWrap) checkoutConsentWrap.classList.remove("is-nudged");
+            } else if (mode === "annual" && hasAnnualForm) {
                 panelTitle.textContent = COPY.panelAnnualTitle;
                 panelSub.textContent = COPY.panelAnnualSub;
                 reqForm.hidden = true;
@@ -387,7 +513,11 @@
             if (panelBody) panelBody.scrollTop = 0;
             requestAnimationFrame(() => {
                 backdrop.classList.add("is-open");
-                const firstFocus = (mode === "annual" && hasAnnualForm) ? annName : reqName;
+                const firstFocus = (mode === "checkout" && hasCheckoutBox)
+                    ? checkoutProceedBtn
+                    : (mode === "annual" && hasAnnualForm)
+                        ? annName
+                        : reqName;
                 if (firstFocus) firstFocus.focus();
             });
         };
@@ -460,6 +590,42 @@
                 reqIdemKey = "";
                 reqErrorBanner.hidden = true;
                 setFieldErr(reqTerms, "err-req-terms", reqTerms.checked ? "" : COPY.errTerms);
+            });
+        }
+
+        // Value-First Checkout Drawer: prominent Pay CTA above + mandatory unchecked consent below
+        if (hasCheckoutBox) {
+            checkoutTerms.addEventListener("change", () => {
+                if (checkoutTerms.checked) {
+                    if (checkoutTermsErr) checkoutTermsErr.textContent = "";
+                    if (checkoutConsentWrap) checkoutConsentWrap.classList.remove("is-nudged");
+                }
+            });
+
+            checkoutProceedBtn.addEventListener("click", () => {
+                if (!checkoutTerms.checked) {
+                    if (checkoutTermsErr) checkoutTermsErr.textContent = COPY.checkoutNudge;
+                    if (checkoutConsentWrap) {
+                        checkoutConsentWrap.classList.remove("is-nudged");
+                        void checkoutConsentWrap.offsetWidth;
+                        checkoutConsentWrap.classList.add("is-nudged");
+                    }
+                    checkoutTerms.focus();
+                    return;
+                }
+                if (!activeCheckoutUrl || !activeCheckoutUrl.startsWith("https://payment.paylink.sa/pay/product/")) {
+                    return;
+                }
+                if (window.i99Analytics && typeof window.i99Analytics.trackEvent === "function") {
+                    window.i99Analytics.trackEvent("checkout_start", {
+                        item_id: activeCheckoutProductId,
+                        value: activeCheckoutPrice,
+                        currency: "SAR",
+                        terms_version: TERMS_VERSION
+                    });
+                }
+                window.open(activeCheckoutUrl, "_blank", "noopener,noreferrer");
+                closePanel();
             });
         }
 

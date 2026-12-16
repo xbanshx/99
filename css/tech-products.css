@@ -1810,6 +1810,165 @@ select.input-ctrl {
     transition: opacity 0.28s var(--ease-expo), filter 0.28s var(--ease-expo), transform 0.24s var(--ease-expo), box-shadow 0.28s var(--ease-expo);
 }
 
+/* ── VALUE-FIRST CHECKOUT CONFIRMATION DRAWER (PSYCHOLOGY-ENGINEERED) ─────── */
+.checkout-confirm {
+    gap: 20px;
+}
+
+.checkout-pkg-card {
+    padding: 20px 20px 18px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(160deg, rgba(51, 7, 95, 0.34) 0%, rgba(16, 9, 28, 0.92) 72%);
+    border: 1px solid rgba(223, 196, 146, 0.26);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 18px 40px -24px rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.checkout-pkg-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.checkout-pkg-title {
+    margin: 8px 0 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--ink-1);
+    line-height: 1.3;
+}
+
+.checkout-pkg-price-wrap {
+    text-align: end;
+    flex-shrink: 0;
+}
+
+.checkout-pkg-price {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--champagne);
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+}
+
+.checkout-pkg-vat {
+    display: block;
+    margin-top: 3px;
+    font-size: 11.5px;
+    color: var(--ink-3);
+}
+
+.checkout-pkg-pitch {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.65;
+}
+
+.checkout-pkg-list-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--champagne);
+}
+
+.checkout-pkg-features {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.checkout-pkg-features li {
+    position: relative;
+    padding-inline-start: 24px;
+    font-size: 13.5px;
+    color: var(--ink-1);
+    line-height: 1.55;
+}
+
+.checkout-pkg-features li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 4px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: rgba(223, 196, 146, 0.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.8 8.3L6.6 11.1L12.2 5.1' stroke='%23DFC492' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px 10px no-repeat;
+}
+
+.checkout-cta-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.checkout-pay-btn {
+    min-height: 52px;
+    font-size: 15.5px;
+    font-weight: 800;
+    box-shadow: 0 12px 30px -12px rgba(223, 196, 146, 0.55);
+}
+
+.checkout-consent-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.checkout-consent-wrap.is-nudged {
+    border-color: rgba(223, 196, 146, 0.58);
+    background: rgba(223, 196, 146, 0.08);
+    box-shadow: 0 0 0 3px rgba(223, 196, 146, 0.12);
+    animation: consentNudge 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes consentNudge {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-5px); }
+    40% { transform: translateX(5px); }
+    65% { transform: translateX(-3px); }
+    85% { transform: translateX(3px); }
+}
+
+.checkout-consent-cue {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--champagne);
+    text-align: center;
+}
+
+.checkout-consent-cue:empty {
+    display: none;
+}
+
+.checkout-trust-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--ink-3);
+}
+
 .alert-banner {
     padding: 14px 16px;
     border-radius: var(--radius-sm);
