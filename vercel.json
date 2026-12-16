@@ -25,6 +25,19 @@
       ]
     },
     {
+      "source": "/tech/products/start(/index\\.html)?/?",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/(|media/?|tech/?|tech/products/?|tech/products/terms/?|tech/products/en/?|tech/products/en/terms/?|index\\.html|media/index\\.html|tech/index\\.html|tech/products/index\\.html|tech/products/terms/index\\.html|tech/products/en/index\\.html|tech/products/en/terms/index\\.html)",
       "headers": [
         {
