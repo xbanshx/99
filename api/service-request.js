@@ -250,12 +250,15 @@ async function handler(req, res) {
 
     try {
         const delivery = await core.prepareOrDeliverMail({
-            subject: `[99 Tech Request] ${serviceDef.en} — ${company} (${requestId})`,
-            fromName: "99 Tech Commerce (i99.sa)",
+            lang,
+            subject: lang === "en"
+                ? `[99 Tech Request] ${serviceDef.en} — ${company} (${requestId})`
+                : `[طلب تجاري 99] ${serviceDef.ar} — ${company} (${requestId})`,
+            fromName: lang === "en" ? "99 Media & Tech (i99.sa)" : "99 للإعلام والتقنية (i99.sa)",
             replyTo: email,
             fields: {
                 request_id: requestId,
-                service: `${serviceDef.ar} / ${serviceDef.en}`,
+                service: serviceDef[lang],
                 name: fullName,
                 company_name: company,
                 email,

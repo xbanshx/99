@@ -156,12 +156,17 @@ async function handler(req, res) {
 
     try {
         const delivery = await core.prepareOrDeliverMail({
-            subject: `[99 Annual Radar Subscription] ${company} — 29,900 SAR (${orderId})`,
-            fromName: "99 Tech Commerce (i99.sa)",
+            lang,
+            subject: lang === "en"
+                ? `[99 Annual Radar Subscription] ${company} — 29,900 SAR (${orderId})`
+                : `[طلب اشتراك رادار سنوي 99] ${company} — 29,900 ر.س (${orderId})`,
+            fromName: lang === "en" ? "99 Media & Tech (i99.sa)" : "99 للإعلام والتقنية (i99.sa)",
             replyTo: email,
             fields: {
                 order_id: orderId,
-                package: "رادار الظهور — سنوي (12 تقريرًا · 29,900 ر.س شاملة الضريبة) / Visibility Radar — Annual (12 Reports · 29,900 SAR VAT-inclusive)",
+                package: lang === "en"
+                    ? "Visibility Radar — Annual (12 Monthly Cycles + 4 Quarterly Summaries · 29,900 SAR VAT-inclusive)"
+                    : "رادار الظهور — سنوي (12 دورة شهرية + 4 ملخصات ربع سنوية · 29,900 ر.س شاملة الضريبة)",
                 name: fullName || company,
                 company_name: company,
                 website_domain: domain,
