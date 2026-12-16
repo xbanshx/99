@@ -177,13 +177,13 @@ def audit_pages(base_url, paths, is_live):
             ctx = browser.new_context(viewport={"width": 1440, "height": 900}, locale="ar-SA")
             page = ctx.new_page()
 
-            # Block external analytics/fonts only in local mode so CI stays fast & deterministic
+            # Block external analytics/fonts and stub Vercel-provisioned insights script in local mode
             if not is_live:
                 page.route(
                     "**/*",
-                    lambda route: route.continue_()
-                    if route.request.url.startswith(base_url)
-                    else route.abort(),
+                    lambda route: route.fulfill(status=200, content_type="application/javascript", body="")
+                    if route.request.url.endswith("/_vercel/insights/script.js")
+                    else (route.continue_() if route.request.url.startswith(base_url) else route.abort()),
                 )
 
             console_errors = []

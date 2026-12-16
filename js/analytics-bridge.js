@@ -282,6 +282,24 @@
         }
     };
 
+    const AI_REFERRER_MAP = [
+        { pattern: /(?:^|\.)(?:chatgpt\.com|chat\.openai\.com)$/i, source: "chatgpt" },
+        { pattern: /(?:^|\.)perplexity\.ai$/i, source: "perplexity" },
+        { pattern: /(?:^|\.)(?:gemini\.google\.com|bard\.google\.com)$/i, source: "gemini" },
+        { pattern: /(?:^|\.)claude\.ai$/i, source: "claude" },
+        { pattern: /(?:^|\.)copilot\.microsoft\.com$/i, source: "copilot" },
+        { pattern: /(?:^|\.)meta\.ai$/i, source: "meta_ai" },
+        { pattern: /(?:^|\.)(?:grok\.com|x\.ai)$/i, source: "grok" }
+    ];
+
+    const detectAiReferrer = (host) => {
+        if (!host || host === "direct") return null;
+        for (const entry of AI_REFERRER_MAP) {
+            if (entry.pattern.test(host)) return entry.source;
+        }
+        return null;
+    };
+
     const captureAttribution = () => {
         if (!consentGranted) return;
         const now = Date.now();
@@ -296,11 +314,12 @@
         });
 
         const refHost = getExternalReferrerHost();
+        const aiRefSource = detectAiReferrer(refHost);
         const landing = window.location.pathname || "/";
         const snapshot = Object.assign(
             {
-                utm_source: found.utm_source || (found.gclid ? "google" : found.fbclid ? "meta" : found.ttclid ? "tiktok" : found.li_fat_id ? "linkedin" : (refHost || "direct")),
-                utm_medium: found.utm_medium || (found.gclid || found.fbclid || found.ttclid || found.li_fat_id ? "cpc" : (refHost && refHost !== "direct" ? "referral" : "none")),
+                utm_source: found.utm_source || (found.gclid ? "google" : found.fbclid ? "meta" : found.ttclid ? "tiktok" : found.li_fat_id ? "linkedin" : (aiRefSource || refHost || "direct")),
+                utm_medium: found.utm_medium || (found.gclid || found.fbclid || found.ttclid || found.li_fat_id ? "cpc" : (aiRefSource ? "ai_referral" : (refHost && refHost !== "direct" ? "referral" : "none"))),
                 utm_campaign: found.utm_campaign || "(none)",
                 landing_page: landing,
                 referrer_host: refHost || "direct",

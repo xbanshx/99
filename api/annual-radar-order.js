@@ -12,15 +12,15 @@
 const crypto = require("crypto");
 const core = require("../lib/i99-request-core");
 
-const APPROVED_TERMS_VERSION = "2026-12-12-v1";
+const APPROVED_TERMS_VERSION = "2026-12-16-v3";
 const APPROVED_TERMS_URLS = {
     ar: "https://www.i99.sa/tech/products/terms/",
     en: "https://www.i99.sa/tech/products/en/terms/"
 };
 const APPROVED_TERMS_TEXT =
-    "الباقة السنوية محددة المدة، ولا تتجدد تلقائيًا. لا نقدّم إلغاءً أو استردادًا اختياريًا بعد الشراء، دون الإخلال بأي حقوق إلزامية يقررها النظام. 15,000 ر.س شاملة ضريبة القيمة المضافة لـ12 تقريرًا شهريًا لموقع واحد، وتبدأ الخدمة بعد التحقق من نجاح الدفع والمبلغ، ويُسلّم أول تقرير خلال 14 يوم عمل من بدء الخدمة واستلام بيانات العميل. التجديد بالتواصل، بلا سحب تلقائي.";
+    "الباقة السنوية محددة المدة، ولا تتجدد تلقائيًا، ويمكن طلبها بصورة مستقلة دون اشتراط تدقيق مسبق. لا نقدّم إلغاءً أو استردادًا اختياريًا بعد الشراء، دون الإخلال بأي حقوق إلزامية يقررها النظام. 29,900 ر.س شاملة ضريبة القيمة المضافة لـ12 دورة رصد شهرية إجمالًا (تقرير كل شهر، مع اعتبار الدورة الأولى خط الأساس عند عدم وجود قياس سابق متوافق، وبدء المقارنة التاريخية من الدورة الثانية) إضافةً إلى 4 ملخصات تنفيذية ربع سنوية لموقع إلكتروني واحد. تبدأ الخدمة بعد التحقق من نجاح الدفع والمبلغ، ويُسلّم أول تقرير خلال 14 يوم عمل من بدء الخدمة واستلام بيانات العميل. التجديد بالتواصل، بلا سحب تلقائي.";
 const TERMS_TEXT_SHA256 = crypto.createHash("sha256").update(APPROVED_TERMS_TEXT, "utf8").digest("hex");
-const ANNUAL_PRICE_SAR = 15000;
+const ANNUAL_PRICE_SAR = 29900;
 
 async function handler(req, res) {
     res.setHeader("Cache-Control", "no-store");
@@ -114,7 +114,7 @@ async function handler(req, res) {
     const idemKey = rawIdem ? `ann_idem:${core.hashSalted(rawIdem)}` : "";
     const fingerprint = `ann_fp:${core.hashSalted(`${domain}|${email}|${company.toLowerCase()}|${termsVersion}`)}`;
 
-    const dup = core.checkDuplicate(idemKey, fingerprint);
+    const dup = core.checkDuplicate(idemKey, fingerprint, Date.now(), "i99-annual-radar-orders.jsonl");
     if (dup) {
         const dupPayload = Object.assign({}, dup, { duplicate: true });
         if (parsed.isFormPost) {
@@ -156,12 +156,17 @@ async function handler(req, res) {
 
     try {
         const delivery = await core.prepareOrDeliverMail({
-            subject: `[99 Annual Radar Subscription] ${company} — 15,000 SAR (${orderId})`,
-            fromName: "99 Tech Commerce (i99.sa)",
+            lang,
+            subject: lang === "en"
+                ? `[99 Annual Radar Subscription] ${company} — 29,900 SAR (${orderId})`
+                : `[طلب اشتراك رادار سنوي 99] ${company} — 29,900 ر.س (${orderId})`,
+            fromName: lang === "en" ? "99 Media & Tech (i99.sa)" : "99 للإعلام والتقنية (i99.sa)",
             replyTo: email,
             fields: {
                 order_id: orderId,
-                package: "رادار الظهور — سنوي (12 تقريرًا · 15,000 ر.س شاملة الضريبة) / Visibility Radar — Annual (12 Reports · 15,000 SAR VAT-inclusive)",
+                package: lang === "en"
+                    ? "Visibility Radar — Annual (12 Monthly Cycles + 4 Quarterly Summaries · 29,900 SAR VAT-inclusive)"
+                    : "رادار الظهور — سنوي (12 دورة شهرية + 4 ملخصات ربع سنوية · 29,900 ر.س شاملة الضريبة)",
                 name: fullName || company,
                 company_name: company,
                 website_domain: domain,
@@ -176,8 +181,6 @@ async function handler(req, res) {
                 payment_status: "Awaiting Official Invoice & Payment Verification"
             }
         });
-
-        await core.persistRecord(Object.assign({}, orderRecord, { delivery_channel: delivery.channel }), "i99-annual-radar-orders.jsonl");
 
         const responsePayload = {
             ok: true,
@@ -197,6 +200,16 @@ async function handler(req, res) {
                 ? "Your annual subscription request and terms acceptance have been recorded. Our team will contact you shortly with the official invoice to activate your subscription."
                 : "تم استلام طلب الاشتراك السنوي وتوثيق موافقتك على الشروط بنجاح. سيتواصل معك فريقنا قريبًا لإصدار الفاتورة وتفعيل الباقة."
         };
+
+        await core.persistRecord(
+            Object.assign({}, orderRecord, {
+                delivery_channel: delivery.channel,
+                _idem_key: idemKey,
+                _fingerprint: fingerprint,
+                _cached_response: responsePayload
+            }),
+            "i99-annual-radar-orders.jsonl"
+        );
 
         core.rememberSubmission(idemKey, fingerprint, responsePayload);
 

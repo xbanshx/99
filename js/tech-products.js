@@ -9,8 +9,8 @@
     "use strict";
 
     const LANG = (document.documentElement.getAttribute("lang") || "ar").toLowerCase().startsWith("en") ? "en" : "ar";
-    const TERMS_VERSION = "2026-12-12-v1";
-    const DRAFT_KEY = `i99_annual_draft_${LANG}_v3`;
+    const TERMS_VERSION = "2026-12-16-v3";
+    const DRAFT_KEY = `i99_annual_draft_${LANG}_v4`;
     const RESERVED_HOSTS = new Set(["localhost", "localhost.localdomain", "example.invalid"]);
     const RESERVED_TLDS = new Set(["local", "localhost", "internal", "invalid", "lan", "home", "corp"]);
 
@@ -18,7 +18,7 @@
         panelRequestTitle: "Request Consultation & Quote",
         panelRequestSub: "Share a few details and our team will respond directly via email.",
         panelAnnualTitle: "Annual Visibility Radar Subscription",
-        panelAnnualSub: "Fixed-term 12 monthly reports · 15,000 SAR (VAT-inclusive) · No auto-renewal.",
+        panelAnnualSub: "Fixed-term 12 monthly reports · 29,900 SAR (VAT-inclusive) · No auto-renewal.",
         submitRequest: "Send Request",
         submittingRequest: "Sending request...",
         submitAnnual: "Submit Annual Subscription Request",
@@ -44,7 +44,7 @@
         panelRequestTitle: "طلب خدمة أو عرض سعر",
         panelRequestSub: "أدخل بياناتك المختصرة وسيتواصل معك فريقنا مباشرة عبر البريد الإلكتروني.",
         panelAnnualTitle: "طلب الاشتراك في الرادار السنوي",
-        panelAnnualSub: "12 تقريرًا شهريًا محدد المدة · 15,000 ر.س شاملة الضريبة · بلا تجديد تلقائي.",
+        panelAnnualSub: "12 تقريرًا شهريًا محدد المدة · 29,900 ر.س شاملة الضريبة · بلا تجديد تلقائي.",
         submitRequest: "إرسال الطلب",
         submittingRequest: "جاري إرسال الطلب...",
         submitAnnual: "إرسال طلب الاشتراك السنوي",
@@ -68,7 +68,19 @@
         websiteOptionalSuffix: "(اختياري)"
     };
 
-    const SERVICES_REQUIRING_WEBSITE = new Set(["pages_optimization", "new_pages"]);
+    const SERVICES_REQUIRING_WEBSITE = new Set([
+        "launch_audit",
+        "executive_audit",
+        "monthly_radar",
+        "discovery_core",
+        "discovery_advanced",
+        "pages_optimization",
+        "new_pages",
+        "authority_core",
+        "authority_advanced",
+        "visibility_launch",
+        "visibility_launch_pr"
+    ]);
 
     // -----------------------------------------------------------------------
     // 1. STRICT VALIDATORS (100% Parity with lib/i99-request-core.js)
@@ -251,7 +263,7 @@
             if (!svcSelect || !reqWebsiteWrap || !reqWebsite) return;
             const val = svcSelect.value;
             const needed = SERVICES_REQUIRING_WEBSITE.has(val);
-            const hideCompletely = val === "archive_hybrid";
+            const hideCompletely = val === "archive_audit" || val === "archive_hybrid" || val === "content_licensing" || val === "deliverable_preview";
             reqWebsiteWrap.hidden = hideCompletely;
             reqWebsite.required = needed;
             if (reqWebsiteLabelFlag) {
@@ -594,7 +606,7 @@
                             scope: "annual_radar_12m",
                             leadId: data.order_id,
                             itemId: "i99_radar_annual_12m",
-                            value: 15000
+                            value: 29900
                         });
                     }
                     try { sessionStorage.removeItem(DRAFT_KEY); } catch (_) {}
@@ -652,11 +664,112 @@
         });
     };
 
+    // -----------------------------------------------------------------------
+    // 6. INTERACTIVE DECISION NAVIGATOR (DIAGNOSIS / MONITORING / EXECUTION)
+    // -----------------------------------------------------------------------
+    const initDecisionRouter = () => {
+        const pills = Array.from(document.querySelectorAll(".decision-pill[data-goal]"));
+        const cueBox = document.getElementById("decision-cue");
+        const cueText = document.getElementById("decision-cue-text");
+        const cueLink = document.getElementById("decision-cue-link");
+        if (!pills.length || !cueBox || !cueText || !cueLink) return;
+
+        const cards = {
+            launch: document.getElementById("launch-audit"),
+            exec: document.getElementById("executive-audit"),
+            monthly: document.getElementById("radar-monthly"),
+            annual: document.getElementById("radar-annual")
+        };
+
+        const MAP = LANG === "en" ? {
+            all: { highlight: [], text: "", href: "", cta: "" },
+            diagnosis: {
+                highlight: ["launch", "exec"],
+                text: "Start with Launch Audit (3,900 SAR) for rapid clarity, or Executive Audit (9,900 SAR) for leadership alignment and 30-day follow-up.",
+                href: "#launch-audit",
+                cta: "View Audit Packages →"
+            },
+            monitoring: {
+                highlight: ["monthly", "annual"],
+                text: "No prerequisite audit required: choose Monthly Radar (2,900 SAR, Cycle 1 sets baseline) or Annual Radar (29,900 SAR for 12 total cycles + 4 quarterly summaries — 4,900 SAR savings).",
+                href: "#radar-monthly",
+                cta: "View Radar Packages →"
+            },
+            discovery: {
+                highlight: [],
+                text: "Need technical readiness? Explore AI Discovery Readiness (5,900 / 14,900 SAR) and Service Pages Optimization (from 6,900 SAR).",
+                href: "#ai-discovery",
+                cta: "Go to AI Discovery & Pages →"
+            },
+            authority: {
+                highlight: [],
+                text: "Ready to scale citations or launch end-to-end? Explore AI Authority Building (from 14,900 SAR) or the integrated AI Visibility Launch package (from 19,900 SAR, quote-confirmed).",
+                href: "#ai-authority",
+                cta: "Go to Authority & Launch Bundle →"
+            }
+        } : {
+            all: { highlight: [], text: "", href: "", cta: "" },
+            diagnosis: {
+                highlight: ["launch", "exec"],
+                text: "ابدأ بتدقيق الانطلاق (3,900 ر.س) لوضوح سريع، أو التدقيق التنفيذي (9,900 ر.س) لجلسة القرار والمتابعة لمدة 30 يومًا.",
+                href: "#launch-audit",
+                cta: "انتقل إلى باقات التدقيق ←"
+            },
+            monitoring: {
+                highlight: ["monthly", "annual"],
+                text: "بدون اشتراط تدقيق مسبق: اختر الرادار الشهري (2,900 ر.س — الدورة الأولى تؤسّس خط الأساس) أو الرادار السنوي (29,900 ر.س لـ 12 دورة إجمالًا + 4 ملخصات ربع سنوية — توفير 4,900 ر.س).",
+                href: "#radar-monthly",
+                cta: "انتقل إلى باقات الرادار ←"
+            },
+            discovery: {
+                highlight: [],
+                text: "تحتاج تهيئة تقنية وتأسيسًا للفهرسة والصفحات؟ استعرض «تهيئة الاكتشاف الرقمي» (5,900 / 14,900 ر.س) و«تهيئة صفحات الخدمات» (من 6,900 ر.س).",
+                href: "#ai-discovery",
+                cta: "انتقل إلى الاكتشاف والصفحات ←"
+            },
+            authority: {
+                highlight: [],
+                text: "تستهدف بناء المرجعية الرقمية أو إطلاقًا متكاملًا؟ استعرض «حملات بناء المرجعية» (من 14,900 ر.س) أو «باقة تأسيس الظهور الذكي» (من 19,900 ر.س بعرض سعر مؤكد).",
+                href: "#ai-authority",
+                cta: "انتقل إلى المرجعية وباقة التأسيس ←"
+            }
+        };
+
+        const applyGoal = (goal) => {
+            const cfg = MAP[goal] || MAP.all;
+            pills.forEach((p) => p.setAttribute("aria-pressed", p.getAttribute("data-goal") === goal ? "true" : "false"));
+
+            const hasSelection = cfg.highlight.length > 0;
+            Object.entries(cards).forEach(([k, el]) => {
+                if (!el) return;
+                el.classList.toggle("is-highlighted", hasSelection && cfg.highlight.includes(k));
+                el.classList.toggle("is-dimmed", hasSelection && !cfg.highlight.includes(k));
+            });
+
+            if (cfg.text) {
+                cueText.textContent = cfg.text;
+                cueLink.setAttribute("href", cfg.href);
+                cueLink.textContent = cfg.cta;
+                cueBox.hidden = false;
+            } else {
+                cueBox.hidden = true;
+            }
+        };
+
+        pills.forEach((p) => {
+            p.addEventListener("click", () => {
+                const goal = p.getAttribute("data-goal") || "all";
+                applyGoal(goal);
+            });
+        });
+    };
+
     const init = () => {
         initMobileNav();
         initConsentBanner();
         initCommercePanel();
         initDossierTabs();
+        initDecisionRouter();
     };
 
     if (document.readyState === "loading") {

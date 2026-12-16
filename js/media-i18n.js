@@ -1,5 +1,6 @@
 const mediaTranslations = {
     ar: {
+        "m-brand": "99 للإعلام والتقنية",
         "m-skip": "الانتقال إلى المحتوى الرئيسي",
         "m-live-city": "الآن في جدة",
         "m-nav-story": "الهوية والشركاء",
@@ -9,7 +10,7 @@ const mediaTranslations = {
         "m-nav-tech": "99 للتقنية ↗",
         "m-header-cta": "ابدأ إنتاجك",
 
-        "m-hero-kicker": "دار الإنتاج الإعلامي والسينمائي — جدة منذ 2014",
+        "m-hero-kicker": "دار الإنتاج الإعلامي والسينمائي — جدة منذ 2016",
         "m-hero-line1": "نصنع الصورة التي تُروى",
         "m-hero-line2": "والأثر الذي يبقى",
         "m-hero-sub": "من البث التلفزيوني والسينما إلى فيديوهات الذكاء الاصطناعي والاتصال المؤسسي — نُخرج قصص العلامات الكبرى بمستوى يفرض هيبته على الشاشة.",
@@ -17,11 +18,11 @@ const mediaTranslations = {
         "m-hero-pdf": "تحميل ملف الشركة ↓",
         "m-scroll-cue": "اسحب لبدء العرض",
 
-        "m-trip-left": "منذ 2014",
+        "m-trip-left": "منذ 2016",
         "m-trip-left-sub": "خبرة تلفزيونية وسينمائية راسخة",
         "m-trip-right": "في جدة",
         "m-trip-right-sub": "إلى شاشات المملكة والخليج",
-        "m-ivory-statement": "لم نكن يوماً وكالة إعلانات عابرة؛ منذ 2014 حوّلنا خبرتنا التلفزيونية والسينمائية إلى دار إنتاج تصنع الصورة ذات الهيبة، وتجمع بين الابتكار الخارج عن المألوف والمهنية التي لا تساوم على لقطة.",
+        "m-ivory-statement": "لم نكن يوماً وكالة إعلانات عابرة؛ منذ 2016 حوّلنا خبرتنا التلفزيونية والسينمائية إلى دار إنتاج تصنع الصورة ذات الهيبة، وتجمع بين الابتكار الخارج عن المألوف والمهنية التي لا تساوم على لقطة.",
 
         "m-partners-title": "صافحنا مهنياً",
         "m-p-mbc": "مجموعة MBC",
@@ -51,13 +52,13 @@ const mediaTranslations = {
         "m-step4-d": "مونتاج وتلوين سينمائي ومكساج متقن، يليه إطلاق إعلامي ورقمي مدروس يضمن وصولاً مؤثراً وأثراً ممتداً.",
 
         "m-syn-title": "حسّ سينمائي وإعلامي… مدعوم بذراع ذكاء اصطناعي",
-        "m-syn-desc": "ما يميّز 99 منذ 2014 في جدة أننا لم نفصل بين جمال الصورة وقوة التكنولوجيا. اليوم تعمل 99 للإعلام بتكامل مباشر مع ذراعنا التقنية (99 Tech & AI) ومنظوماتنا المطوّرة داخلياً مثل EXOX و PRCI لتحويل كل إنتاج إعلامي إلى حضور رقمي قابل للقياس والنمو.",
+        "m-syn-desc": "ما يميّز 99 منذ 2016 في جدة أننا لم نفصل بين جمال الصورة وقوة التكنولوجيا. اليوم تعمل 99 للإعلام بتكامل مباشر مع ذراعنا التقنية (99 Tech & AI) ومنظوماتنا المطوّرة داخلياً مثل EXOX و PRCI لتحويل كل إنتاج إعلامي إلى حضور رقمي قابل للقياس والنمو.",
         "m-syn-tech-cta": "استكشف 99 للتقنية والذكاء الاصطناعي ↗",
         "m-syn-pdf-cta": "تحميل بروفايل 99 (PDF) ↓",
 
         "m-faq-title": "إجابات واضحة قبل أن تدور الكاميرا",
         "m-faq1-q": "ما هي الخدمات الأساسية التي تقدمها 99 للإعلام (99 Media)؟",
-        "m-faq1-a": "تقدم 99 للإعلام منذ 2014 منظومة إعلامية متكاملة تشمل إنتاج البرامج التلفزيونية والرقمية، الإنتاج المرئي والصوتي السينمائي، إنتاج فيديوهات الذكاء الاصطناعي، الاتصال المؤسسي والعلاقات العامة وإدارة الفعاليات والأزمات، والتسويق الرقمي.",
+        "m-faq1-a": "تقدم 99 للإعلام منذ 2016 منظومة إعلامية متكاملة تشمل إنتاج البرامج التلفزيونية والرقمية، الإنتاج المرئي والصوتي السينمائي، إنتاج فيديوهات الذكاء الاصطناعي، الاتصال المؤسسي والعلاقات العامة وإدارة الفعاليات والأزمات، والتسويق الرقمي.",
         "m-faq2-q": "من أبرز الجهات والشركاء الذين تعاونت معهم 99 للإعلام؟",
         "m-faq2-a": "تشرفنا بالتعاون والعمل مع جهات إعلامية ومؤسسية كبرى في المملكة منها مجموعة MBC، هيئة الإذاعة والتلفزيون (SBA)، مؤسسة مسك الخيرية، الجمعية الفيصلية الخيرية، جمعية طيبة النسائية، صيدليات الدواء، جمعية زهرة، وجمعية فتاة الأحساء.",
         "m-faq3-q": "كيف توظف 99 الذكاء الاصطناعي في إنتاج الفيديوهات والحملات؟",
@@ -119,6 +120,7 @@ const mediaTranslations = {
         "m-est-fill": "تعبئة النموذج أدناه ↓"
     },
     en: {
+        "m-brand": "99 MEDIA & TECH",
         "m-skip": "Skip to main content",
         "m-live-city": "Now in Jeddah",
         "m-nav-story": "Heritage & Credits",
@@ -128,7 +130,7 @@ const mediaTranslations = {
         "m-nav-tech": "99 Tech ↗",
         "m-header-cta": "Start Production",
 
-        "m-hero-kicker": "BROADCAST & CINEMA PRODUCTION HOUSE — JEDDAH EST. 2014",
+        "m-hero-kicker": "BROADCAST & CINEMA PRODUCTION HOUSE — JEDDAH EST. 2016",
         "m-hero-line1": "Imagery That Commands",
         "m-hero-line2": "Impact That Endures",
         "m-hero-sub": "From television broadcast and cinema to generative AI films and strategic PR — we direct flagship stories for institutions across Saudi Arabia and the GCC.",
@@ -136,11 +138,11 @@ const mediaTranslations = {
         "m-hero-pdf": "Company Profile (PDF) ↓",
         "m-scroll-cue": "Scroll to begin screening",
 
-        "m-trip-left": "Since 2014",
+        "m-trip-left": "Since 2016",
         "m-trip-left-sub": "Television & cinema heritage",
         "m-trip-right": "In Jeddah",
         "m-trip-right-sub": "Across Saudi Arabia & GCC",
-        "m-ivory-statement": "We were never an ordinary agency. Since 2014 in Jeddah, we have shaped television and cinema craft into a sovereign production house where bold originality meets uncompromising execution.",
+        "m-ivory-statement": "We were never an ordinary agency. Since 2016 in Jeddah, we have shaped television and cinema craft into a sovereign production house where bold originality meets uncompromising execution.",
 
         "m-partners-title": "Trusted by Leaders",
         "m-p-mbc": "MBC Group",
@@ -170,13 +172,13 @@ const mediaTranslations = {
         "m-step4-d": "Precision editing, theatrical color grading, and sound mastering followed by high-impact distribution.",
 
         "m-syn-title": "Cinematic craft… backed by an in-house AI engine",
-        "m-syn-desc": "Since 2014 in Jeddah, 99 has never separated visual prestige from engineering power. Today 99 Media operates hand-in-hand with 99 Tech & AI and our proprietary platforms EXOX and PRCI to turn storytelling into measurable growth.",
+        "m-syn-desc": "Since 2016 in Jeddah, 99 has never separated visual prestige from engineering power. Today 99 Media operates hand-in-hand with 99 Tech & AI and our proprietary platforms EXOX and PRCI to turn storytelling into measurable growth.",
         "m-syn-tech-cta": "Explore 99 Tech & AI ↗",
         "m-syn-pdf-cta": "Download 99 Profile (PDF) ↓",
 
         "m-faq-title": "Clear answers before cameras roll",
         "m-faq1-q": "What core services does 99 Media provide?",
-        "m-faq1-a": "Since 2014, 99 Media delivers broadcast and digital content production, cinema and audio production, AI-generated video, corporate PR and crisis communications, and digital marketing campaigns.",
+        "m-faq1-a": "Since 2016, 99 Media delivers broadcast and digital content production, cinema and audio production, AI-generated video, corporate PR and crisis communications, and digital marketing campaigns.",
         "m-faq2-q": "Which leading organizations has 99 Media partnered with?",
         "m-faq2-a": "We have proudly collaborated with MBC Group, Saudi Broadcasting Authority (SBA), Misk Foundation, Al-Faisalya Welfare Society, Taiba Women's Society, Al-Dawaa, Zahra Association, and Ftah Al-Ahsa.",
         "m-faq3-q": "How does 99 integrate AI into video production and campaigns?",
@@ -279,8 +281,8 @@ function switchLang(lang) {
         metaDesc.setAttribute(
             "content",
             lang === "en"
-                ? "99 Media in Jeddah since 2014: broadcast and cinema production, AI video, corporate PR, and digital campaigns — partners of MBC & Misk."
-                : "دار 99 للإعلام في جدة منذ 2014: إنتاج تلفزيوني وسينمائي، فيديوهات الذكاء الاصطناعي، اتصال مؤسسي وعلاقات عامة — شركاء MBC ومسك."
+                ? "99 Media in Jeddah since 2016: broadcast and cinema production, AI video, corporate PR, and digital campaigns — partners of MBC & Misk."
+                : "دار 99 للإعلام في جدة منذ 2016: إنتاج تلفزيوني وسينمائي، فيديوهات الذكاء الاصطناعي، اتصال مؤسسي وعلاقات عامة — شركاء MBC ومسك."
         );
     }
 

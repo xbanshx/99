@@ -186,6 +186,13 @@ button {
     color: var(--ink-1);
     unicode-bidi: isolate;
 }
+html[dir="rtl"] .brand-word {
+    font-family: var(--font-body-ar);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
 
 .prod-nav {
     display: flex;
@@ -537,10 +544,222 @@ html[dir="rtl"] .hero-pillars {
     background: var(--champagne);
 }
 
-.radar-tag--top { top: 10%; inset-inline-end: 2%; }
-.radar-tag--mid { bottom: 22%; inset-inline-start: -2%; }
-.radar-tag--bot { bottom: 4%; inset-inline-end: 8%; border-color: var(--champagne-line); }
-.radar-tag--bot .sig { background: var(--ok); }
+.radar-tag--top { top: 8%; inset-inline-end: 2%; }
+.radar-tag--mid { top: 44%; inset-inline-start: -2%; }
+
+/* Integrated Illustrative AI Query & Answer Card inside Hero Radar */
+.radar-query-card {
+    position: absolute;
+    bottom: -4px;
+    inset-inline: 10px;
+    padding: 13px 16px;
+    border-radius: 13px;
+    background: rgba(11, 6, 20, 0.92);
+    border: 1px solid var(--champagne-line);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.radar-query-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--champagne);
+}
+
+.radar-query-meta .badge-demo {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--champagne-soft);
+    color: var(--champagne);
+    font-size: 10.5px;
+    font-weight: 600;
+}
+
+.radar-query-q {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-1);
+    line-height: 1.45;
+}
+
+.radar-query-a {
+    margin: 0;
+    font-size: 12px;
+    color: var(--ink-2);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.radar-query-a i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ok);
+    flex-shrink: 0;
+}
+
+/* Compact Market Context Strip (Zero Bloat) */
+.market-pulse {
+    border-bottom: 1px solid var(--line);
+    background: rgba(13, 7, 22, 0.42);
+    padding: 26px 0;
+}
+
+.market-pulse-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 28px;
+}
+
+.pulse-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-inline-start: 16px;
+    border-inline-start: 1px solid rgba(223, 196, 146, 0.28);
+    min-width: 0;
+}
+
+.pulse-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-1);
+    line-height: 1.4;
+}
+
+.pulse-desc {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-3);
+    line-height: 1.55;
+}
+
+/* Interactive Decision Navigator (Diagnosis / Monitoring / Execution) */
+.decision-router {
+    margin-bottom: 28px;
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--line-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.decision-router-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+}
+
+.decision-router-label {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--champagne);
+}
+
+.decision-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.decision-pill {
+    border: 1px solid var(--line-strong);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--ink-2);
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.decision-pill:hover {
+    color: var(--ink-1);
+    border-color: rgba(223, 196, 146, 0.45);
+}
+
+.decision-pill[aria-pressed="true"] {
+    background: var(--champagne);
+    border-color: var(--champagne);
+    color: #09050F;
+    font-weight: 700;
+}
+
+.decision-cue {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    color: var(--ink-2);
+}
+
+.decision-cue a {
+    color: var(--champagne);
+    font-weight: 700;
+    text-decoration: underline;
+    white-space: nowrap;
+}
+
+.offer-panel.is-highlighted {
+    border-color: var(--champagne);
+    box-shadow: 0 0 0 1px rgba(223, 196, 146, 0.35), 0 22px 44px -20px rgba(223, 196, 146, 0.24);
+}
+
+.offer-panel.is-dimmed {
+    opacity: 0.48;
+}
+
+/* Advisory Independence & Preview Request Footer inside Deliverable Showcase */
+.dossier-footer {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+}
+
+.dossier-independence {
+    flex: 1 1 420px;
+    min-width: 0;
+}
+
+.dossier-independence p {
+    margin: 0 0 5px;
+    font-size: 14px;
+    color: var(--ink-1);
+    line-height: 1.65;
+}
+
+.dossier-independence small {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-3);
+    line-height: 1.5;
+}
 
 /* Quick Section Jump Bar */
 .section-nav {
@@ -1645,6 +1864,83 @@ select.input-ctrl {
     line-height: 1.7;
 }
 
+/* ── V4.0 EXPANSION HELPERS (DISCOVERY, AUTHORITY, INTEGRATED LAUNCH) ─────── */
+.price-from {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-2);
+    align-self: baseline;
+}
+
+.policy-callout {
+    margin-top: 24px;
+    padding: 18px 22px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line-strong);
+    background: rgba(255, 255, 255, 0.028);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 24px;
+}
+
+.policy-callout--single {
+    grid-template-columns: 1fr;
+}
+
+.policy-callout-col h3 {
+    margin: 0 0 6px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--champagne);
+}
+
+.policy-callout-col p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--ink-2);
+}
+
+.launch-bundle {
+    margin-top: 26px;
+}
+
+.launch-scope-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0 24px;
+}
+
+.launch-scope-item {
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: rgba(6, 3, 10, 0.48);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.launch-scope-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--champagne);
+    letter-spacing: 0.04em;
+}
+
+.launch-scope-item strong {
+    font-size: 13.5px;
+    color: var(--ink-1);
+    line-height: 1.4;
+}
+
+.launch-scope-item span {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.55;
+}
+
 /* ── RESPONSIVE BREAKPOINTS (ZERO HORIZONTAL OVERFLOW 320px..1920px) ──────── */
 @media (max-width: 1080px) {
     .prod-nav { display: none; }
@@ -1652,6 +1948,7 @@ select.input-ctrl {
     .hero-grid { grid-template-columns: 1fr; }
     .radar-stage { max-width: 340px; }
     .editorial-feature { grid-template-columns: 1fr; }
+    .launch-scope-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 900px) {
@@ -1659,7 +1956,9 @@ select.input-ctrl {
     .radar-horizon,
     .archive-track,
     .terms-grid,
-    .dossier-grid {
+    .dossier-grid,
+    .market-pulse-grid,
+    .policy-callout {
         grid-template-columns: 1fr;
     }
     .track-connector {
@@ -1675,8 +1974,10 @@ select.input-ctrl {
     .mobile-drawer { inset: 66px 0 0 0; }
     .header-cta-desktop { display: none; }
     .hero-pillars { grid-template-columns: 1fr; gap: 14px; }
+    .launch-scope-grid { grid-template-columns: 1fr; }
     .radar-tag { font-size: 11.5px; padding: 6px 10px; }
     .radar-tag--mid { inset-inline-start: 0; }
+    .radar-query-card { inset-inline: 0; bottom: -8px; padding: 11px 13px; }
     .hero-actions .btn { width: 100%; }
     .annual-foot-row { flex-direction: column; align-items: stretch; }
     .annual-foot-row .btn { width: 100%; }

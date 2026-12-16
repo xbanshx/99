@@ -20,7 +20,7 @@ const translations = {
         "ques-3": "هل ترتبط .. جودة الفكرة\nوالمنتج النهائي ؟",
         // About
         "about-title": "نتعرف ؟",
-        "about-desc": 'مع بداية 2014 م انطلقنا...<br><br>قررنا تحويل خبراتنا الإعلامية العريضة في مجال الإعلام التلفزيوني والتسويقي لطريق صلب تخطو عليه الأعمال الكبرى نحو خططها الإعلامية التسويقية والربحية بثبات عبر التلفزة والفيديو متضمنة أحدث طرق الانتشار عبر الفضاء الرقمي.',
+        "about-desc": 'مع بداية 2016 م انطلقنا...<br><br>قررنا تحويل خبراتنا الإعلامية العريضة في مجال الإعلام التلفزيوني والتسويقي لطريق صلب تخطو عليه الأعمال الكبرى نحو خططها الإعلامية التسويقية والربحية بثبات عبر التلفزة والفيديو متضمنة أحدث طرق الانتشار عبر الفضاء الرقمي.',
         // Services
         "services-title": "قيمنا المضافة في",
         "svc-content-title": "المحتوى",
@@ -63,7 +63,7 @@ const translations = {
         "ques-3": "Is the quality of the idea ..\nlinked to the final product?",
         // About
         "about-title": "About Us",
-        "about-desc": 'Since 2014, we set out on our journey...<br><br>We decided to transform our extensive media expertise in television and marketing into a solid path for major businesses to confidently pursue their media, marketing, and profit strategies through television and video, incorporating the latest digital outreach methods.',
+        "about-desc": 'Since 2016, we set out on our journey...<br><br>We decided to transform our extensive media expertise in television and marketing into a solid path for major businesses to confidently pursue their media, marketing, and profit strategies through television and video, incorporating the latest digital outreach methods.',
         // Services
         "services-title": "Our Added Value In",
         "svc-content-title": "Content",

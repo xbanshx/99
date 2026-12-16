@@ -1,5 +1,6 @@
 const techTranslations = {
     ar: {
+        "t-brand": "99 للإعلام والتقنية",
         "t-skip": "الانتقال إلى المحتوى الرئيسي",
         "t-nav-products": "المنتجات والباقات",
         "t-nav-works": "أنظمتنا",
@@ -69,7 +70,7 @@ const techTranslations = {
 
         "t-about-eyebrow": "الميزة الفريدة",
         "t-about-title": "لماذا 99 للتقنية والذكاء الاصطناعي؟",
-        "t-about-desc": "معظم الشركات التقنية تبني أنظمة جافة بلا روح، ومعظم الوكالات الإبداعية تفتقر للعمق الهندسي. في 99 نجمع الاثنين منذ 2014: هندسة ذكاء اصطناعي وبرمجيات صلبة مدعومة بحسّ بصري وإعلامي يصنع الفارق.",
+        "t-about-desc": "معظم الشركات التقنية تبني أنظمة جافة بلا روح، ومعظم الوكالات الإبداعية تفتقر للعمق الهندسي. في 99 نجمع الاثنين منذ 2016: هندسة ذكاء اصطناعي وبرمجيات صلبة مدعومة بحسّ بصري وإعلامي يصنع الفارق.",
         "t-stat1": "بداية مسيرة 99 في جدة",
         "t-stat3": "مراقبة تشغيلية ودعم هندسي",
 
@@ -86,7 +87,7 @@ const techTranslations = {
         "t-faq-title": "إجابات هندسية واضحة قبل أن نبدأ",
         "t-faq-sub": "كل ما تحتاج معرفته حول منظوماتنا، معايير الأمان، وآلية العمل معنا من جدة إلى كل المملكة والخليج.",
         "t-faq1-q": "ما هي 99 للتقنية والذكاء الاصطناعي (99 Tech & AI)؟",
-        "t-faq1-a": "99 للتقنية هي ذراع الذكاء الاصطناعي وهندسة البرمجيات التابعة لمؤسسة تسعة وتسعون (i99.sa) التي تأسست عام 2014 ومقرها جدة، المملكة العربية السعودية. نتخصص في بناء أنظمة الذكاء الاصطناعي المستقلة، منصات SaaS المؤسسية، المنصات التفاعلية وتطبيقات الجوال، هندسة البيانات، والبنية السحابية المؤمّنة.",
+        "t-faq1-a": "99 للتقنية هي ذراع الذكاء الاصطناعي وهندسة البرمجيات التابعة لمؤسسة تسعة وتسعون (i99.sa) التي تأسست عام 2016 ومقرها جدة، المملكة العربية السعودية. نتخصص في بناء أنظمة الذكاء الاصطناعي المستقلة، منصات SaaS المؤسسية، المنصات التفاعلية وتطبيقات الجوال، هندسة البيانات، والبنية السحابية المؤمّنة.",
         "t-faq2-q": "ما أبرز الأنظمة التي طوّرتها 99 للتقنية داخلياً؟",
         "t-faq2-a": "طوّرت 99 ثلاث منظومات رائدة من الصفر: نظام EXOX (exox.ai) كنظام تشغيل ذكي لنمو الأعمال، ومنظومة PRCI (prci.top — Public Relations & Communications Intelligence) كنظام تشغيل واستخبارات للاتصال المؤسسي، ومنظومة FIRX لحوكمة والتحقق من تنفيذ الأنظمة الذكية.",
         "t-faq3-q": "أين يقع مقر 99 للتقنية وهل تقدّمون خدماتكم خارج جدة؟",
@@ -124,6 +125,7 @@ const techTranslations = {
         "t-footer-copy": "© 2026 مؤسسة تسعة وتسعون (i99.sa). جميع الحقوق محفوظة."
     },
     en: {
+        "t-brand": "99 MEDIA & TECH",
         "t-skip": "Skip to main content",
         "t-nav-products": "Products & Packages",
         "t-nav-works": "Systems",
@@ -193,7 +195,7 @@ const techTranslations = {
 
         "t-about-eyebrow": "Our Edge",
         "t-about-title": "Why 99 Tech & AI?",
-        "t-about-desc": "Most engineering shops ship rigid software lacking aesthetic poise, while creative agencies lack architectural rigor. Since 2014, 99 unites both: production AI engineering reinforced by world-class media craft.",
+        "t-about-desc": "Most engineering shops ship rigid software lacking aesthetic poise, while creative agencies lack architectural rigor. Since 2016, 99 unites both: production AI engineering reinforced by world-class media craft.",
         "t-stat1": "99 founded in Jeddah",
         "t-stat3": "Continuous engineering operations",
 
@@ -210,7 +212,7 @@ const techTranslations = {
         "t-faq-title": "Clear engineering answers before we start",
         "t-faq-sub": "Everything you need to know about our shipped systems, AI governance, and how we partner from Jeddah across Saudi Arabia and the GCC.",
         "t-faq1-q": "What is 99 Tech & AI?",
-        "t-faq1-a": "99 Tech & AI is the artificial intelligence and software engineering division of 99 Establishment (i99.sa), founded in 2014 and headquartered in Jeddah, Saudi Arabia. We engineer autonomous AI systems, enterprise SaaS platforms, high-craft web & mobile apps, data pipelines, and Zero-Trust cloud infrastructure.",
+        "t-faq1-a": "99 Tech & AI is the artificial intelligence and software engineering division of 99 Establishment (i99.sa), founded in 2016 and headquartered in Jeddah, Saudi Arabia. We engineer autonomous AI systems, enterprise SaaS platforms, high-craft web & mobile apps, data pipelines, and Zero-Trust cloud infrastructure.",
         "t-faq2-q": "What flagship platforms has 99 Tech engineered in-house?",
         "t-faq2-a": "We engineered three flagship platforms from first principles: EXOX (exox.ai), an autonomous AI business operating system; PRCI (prci.top — Public Relations & Communications Intelligence), an Institutional Communications Intelligence & Operating System ('From Intelligence to Impact.'); and FIRX, an enterprise AI governance and trusted execution layer.",
         "t-faq3-q": "Where is 99 Tech headquartered, and do you serve clients outside Jeddah?",

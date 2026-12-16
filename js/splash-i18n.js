@@ -1,8 +1,9 @@
 const splashTranslations = {
     ar: {
+        "p-brand": "99 للإعلام والتقنية",
         "p-city": "جدة، السعودية",
         "p-wa": "واتساب مباشر ↗",
-        "p-media-kicker": "دار الإنتاج الإعلامي والسينمائي — منذ 2014",
+        "p-media-kicker": "دار الإنتاج الإعلامي والسينمائي — منذ 2016",
         "splash-media-title": "99 للإعلام",
         "splash-media-desc": "الإنتاج التلفزيوني والسينمائي، فيديوهات الذكاء الاصطناعي، الاتصال المؤسسي والعلاقات العامة، والتسويق الرقمي.",
         "p-media-proof": "شركاء MBC · هيئة الإذاعة والتلفزيون · مسك · الجمعية الفيصلية",
@@ -18,9 +19,10 @@ const splashTranslations = {
         "splash-main-heading": "مؤسسة 99 للإعلام والتقنية والذكاء الاصطناعي — جدة"
     },
     en: {
+        "p-brand": "99 MEDIA & TECH",
         "p-city": "Jeddah, KSA",
         "p-wa": "WhatsApp ↗",
-        "p-media-kicker": "Broadcast & Cinema Production House — Est. 2014",
+        "p-media-kicker": "Broadcast & Cinema Production House — Est. 2016",
         "splash-media-title": "99 Media House",
         "splash-media-desc": "Television & cinema production, director-led AI video, corporate PR & summits, and measurable digital campaigns.",
         "p-media-proof": "Trusted by MBC · SBA · Misk Foundation · Al-Faisalya",
