@@ -25,7 +25,7 @@
       ]
     },
     {
-      "source": "/tech/products/start(/index\\.html)?/?",
+      "source": "/(tech/products/start/?|tech/products/start/index\\.html)",
       "headers": [
         {
           "key": "Cache-Control",
