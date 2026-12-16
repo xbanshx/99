@@ -153,7 +153,7 @@ async function handler(req, res) {
         const delivery = await core.prepareOrDeliverMail({
             lang: "ar",
             subject: `[بدء تنفيذ 99] ${company} — ${pkg.ar} (${onboardingId})`,
-            fromName: "99 للتقنية — بدء الخدمة (i99.sa)",
+            fromName: "99 للإعلام والتقنية — بدء الخدمة (i99.sa)",
             replyTo: email,
             fields: {
                 request_id: onboardingId,
