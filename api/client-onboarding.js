@@ -10,6 +10,7 @@
  */
 const crypto = require("crypto");
 const core = require("../lib/i99-request-core");
+const syncQueue = require("../lib/i99-sync-queue");
 
 const APPROVED_TERMS_VERSION = "2026-12-16-v4";
 
@@ -183,6 +184,14 @@ async function handler(req, res) {
             }
         });
 
+        let syncQueued = false;
+        try {
+            const qRes = await syncQueue.enqueueOnboarding(vieImportPayload);
+            syncQueued = Boolean(qRes && qRes.queued);
+        } catch (_) {
+            syncQueued = false;
+        }
+
         const responsePayload = {
             ok: true,
             duplicate: false,
@@ -195,6 +204,7 @@ async function handler(req, res) {
             consent_proof_hash: consentProofHash,
             server_timestamp_utc: serverNowIso,
             server_delivered: delivery.serverDelivered,
+            sync_queued: syncQueued,
             client_mail_dispatch: delivery.clientDispatch,
             message: `تم استلام ملف بدء الخدمة بنجاح (${onboardingId}). موعد التسليم المتوقع: ${dueDate} (${pkg.businessDays} أيام عمل).`
         };
