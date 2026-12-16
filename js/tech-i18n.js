@@ -24,14 +24,14 @@ const techTranslations = {
         "t-works-title": "أنظمة حقيقية هندسناها لتقود قطاعاتها",
         "t-works-sub": "المعيار الحقيقي لأي جهة تقنية هو ما تبنيه وتُطلقه فعلياً — إليك المنظومات التي طوّرناها من الصفر.",
 
-        "t-work1-status": "مُطلق الآن · exox.ai",
+        "t-work1-status": "قيد التطوير · exox.ai",
         "t-work1-long": "نظام التشغيل الذكي لنمو الأعمال — يبدأ من رابط واحد ليحفظ هوية منشأتك وسياقها، ويبني الحضور الرقمي والمحتوى والحملات والجدول الشهري عبر القنوات تحت صلاحية واعتماد المالك.",
         "t-work1-p1": "ذاكرة مؤسسية تحفظ الهوية البصرية ونبرة العلامة",
         "t-work1-p2": "بناء مواقع وصفحات هبوط مهيأة للبحث والاكتشاف الذكي",
         "t-work1-p3": "بوابة مراجعة واعتماد وإيقاف فوري بيد المالك",
         "t-work1-cta": "استكشف exox.ai ↗",
 
-        "t-work2-tag": "مُطلق الآن · prci.top",
+        "t-work2-tag": "قيد التطوير · prci.top",
         "t-work2-long": "نظام تشغيل واستخبارات للاتصال المؤسسي والعلاقات العامة — يحلّل التغطيات وإشارات السمعة لحظياً ليحوّل الذكاء الإعلامي إلى قرارات استراتيجية وأثر ملموس.",
         "t-work2-cta": "استكشف prci.top ↗",
 
@@ -54,7 +54,7 @@ const techTranslations = {
         "t-cap-dt-t": "هندسة البيانات وذكاء الأعمال",
         "t-cap-dt-s": "لوحات قرار تنفيذية · نماذج تنبؤية",
         "t-cap-cl-t": "البنية السحابية والأمن السيبراني",
-        "t-cap-cl-s": "Edge · Zero-Trust · مراقبة 24/7",
+        "t-cap-cl-s": "بنية سحابية آمنة · رصد ومتابعة وفق النطاق",
 
         "t-process-eyebrow": "منهجية البناء والتسليم",
         "t-process-title": "مسار هندسي منضبط من الفكرة إلى التشغيل",
@@ -65,14 +65,14 @@ const techTranslations = {
         "t-step2-desc": "بناء تجربة مستخدم فاخرة ونماذج تفاعلية تختبر كل تفصيلة على الحاسوب والجوال بروح هويتك.",
         "t-step3-title": "التطوير والاختبار الصارم",
         "t-step3-desc": "بناء برمجي مرحلي مع اختبارات آلية للسرعة والأمان وتكامل الواجهات لضمان جاهزية إنتاجية حقيقية.",
-        "t-step4-title": "الإطلاق والمراقبة المستمرة",
-        "t-step4-desc": "إطلاق بدون توقف على بنية سحابية مرنة مع مراقبة فورية وتطوير مستمر يواكب توسّع أعمالك.",
+        "t-step4-title": "الإطلاق والمتابعة التشغيلية",
+        "t-step4-desc": "إطلاق منضبط على بنية سحابية مرنة مع رصد ومتابعة تشغيلية وتطوير تدريجي وفق نطاق المشروع واتفاقية الخدمة.",
 
         "t-about-eyebrow": "الميزة الفريدة",
         "t-about-title": "لماذا 99 للتقنية والذكاء الاصطناعي؟",
         "t-about-desc": "معظم الشركات التقنية تبني أنظمة جافة بلا روح، ومعظم الوكالات الإبداعية تفتقر للعمق الهندسي. في 99 نجمع الاثنين منذ 2016: هندسة ذكاء اصطناعي وبرمجيات صلبة مدعومة بحسّ بصري وإعلامي يصنع الفارق.",
         "t-stat1": "بداية مسيرة 99 في جدة",
-        "t-stat3": "مراقبة تشغيلية ودعم هندسي",
+        "t-stat3": "دعم هندسي ومتابعة وفق نطاق المشروع",
 
         "t-p1-title": "الأمان والخصوصية في الأساس",
         "t-p1-desc": "تشفير البيانات، عزل الصلاحيات، ومراجعة أمنية مضمّنة في صميم المعمارية منذ اليوم الأول.",
@@ -93,7 +93,7 @@ const techTranslations = {
         "t-faq3-q": "أين يقع مقر 99 للتقنية وهل تقدّمون خدماتكم خارج جدة؟",
         "t-faq3-a": "يقع مقرنا الرئيسي في جدة بالمملكة العربية السعودية، ونخدم المنشآت والجهات في جميع مدن المملكة (جدة، الرياض، الشرقية، مكة والمدينة) ودول الخليج والمنطقة.",
         "t-faq4-q": "كيف تضمنون أمان وحوكمة أنظمة الذكاء الاصطناعي للشركات؟",
-        "t-faq4-a": "نعتمد معمارية Zero-Trust مع عزل كامل لبيانات كل منشأة، وبوابات مراجعة واعتماد وإيقاف فوري بيد المالك، وسجل تدقيق موثّق لجميع قرارات ومخرجات وكلاء الذكاء الاصطناعي.",
+        "t-faq4-a": "تُصمَّم الأنظمة المخصصة وفق مبادئ Zero-Trust وعزل بيانات كل عميل حسب نطاق المشروع واتفاقية الخدمة، مع بوابات مراجعة واعتماد وإيقاف بيد المالك وسجل تدقيق لمخرجات الأنظمة.",
         "t-faq5-q": "كيف نبدأ مشروع ذكاء اصطناعي أو منصة برمجية مع 99؟",
         "t-faq5-a": "عبر نموذج طلب المشروع أدناه أو التواصل المباشر على Info@i99.sa أو +966 56 611 1617؛ يبدأ فريقنا في جدة بمرحلة الاكتشاف وتصميم المعمارية (Blueprint) لتحديد النطاق والجدول الزمني بوضوح قبل التنفيذ.",
 
@@ -149,14 +149,14 @@ const techTranslations = {
         "t-works-title": "Real systems engineered to lead their categories",
         "t-works-sub": "True technical authority is proven by what you ship — explore the flagship AI platforms engineered by 99 from first principles.",
 
-        "t-work1-status": "Live · exox.ai",
+        "t-work1-status": "In Development · exox.ai",
         "t-work1-long": "An autonomous AI business operating system — starting from a single link to preserve brand identity and build websites, creatives, monthly calendars, and campaigns under strict owner approval.",
         "t-work1-p1": "Unified institutional memory & visual charter",
         "t-work1-p2": "Websites & landing pages engineered for SEO and GEO",
         "t-work1-p3": "Owner approval gate & instant pause authority",
         "t-work1-cta": "Explore exox.ai ↗",
 
-        "t-work2-tag": "Live · prci.top",
+        "t-work2-tag": "In Development · prci.top",
         "t-work2-long": "Institutional Communications Intelligence & Operating System — turning live media coverage and reputation signals into decisive leadership action. From Intelligence to Impact.",
         "t-work2-cta": "Explore prci.top ↗",
 
@@ -179,7 +179,7 @@ const techTranslations = {
         "t-cap-dt-t": "Data Engineering & BI",
         "t-cap-dt-s": "Executive telemetry · Predictive models",
         "t-cap-cl-t": "Cloud Architecture & Security",
-        "t-cap-cl-s": "Edge infrastructure · Zero-Trust · 24/7 Ops",
+        "t-cap-cl-s": "Cloud architecture · Security by design · Scoped Ops",
 
         "t-process-eyebrow": "Delivery Methodology",
         "t-process-title": "A disciplined path from architecture to launch",
@@ -190,14 +190,14 @@ const techTranslations = {
         "t-step2-desc": "Bespoke interface craft and interactive prototypes validating every detail across desktop and mobile.",
         "t-step3-title": "Engineering & Hard QA",
         "t-step3-desc": "Iterative sprint delivery backed by automated speed, security, and API verification suites.",
-        "t-step4-title": "Zero-Downtime Launch & 24/7 Ops",
-        "t-step4-desc": "Resilient cloud deployment with live observability and continuous evolution as you scale.",
+        "t-step4-title": "Disciplined Launch & Ongoing Ops",
+        "t-step4-desc": "Resilient cloud deployment with scoped observability and iterative evolution aligned to your service agreement.",
 
         "t-about-eyebrow": "Our Edge",
         "t-about-title": "Why 99 Tech & AI?",
         "t-about-desc": "Most engineering shops ship rigid software lacking aesthetic poise, while creative agencies lack architectural rigor. Since 2016, 99 unites both: production AI engineering reinforced by world-class media craft.",
         "t-stat1": "99 founded in Jeddah",
-        "t-stat3": "Continuous engineering operations",
+        "t-stat3": "Project-scoped engineering support",
 
         "t-p1-title": "Security & Privacy First",
         "t-p1-desc": "Encryption, role isolation, and security validation built into every architectural layer from day one.",
@@ -218,7 +218,7 @@ const techTranslations = {
         "t-faq3-q": "Where is 99 Tech headquartered, and do you serve clients outside Jeddah?",
         "t-faq3-a": "Our headquarters are in Jeddah, Saudi Arabia, and we partner with enterprises and government entities across the entire Kingdom (Jeddah, Riyadh, Eastern Province, Makkah, Madinah) as well as the GCC and wider region.",
         "t-faq4-q": "How does 99 ensure security and governance for enterprise AI?",
-        "t-faq4-a": "Every architecture is built on Zero-Trust principles with strict tenant data isolation, owner approval gates, instant pause controls, and verifiable audit trails for every autonomous agent action.",
+        "t-faq4-a": "Custom systems are designed around Zero-Trust principles and tenant data isolation aligned with each project's agreed scope and SLA, including owner approval gates, pause controls, and audit trails.",
         "t-faq5-q": "How do we start an AI or software project with 99?",
         "t-faq5-a": "Submit your brief using the form below or contact Info@i99.sa / +966 56 611 1617. Our Jeddah engineering team begins with a Discovery & Architecture Blueprint defining scope, deliverables, and timeline clearly before build begins.",
 

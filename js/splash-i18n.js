@@ -14,7 +14,9 @@ const splashTranslations = {
         "p-tech-proof": "أنظمة مطوّرة داخلياً: EXOX.AI · PRCI · FIRX",
         "p-tech-cta": "استكشف 99 للتقنية ←",
         "splash-footer": "من جدة إلى المملكة والخليج — إعلام يصنع الهيبة، وتقنية تقود المستقبل",
+        "p-products": "المنتجات والأسعار",
         "p-insights": "أدلة 99",
+        "p-privacy": "الخصوصية",
         "p-pdf": "ملف الشركة PDF",
         "splash-main-heading": "مؤسسة 99 للإعلام والتقنية والذكاء الاصطناعي — جدة"
     },
@@ -29,11 +31,13 @@ const splashTranslations = {
         "p-media-cta": "Enter Media House →",
         "p-tech-kicker": "AI Systems & Enterprise Software Engineering",
         "splash-tech-title": "99 Tech & AI",
-        "splash-tech-desc": "Autonomous AI agents, enterprise SaaS engineering, interactive platforms, data pipelines, and Zero-Trust cloud.",
+        "splash-tech-desc": "Autonomous AI agents, AI search visibility solutions, enterprise SaaS engineering, interactive platforms, and data pipelines.",
         "p-tech-proof": "Engineered in-house: EXOX.AI · PRCI · FIRX",
         "p-tech-cta": "Explore 99 Tech →",
         "splash-footer": "From Jeddah to Saudi Arabia & GCC — Cinema-grade media & sovereign AI engineering",
+        "p-products": "Solutions & Pricing",
         "p-insights": "99 Guides",
+        "p-privacy": "Privacy",
         "p-pdf": "Company Profile PDF",
         "splash-main-heading": "99 Media & Tech — Jeddah, Saudi Arabia"
     }
