@@ -19,8 +19,6 @@
         panelRequestSub: "Share a few details and our team will respond directly via email.",
         panelAnnualTitle: "Annual Visibility Radar Subscription",
         panelAnnualSub: "Fixed-term 12 monthly reports · 29,900 SAR (VAT-inclusive) · No auto-renewal.",
-        panelCheckoutTitle: "Confirm Terms Before Checkout",
-        panelCheckoutSub: "Please review and accept the binding service terms to proceed to secure payment.",
         submitRequest: "Send Request",
         submittingRequest: "Sending request...",
         submitAnnual: "Submit Annual Subscription Request",
@@ -47,8 +45,6 @@
         panelRequestSub: "أدخل بياناتك المختصرة وسيتواصل معك فريقنا مباشرة عبر البريد الإلكتروني.",
         panelAnnualTitle: "طلب الاشتراك في الرادار السنوي",
         panelAnnualSub: "12 تقريرًا شهريًا محدد المدة · 29,900 ر.س شاملة الضريبة · بلا تجديد تلقائي.",
-        panelCheckoutTitle: "تأكيد الشروط قبل إتمام الدفع",
-        panelCheckoutSub: "يرجى مراجعة والموافقة على الشروط والأحكام الملزمة للانتقال إلى بوابة الدفع الآمن.",
         submitRequest: "إرسال الطلب",
         submittingRequest: "جاري إرسال الطلب...",
         submitAnnual: "إرسال طلب الاشتراك السنوي",
@@ -218,7 +214,6 @@
 
         const reqForm = document.getElementById("service-request-form");
         const annForm = document.getElementById("annual-radar-form");
-        const checkoutGate = document.getElementById("checkout-gate-box");
         const receiptBox = document.getElementById("panel-receipt");
         const receiptTitle = document.getElementById("receipt-title");
         const receiptMsg = document.getElementById("receipt-msg");
@@ -232,17 +227,6 @@
         let annSubmitting = false;
         let reqIdemKey = "";
         let annIdemKey = "";
-        let activeCheckoutUrl = "";
-        let activeCheckoutProductId = "";
-        let activeCheckoutPrice = 0;
-
-        // Pre-Checkout Legal Gate elements
-        const checkoutTitleEl = document.getElementById("checkout-summary-title");
-        const checkoutPriceEl = document.getElementById("checkout-summary-price");
-        const checkoutDeliveryEl = document.getElementById("checkout-summary-delivery");
-        const checkoutTerms = document.getElementById("checkout-terms");
-        const checkoutProceedBtn = document.getElementById("checkout-proceed-btn");
-        const hasCheckoutGate = Boolean(checkoutGate && checkoutTerms && checkoutProceedBtn);
 
         // Service Request elements
         const svcSelect = document.getElementById("req-service");
@@ -373,26 +357,8 @@
             receiptBox.hidden = true;
             if (reqErrorBanner) reqErrorBanner.hidden = true;
             if (annErrorBanner) annErrorBanner.hidden = true;
-            if (checkoutGate) checkoutGate.hidden = true;
 
-            if (mode === "checkout" && hasCheckoutGate && triggerEl) {
-                panelTitle.textContent = COPY.panelCheckoutTitle;
-                panelSub.textContent = COPY.panelCheckoutSub;
-                reqForm.hidden = true;
-                annForm.hidden = true;
-                checkoutGate.hidden = false;
-
-                activeCheckoutUrl = triggerEl.getAttribute("data-checkout-url") || "";
-                activeCheckoutProductId = triggerEl.getAttribute("data-product-id") || "";
-                activeCheckoutPrice = Number(triggerEl.getAttribute("data-product-price") || 0) || 0;
-
-                if (checkoutTitleEl) checkoutTitleEl.textContent = triggerEl.getAttribute("data-checkout-title") || "";
-                if (checkoutPriceEl) checkoutPriceEl.textContent = triggerEl.getAttribute("data-checkout-price") || "";
-                if (checkoutDeliveryEl) checkoutDeliveryEl.textContent = triggerEl.getAttribute("data-checkout-delivery") || "";
-                checkoutTerms.checked = false;
-                checkoutProceedBtn.disabled = true;
-                setFieldErr(checkoutTerms, "err-checkout-terms", "");
-            } else if (mode === "annual" && hasAnnualForm) {
+            if (mode === "annual" && hasAnnualForm) {
                 panelTitle.textContent = COPY.panelAnnualTitle;
                 panelSub.textContent = COPY.panelAnnualSub;
                 reqForm.hidden = true;
@@ -421,11 +387,7 @@
             if (panelBody) panelBody.scrollTop = 0;
             requestAnimationFrame(() => {
                 backdrop.classList.add("is-open");
-                const firstFocus = (mode === "checkout" && hasCheckoutGate)
-                    ? checkoutTerms
-                    : (mode === "annual" && hasAnnualForm)
-                        ? annName
-                        : reqName;
+                const firstFocus = (mode === "annual" && hasAnnualForm) ? annName : reqName;
                 if (firstFocus) firstFocus.focus();
             });
         };
@@ -498,35 +460,6 @@
                 reqIdemKey = "";
                 reqErrorBanner.hidden = true;
                 setFieldErr(reqTerms, "err-req-terms", reqTerms.checked ? "" : COPY.errTerms);
-            });
-        }
-
-        // Pre-Checkout Legal Gate wiring (strict clickwrap enforcement before opening checkout URL)
-        if (hasCheckoutGate) {
-            checkoutTerms.addEventListener("change", () => {
-                checkoutProceedBtn.disabled = !checkoutTerms.checked;
-                setFieldErr(checkoutTerms, "err-checkout-terms", checkoutTerms.checked ? "" : COPY.errTerms);
-            });
-
-            checkoutProceedBtn.addEventListener("click", () => {
-                if (!checkoutTerms.checked) {
-                    setFieldErr(checkoutTerms, "err-checkout-terms", COPY.errTerms);
-                    checkoutProceedBtn.disabled = true;
-                    return;
-                }
-                if (!activeCheckoutUrl || !activeCheckoutUrl.startsWith("https://payment.paylink.sa/pay/product/")) {
-                    return;
-                }
-                if (window.i99Analytics && typeof window.i99Analytics.trackEvent === "function") {
-                    window.i99Analytics.trackEvent("checkout_start", {
-                        item_id: activeCheckoutProductId,
-                        value: activeCheckoutPrice,
-                        currency: "SAR",
-                        terms_version: TERMS_VERSION
-                    });
-                }
-                window.open(activeCheckoutUrl, "_blank", "noopener,noreferrer");
-                closePanel();
             });
         }
 
@@ -849,9 +782,60 @@
         });
     };
 
+    // -----------------------------------------------------------------------
+    // 4B. INLINE CARD CHECKOUT CONSENT (UNCHECKED CHECKBOX DIRECTLY ENABLES BUY BUTTON)
+    // -----------------------------------------------------------------------
+    const initInlineCheckoutConsent = () => {
+        const boxes = Array.from(document.querySelectorAll("input[data-checkout-consent]"));
+        if (!boxes.length) return;
+
+        const syncAll = () => {
+            boxes.forEach((cb) => {
+                const btnId = cb.getAttribute("data-checkout-consent");
+                const btn = btnId ? document.getElementById(btnId) : null;
+                cb.checked = false;
+                if (btn) btn.disabled = true;
+            });
+        };
+
+        boxes.forEach((cb) => {
+            const btnId = cb.getAttribute("data-checkout-consent");
+            const btn = btnId ? document.getElementById(btnId) : null;
+            if (!btn) return;
+
+            cb.checked = false;
+            btn.disabled = true;
+
+            cb.addEventListener("change", () => {
+                btn.disabled = !cb.checked;
+            });
+
+            btn.addEventListener("click", () => {
+                if (!cb.checked) {
+                    btn.disabled = true;
+                    return;
+                }
+                const url = btn.getAttribute("data-direct-checkout") || "";
+                if (!url.startsWith("https://payment.paylink.sa/pay/product/")) return;
+                if (window.i99Analytics && typeof window.i99Analytics.trackEvent === "function") {
+                    window.i99Analytics.trackEvent("checkout_start", {
+                        item_id: btn.getAttribute("data-product-id") || "",
+                        value: Number(btn.getAttribute("data-product-price") || 0) || 0,
+                        currency: "SAR",
+                        terms_version: TERMS_VERSION
+                    });
+                }
+                window.open(url, "_blank", "noopener,noreferrer");
+            });
+        });
+
+        window.addEventListener("pageshow", syncAll);
+    };
+
     const init = () => {
         initMobileNav();
         initConsentBanner();
+        initInlineCheckoutConsent();
         initCommercePanel();
         initDossierTabs();
         initDecisionRouter();

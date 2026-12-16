@@ -1720,6 +1720,26 @@ select.input-ctrl {
     font-weight: 700;
 }
 
+.terms-check-box--inline {
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.terms-check-box--inline:hover {
+    border-color: var(--champagne-line);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.terms-check-box--inline input[type="checkbox"] {
+    margin-top: 0;
+    width: 18px;
+    height: 18px;
+}
+
 .alert-banner {
     padding: 14px 16px;
     border-radius: var(--radius-sm);
