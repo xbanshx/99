@@ -49,5 +49,6 @@
 - [AI Search Visibility Guide for Saudi Businesses](https://www.i99.sa/insights/ai-search-visibility-saudi/)
 - [Media Archive Revival Guide for Broadcasters & Production Houses](https://www.i99.sa/insights/media-archive-revival-guide/)
 - [From Saudi TV Studios (SBC, Al-Thamina, MBC) to AI Engineering — Founder Essay](https://www.i99.sa/insights/broadcast-to-ai-saudi/)
+- [How to Choose a Corporate Film Production Company in Saudi Arabia (7 Questions)](https://www.i99.sa/insights/choose-corporate-film-company-saudi/)
 - [Full Knowledge Base (`llms-full.txt`)](https://www.i99.sa/llms-full.txt)
 - [XML Sitemap](https://www.i99.sa/sitemap.xml)
